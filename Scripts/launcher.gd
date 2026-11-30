@@ -164,3 +164,8 @@ func _on_mouse_selection_check_pressed() -> void:
 	user_sav.extra_property["cursor_show"] = mouse_selection_check.button_pressed
 	Global.sav_user_sav(user_sav)
 	pass # Replace with function body.
+
+
+func _on_folder_button_pressed() -> void:
+	OS.shell_show_in_file_manager(ProjectSettings.globalize_path("user://"))
+	pass # Replace with function body.
