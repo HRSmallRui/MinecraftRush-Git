@@ -225,7 +225,11 @@ func update_far_attack_range():
 			far_damage_range += range_block.operation_data
 		elif range_block.operation_type == PropertyBuff.OperationType.Multiply:
 			far_damage_range = float(far_damage_range) * range_block.operation_data
-	
+	call_deferred("latter_set_collision")
+	pass
+
+
+func latter_set_collision():
 	var far_attack_area: Area2D
 	if owner is Ally:
 		far_attack_area = owner.far_attack_area
