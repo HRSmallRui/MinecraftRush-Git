@@ -15,12 +15,20 @@ func _ready() -> void:
 	super()
 	ally_sprite.play("start")
 	translate_to_new_state(AllyState.SPECIAL)
+	delay_state_finish()
 	create_tween().tween_property(self,"modulate:a",1,0.4)
 	rebirth_timer.start()
 	rebirth_time = 0
 	
 	var allocate_name_list: Array = reinforce_name_list[ally_id-1]
 	ally_name = allocate_name_list[randi_range(0,allocate_name_list.size()-1)]
+	pass
+
+
+func delay_state_finish():
+	change_collision_layer(CollisionLayerType.AllyDead)
+	await ally_sprite.animation_finished
+	change_collision_layer(CollisionLayerType.AllyIdle)
 	pass
 
 

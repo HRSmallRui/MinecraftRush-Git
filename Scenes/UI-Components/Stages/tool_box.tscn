@@ -1,4 +1,4 @@
-[gd_scene load_steps=53 format=3 uid="uid://cdijrqwndmk4c"]
+[gd_scene load_steps=56 format=3 uid="uid://cdijrqwndmk4c"]
 
 [ext_resource type="Texture2D" uid="uid://cbhpncqm7akka" path="res://Assets/Images/UI/ToolBoxImages/Crafting_Table_JE4_BE3.png" id="1_6h0is"]
 [ext_resource type="Script" path="res://Scripts/UI-Components/Stages/tool_box.gd" id="1_6njv5"]
@@ -44,6 +44,7 @@
 [ext_resource type="PackedScene" uid="uid://5wpq8h2i2s8m" path="res://Scenes/UI-Components/normal_button.tscn" id="35_u12jq"]
 [ext_resource type="Texture2D" uid="uid://c3uo3dx13rwd3" path="res://Assets/Images/UI/ToolBoxImages/Others/TraderShop.png" id="36_23d25"]
 [ext_resource type="PackedScene" uid="uid://oxrl5h5eab0o" path="res://Scenes/UI-Components/Stages/skill_slider.tscn" id="36_766hh"]
+[ext_resource type="PackedScene" uid="uid://dkkdgh2j7gyni" path="res://Scenes/UI-Components/Stages/digital_fighting_tower_sav_button.tscn" id="37_2ap65"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3y3uo"]
 bg_color = Color(0.288518, 0.288518, 0.288518, 0.592157)
@@ -72,6 +73,20 @@ corner_radius_top_left = 24
 corner_radius_top_right = 24
 corner_radius_bottom_right = 24
 corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pvy3d"]
+bg_color = Color(0.125911, 0.125911, 0.125911, 0.466667)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q4l0s"]
+bg_color = Color(0, 0, 0, 0.466667)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
 
 [sub_resource type="Animation" id="Animation_yyaha"]
 length = 0.001
@@ -144,7 +159,8 @@ anchor_bottom = 0.5
 grow_horizontal = 0
 grow_vertical = 2
 script = ExtResource("1_6njv5")
-type_text_list = Array[String](["箭塔", "兵营", "法师塔", "炮塔", "其他"])
+type_text_list = Array[String](["箭塔", "兵营", "法师塔", "炮塔", "其他", "阵型"])
+tower_sav_button_scene = ExtResource("37_2ap65")
 
 [node name="CraftingTableButton" type="Button" parent="."]
 layout_mode = 0
@@ -189,6 +205,7 @@ theme_override_constants/margin_right = 25
 theme_override_constants/margin_bottom = 25
 
 [node name="ArcherGroup" type="ScrollContainer" parent="PanelContainer/MarginContainer"]
+visible = false
 layout_mode = 2
 vertical_scroll_mode = 3
 
@@ -532,6 +549,29 @@ tower_texture = ExtResource("36_23d25")
 tower_skill_limit_list = Array[int]([3, 3, 2])
 tower_skill_name_list = Array[String](["收藏书", "羊驼不好惹", "石油炸弹"])
 
+[node name="DesktopGroup" type="ScrollContainer" parent="PanelContainer/MarginContainer"]
+layout_mode = 2
+vertical_scroll_mode = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer/DesktopGroup"]
+layout_mode = 2
+
+[node name="DesktopVBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer/DesktopGroup/VBoxContainer"]
+custom_minimum_size = Vector2(560, 120)
+layout_mode = 2
+theme_override_constants/separation = 25
+
+[node name="SaveButton" type="Button" parent="PanelContainer/MarginContainer/DesktopGroup/VBoxContainer/DesktopVBoxContainer"]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+focus_mode = 0
+theme_override_fonts/font = ExtResource("3_54yeu")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/hover = SubResource("StyleBoxFlat_pvy3d")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_q4l0s")
+theme_override_styles/normal = SubResource("StyleBoxFlat_q4l0s")
+text = "保存当前阵型"
+
 [node name="ButtonContainer" type="VBoxContainer" parent="."]
 layout_mode = 0
 offset_left = -88.0
@@ -590,6 +630,18 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_snakp")
 theme_override_styles/normal = SubResource("StyleBoxFlat_ai0hg")
 icon = ExtResource("7_2pnuy")
 icon_alignment = 1
+
+[node name="DesktopButton" type="Button" parent="ButtonContainer"]
+custom_minimum_size = Vector2(250, 250)
+layout_mode = 2
+focus_mode = 0
+theme_override_constants/icon_max_width = 156
+theme_override_styles/hover = SubResource("StyleBoxFlat_3y3uo")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_snakp")
+theme_override_styles/normal = SubResource("StyleBoxFlat_ai0hg")
+icon = ExtResource("1_6h0is")
+icon_alignment = 1
+expand_icon = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
@@ -690,10 +742,12 @@ theme_override_constants/separation = 75
 
 [connection signal="tower_build_request" from="." to="ConfirmLayer" method="_on_tool_box_tower_build_request"]
 [connection signal="pressed" from="CraftingTableButton" to="." method="_on_crafting_table_button_pressed"]
+[connection signal="pressed" from="PanelContainer/MarginContainer/DesktopGroup/VBoxContainer/DesktopVBoxContainer/SaveButton" to="." method="_on_save_button_pressed"]
 [connection signal="pressed" from="ButtonContainer/ArcherButton" to="." method="_on_archer_button_pressed"]
 [connection signal="pressed" from="ButtonContainer/BarrackButton" to="." method="_on_barrack_button_pressed"]
 [connection signal="pressed" from="ButtonContainer/MagicButton" to="." method="_on_magic_button_pressed"]
 [connection signal="pressed" from="ButtonContainer/BombardButton" to="." method="_on_bombard_button_pressed"]
 [connection signal="pressed" from="ButtonContainer/BuyingButton" to="." method="_on_buying_button_pressed"]
+[connection signal="pressed" from="ButtonContainer/DesktopButton" to="." method="_on_desktop_button_pressed"]
 [connection signal="pressed" from="ConfirmLayer/ConfirmButton" to="ConfirmLayer" method="_on_confirm_button_pressed"]
 [connection signal="pressed" from="ConfirmLayer/CancelButton" to="ConfirmLayer" method="_on_cancel_button_pressed"]

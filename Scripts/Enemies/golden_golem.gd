@@ -34,7 +34,8 @@ func _on_timer_timeout() -> void:
 	current_intercepting_units.clear()
 	#origin_enemy.current_intercepting_units = current_intercepting_units.duplicate()
 	translate_to_new_state(EnemyState.DIE)
-	get_parent().add_child(origin_enemy)
+	origin_enemy.process_mode = Node.PROCESS_MODE_PAUSABLE
+	origin_enemy.show()
 	origin_enemy.current_data.health = 2 * current_data.health
 	hide()
 	if Stage.instance.information_bar.current_check_member == self:
@@ -65,9 +66,4 @@ func battle():
 func on_stage_exist():
 	if origin_enemy == null: return
 	origin_enemy.queue_free()
-	pass
-
-
-func die_blood(blood_packed_scene: PackedScene = preload("res://Scenes/Effects/blood.tscn")):
-	
 	pass

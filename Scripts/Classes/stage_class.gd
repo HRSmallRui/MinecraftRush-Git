@@ -625,3 +625,18 @@ func get_hero_skill_level(hero_id: int) -> int:
 func enemy_initalize(enemy: Enemy):
 	
 	pass
+
+
+func on_tower_sav_block_entered(sav_block_list: Array[TowerSavBlock]):
+	for tower: DefenceTower in towers.get_children():
+		tower.destroy_tower()
+	for tower: DefenceTower in towers.get_children():
+		tower.queue_free()
+	for sav_block in sav_block_list:
+		var tower_scene: PackedScene = load(sav_block.get_tower_loading_path())
+		var tower: DefenceTower = tower_scene.instantiate()
+		tower.position = sav_block.tower_position
+		tower.tower_skill_levels = sav_block.tower_skill_levels
+		if tower is BarrackTower: tower.is_new_tower = true
+		towers.add_child(tower)
+	pass

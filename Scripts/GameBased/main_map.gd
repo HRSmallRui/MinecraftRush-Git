@@ -46,6 +46,7 @@ enum LevelAnimationType{
 @onready var hero_hall_head_tex: Sprite2D = $MapUI/ButtonGroups/HeroHallButton/HeadTex
 @onready var button_groups: Control = $MapUI/ButtonGroups
 @onready var star_panel: Panel = $MapUI/StarPanel
+@onready var tip_icon: Sprite2D = $MapUI/ButtonGroups/HeroHallButton/TipIcon
 
 #var difficulty_selection: PackedScene = preload("res://Scenes/UI-Components/Map/difficulty_selection.tscn")
 var current_sav: GameSaver
@@ -72,8 +73,6 @@ func _ready() -> void:
 		camera.zoom *= 1.5
 		button_groups.scale *= 1.2
 		star_panel.scale *= 1.25
-	update_check()
-	update_hero_hall()
 	achievement_process()
 	star_label.text = str(current_sav.total_stars) + " / " + str(Global.total_stars)
 	if !current_sav.has_selected_difficulty:
@@ -88,16 +87,6 @@ func _ready() -> void:
 	await path_animation_finished
 	
 	show_hidden_level()
-	pass
-
-
-func update_check():
-	for i in HeroSavBlock.hero_sav_block_library:
-		if i+1 > current_sav.hero_sav.size():
-			current_sav.hero_sav.append(HeroSavBlock.hero_sav_block_library[i])
-	current_sav.hero_sav[0].unlocked = true
-	
-	Global.sav_game_sav(current_sav)
 	pass
 
 
@@ -170,6 +159,9 @@ func _on_hero_hall_button_pressed() -> void:
 	hide_panel()
 	$MapUI.add_child(hero_hall_scene.instantiate())
 	can_control = false
+	current_sav.new_hero_unlock = false
+	tip_icon.hide()
+	Global.sav_game_sav(current_sav)
 	pass # Replace with function body.
 
 
@@ -257,27 +249,6 @@ func show_hidden_level():
 	for flag: LevelFlag in flags.get_children():
 		flag.show_from_hidden()
 		await flag.show_finished
-	pass
-
-
-func update_hero_hall():
-	var texture: Texture2D
-	match current_sav.select_hero_id:
-		0: texture = load("res://Assets/Images/UI/HeroHall/HeadTexs/Steve.png")
-		1: texture = load("res://Assets/Images/UI/HeroHall/HeadTexs/Fuchen.png")
-		2: texture = load("res://Assets/Images/UI/HeroHall/HeadTexs/艾利克斯.png")
-		3: texture = load("res://Assets/Images/UI/HeroHall/HeadTexs/塔尔辛.png")
-		4: texture = load("res://Assets/Images/UI/HeroHall/HeadTexs/鲁伯特.png")
-		5: texture = load("res://Assets/Images/UI/HeroHall/HeadTexs/空树林.png")
-		6: texture = load("res://Assets/Images/UI/HeroHall/HeadTexs/金钻.png")
-		9: texture = load("res://Assets/Images/UI/HeroHall/HeadTexs/Mike.png")
-		7: texture = load("res://Assets/Images/UI/HeroHall/HeadTexs/塞勒姆.png")
-		8: texture = load("res://Assets/Images/UI/HeroHall/HeadTexs/乔尼.png")
-		9: texture = load("res://Assets/Images/UI/HeroHall/HeadTexs/Mike.png")
-		10: texture = load("res://Assets/Images/UI/HeroHall/HeadTexs/蔷薇.png")
-		11: texture = load("res://Assets/Images/UI/HeroHall/HeadTexs/史蒂夫SP.png")
-	
-	hero_hall_head_tex.texture = texture
 	pass
 
 

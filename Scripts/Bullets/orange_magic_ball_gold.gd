@@ -32,7 +32,8 @@ func enemy_take_damage(enemy: Enemy):
 		golden_golem.enemy_type = maxi(enemy.enemy_type,Enemy.EnemyType.Big)
 		var enemy_path:Node = enemy.get_parent()
 		enemy_path.add_child(golden_golem)
-		enemy_path.remove_child(enemy)
+		enemy.process_mode = Node.PROCESS_MODE_DISABLED
+		enemy.hide()
 		golden_golem.relay_timer.wait_time = golden_during_time
 		golden_golem.relay_timer.start()
 		if Stage.instance.information_bar.current_check_member == enemy:

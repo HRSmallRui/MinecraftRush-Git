@@ -14,15 +14,25 @@ class_name BedUI
 @onready var disable_hero: CheckBox = $SelectHeroUI/DisableHero
 @onready var stage_texture: TextureRect = $StageSelectUI/StageTexture
 @onready var difficulty_button: Button = $DifficultyButton
+@onready var tech_intro_panel: Panel = $TechIntroPanel
+@onready var tech_intro_label: Label = $TechIntroPanel/TechIntroLabel
+@onready var tech_name_label: Label = $TechIntroPanel/TechNameLabel
 
 var digital_saver: DigitalFightingSaver
 var enemy_summon_editor: EnemySummonEditor
 
+static var instance: BedUI
+
 
 func _init() -> void:
+	instance = self
 	digital_saver = DigitalFightingSaver.get_digital_fighting_saver()
 	if digital_saver == null:
 		digital_saver = DigitalFightingSaver.new()
+		for i in 3:
+			var summon_block: SummonWaveBlock = SummonWaveBlock.new()
+			summon_block.summon_list.append(SummonBlock.new())
+			digital_saver.summon_block_list.append(summon_block)
 		DigitalFightingSaver.save_digital_fighting_saver(digital_saver)
 	pass
 
@@ -158,3 +168,23 @@ func _on_enemy_editor_button_pressed() -> void:
 	enemy_summon_editor.bed_ui = self
 	add_child(enemy_summon_editor)
 	pass # Replace with function body.
+
+
+func _on_book_button_pressed() -> void:
+	click_audio.play()
+	tech_intro_panel.visible = !tech_intro_panel.visible
+	tech_intro_label.text = ""
+	tech_name_label.text = ""
+	pass # Replace with function body.
+
+
+func on_tech_intro_show(tech_type: int, tech_level: int):
+	tech_intro_label.text = UpgradeLibrary.skill_intros[tech_type][tech_level-1]
+	tech_name_label.text = UpgradeLibrary.skill_names[tech_type][tech_level-1]
+	pass
+
+
+func on_tech_intro_hide():
+	tech_intro_label.text = ""
+	tech_name_label.text = ""
+	pass

@@ -22,7 +22,7 @@ func _init() -> void:
 	stage_sav.challenge_mode_tip = true
 	stage_sav.challenge_level_tip = true
 	stage_sav.hero_sav.clear()
-	for i in HeroSavBlock.hero_sav_block_library.size():
+	for i in Global.max_hero_count:
 		var sav_block: HeroSavBlock = HeroSavBlock.new(10)
 		sav_block.skill_levels = [3,3,3,3,3]
 		stage_sav.hero_sav.append(sav_block)
@@ -114,4 +114,18 @@ func final_boss_die():
 
 func on_enemy_take_damage(damage_event_data: DamageEventData):
 	total_caused_damage += damage_event_data.final_damage
+	pass
+
+
+func on_check_point_saver_forced(saver: CheckPointSaver):
+	for tower:DefenceTower in towers.get_children():
+		tower.destroy_tower()
+	for tower: DefenceTower in towers.get_children():
+		tower.queue_free()
+	for tower_block in saver.tower_sav_block_list:
+		var tower: DefenceTower = tower_block.tower_packed_scene.instantiate()
+		tower.position = tower_block.tower_position
+		tower.tower_skill_levels = tower_block.tower_skill_levels.duplicate()
+		if tower is BarrackTower: tower.is_new_tower = true
+		towers.add_child(tower)
 	pass

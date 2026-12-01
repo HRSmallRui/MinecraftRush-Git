@@ -9,10 +9,12 @@ enum TowerType{
 	Barracks,
 	Magics,
 	Bombards,
-	Others
+	Others,
+	Desktop
 }
 
 @export var type_text_list: Array[String]
+@export var tower_sav_button_scene: PackedScene
 
 @onready var button_container: VBoxContainer = $ButtonContainer
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
@@ -24,14 +26,19 @@ enum TowerType{
 @onready var magic_group: ScrollContainer = $PanelContainer/MarginContainer/MagicGroup
 @onready var bombard_group: ScrollContainer = $PanelContainer/MarginContainer/BombardGroup
 @onready var other_group: ScrollContainer = $PanelContainer/MarginContainer/OtherGroup
+@onready var desktop_group: ScrollContainer = $PanelContainer/MarginContainer/DesktopGroup
+@onready var desktop_v_box_container: VBoxContainer = $PanelContainer/MarginContainer/DesktopGroup/VBoxContainer/DesktopVBoxContainer
 
 var enter_status: bool
+var digital_fighting_saver: DigitalFightingSaver
 
 
 func _ready() -> void:
 	panel_container.hide()
 	button_container.hide()
 	update_slot_visible(TowerType.Archers)
+	digital_fighting_saver = DigitalFightingSaver.get_digital_fighting_saver()
+	loading_tower_savs()
 	pass
 
 
@@ -88,4 +95,41 @@ func update_slot_visible(current_type: TowerType):
 	magic_group.visible = current_type == TowerType.Magics
 	bombard_group.visible = current_type == TowerType.Bombards
 	other_group.visible = current_type == TowerType.Others
+	desktop_group.visible = current_type == TowerType.Desktop
 	pass
+
+
+func _on_desktop_button_pressed() -> void:
+	update_slot_visible(TowerType.Desktop)
+	pass # Replace with function body.
+
+
+func loading_tower_savs():
+	for point_saver in digital_fighting_saver.tower_group_saver_list:
+		var tower_sav_button: DigitalFightingTowerSavButton = tower_sav_button_scene.instantiate()
+		tower_sav_button.linked_digital_saver = digital_fighting_saver
+		tower_sav_button.linked_sav = point_saver
+		desktop_v_box_container.add_child(tower_sav_button)
+	pass
+
+
+func _on_save_button_pressed() -> void:
+	var sav_block: DigitalFightingTowerSavBlock = DigitalFightingTowerSavBlock.new()
+	for tower: DefenceTower in Stage.instance.towers.get_children():
+		var tower_sav_block: TowerSavBlock = TowerSavBlock.new()
+		tower_sav_block.tower_type = tower.tower_type
+		tower_sav_block.tower_id = tower.tower_id
+		tower_sav_block.tower_position = tower.position
+		tower_sav_block.tower_skill_levels = tower.tower_skill_levels.duplicate()
+		sav_block.check_saver_list.append(tower_sav_block)
+
+	
+	sav_block.time_string = Time.get_datetime_string_from_system()
+	digital_fighting_saver.tower_group_saver_list.append(sav_block)
+	
+	DigitalFightingSaver.save_digital_fighting_saver(digital_fighting_saver)
+	var tower_sav_button: DigitalFightingTowerSavButton = tower_sav_button_scene.instantiate()
+	tower_sav_button.linked_digital_saver = digital_fighting_saver
+	tower_sav_button.linked_sav = sav_block
+	desktop_v_box_container.add_child(tower_sav_button)
+	pass # Replace with function body.

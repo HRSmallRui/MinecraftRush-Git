@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://800b6mxlp0i0"]
+[gd_scene load_steps=14 format=3 uid="uid://800b6mxlp0i0"]
 
 [ext_resource type="Script" path="res://Scripts/launcher.gd" id="1_acdsp"]
 [ext_resource type="Theme" uid="uid://do2u1in3iq2nk" path="res://Assets/Resources/launcher_theme.tres" id="2_ifku4"]
@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://dp1qx85r5tt8a" path="res://Assets/Images/UI/checkbox.png" id="5_ns85s"]
 [ext_resource type="Texture2D" uid="uid://dig0qv00vymgk" path="res://Assets/Images/title.jpg" id="6_osabs"]
 [ext_resource type="Texture2D" uid="uid://yaik56ea6ea6" path="res://Assets/Images/MainTitle/logo.png" id="7_cm008"]
+[ext_resource type="Texture2D" uid="uid://wmrfvtx2x8td" path="res://Assets/Images/UI/folder.png" id="9_qkakm"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aajok"]
 bg_color = Color(0, 1, 1, 1)
@@ -257,9 +258,26 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(1, 1, 1, 0.356863)
 
+[node name="FolderButton" type="Button" parent="."]
+offset_left = 566.0
+offset_top = 890.0
+offset_right = 647.0
+offset_bottom = 969.0
+scale = Vector2(0.819358, 0.819358)
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_qb3tn")
+theme_override_font_sizes/font_size = 64
+theme_override_styles/hover = SubResource("StyleBoxFlat_aajok")
+theme_override_styles/normal = SubResource("StyleBoxFlat_37lhl")
+icon = ExtResource("9_qkakm")
+icon_alignment = 1
+
 [connection signal="pressed" from="StartButton" to="." method="_on_start_button_pressed"]
 [connection signal="pressed" from="CloseButton" to="." method="_on_close_button_pressed"]
 [connection signal="item_selected" from="Resolution/ResolutionOption" to="." method="_on_resolution_option_item_selected"]
 [connection signal="item_selected" from="Language/LanguageOption" to="." method="_on_language_option_item_selected"]
 [connection signal="pressed" from="FullScreen/FullScreenCheck" to="." method="_on_full_screen_check_pressed"]
 [connection signal="pressed" from="MouseSelection/MouseSelectionCheck" to="." method="_on_mouse_selection_check_pressed"]
+[connection signal="pressed" from="FolderButton" to="." method="_on_folder_button_pressed"]
