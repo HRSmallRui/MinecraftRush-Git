@@ -26,6 +26,8 @@ enum VersionType{
 @export var total_stars: int
 @export var total_challenges: int
 
+@export_group("Constants")
+@export var max_hero_count: int
 @export_group("TowerLoadingConstant")
 @export_file("*.tscn") var archer_loading_path_list: Array[String]
 @export_file("*.tscn") var barrack_loading_path_list: Array[String]

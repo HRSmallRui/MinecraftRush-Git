@@ -1,4 +1,4 @@
-[gd_scene load_steps=64 format=3 uid="uid://uhm8meaesci4"]
+[gd_scene load_steps=90 format=3 uid="uid://uhm8meaesci4"]
 
 [ext_resource type="Script" path="res://Scripts/GameBased/main_map.gd" id="1_ga3pc"]
 [ext_resource type="Texture2D" uid="uid://dyv6e38dhtlqh" path="res://Assets/Images/Map/map2.png" id="1_x6d7x"]
@@ -21,22 +21,132 @@
 [ext_resource type="PackedScene" uid="uid://5wpq8h2i2s8m" path="res://Scenes/UI-Components/normal_button.tscn" id="10_e3r7j"]
 [ext_resource type="Script" path="res://Scripts/UI-Components/Map/option_panel.gd" id="10_hf44j"]
 [ext_resource type="Texture2D" uid="uid://dkcf7gw74qave" path="res://Assets/Images/UI/slide.png" id="11_mjan7"]
+[ext_resource type="Texture2D" uid="uid://b65o81wdbsw7l" path="res://Assets/Images/UI/HeroHall/HeadTexs/Fuchen.png" id="11_okmlh"]
 [ext_resource type="Texture2D" uid="uid://b5f26m46ncg1l" path="res://Assets/Images/UI/Maps/herohall.png" id="11_vyg4y"]
 [ext_resource type="Script" path="res://Scripts/UI-Components/audio_mute_condition.gd" id="12_13y10"]
 [ext_resource type="Texture2D" uid="uid://cvok3mdp4hr26" path="res://Assets/Images/UI/Maps/herohall-select.png" id="12_a0eo3"]
+[ext_resource type="Texture2D" uid="uid://blkv4e7adri14" path="res://Assets/Images/UI/HeroHall/HeadTexs/艾利克斯.png" id="12_py0hh"]
 [ext_resource type="Texture2D" uid="uid://cvc5pqffrv7f" path="res://Assets/Images/UI/HeroHall/HeadTexs/Steve.png" id="13_5f68u"]
+[ext_resource type="Texture2D" uid="uid://lml6a7lv7geb" path="res://Assets/Images/UI/HeroHall/HeadTexs/塔尔辛.png" id="13_qmrcm"]
+[ext_resource type="Texture2D" uid="uid://byxg4yikn8enj" path="res://Assets/Images/UI/HeroHall/HeadTexs/鲁伯特.png" id="14_12exn"]
 [ext_resource type="Texture2D" uid="uid://c2dvgp40v1dcx" path="res://Assets/Images/UI/Maps/hero-under.png" id="14_ha8lx"]
 [ext_resource type="Texture2D" uid="uid://w6voiv18a3cl" path="res://Assets/Images/UI/Maps/附魔台.png" id="15_1blhr"]
+[ext_resource type="Texture2D" uid="uid://dyxtitvr2ciw2" path="res://Assets/Images/UI/HeroHall/HeadTexs/空树林.png" id="15_031m2"]
 [ext_resource type="Texture2D" uid="uid://b4668k64emrcb" path="res://Assets/Images/UI/Maps/附魔台(选择).png" id="16_b8ehx"]
+[ext_resource type="Texture2D" uid="uid://nee1x705546" path="res://Assets/Images/UI/HeroHall/HeadTexs/金钻.png" id="16_hnm76"]
+[ext_resource type="Texture2D" uid="uid://cwi5sukxylub0" path="res://Assets/Images/UI/HeroHall/HeadTexs/塞勒姆.png" id="17_63du3"]
 [ext_resource type="Texture2D" uid="uid://d3witkn2wkl1a" path="res://Assets/Images/UI/Maps/closebook.png" id="18_12dhn"]
+[ext_resource type="Texture2D" uid="uid://dt5shjj5mtblw" path="res://Assets/Images/UI/HeroHall/HeadTexs/乔尼.png" id="18_y8hd8"]
+[ext_resource type="Texture2D" uid="uid://dacm8l0x22p6q" path="res://Assets/Images/UI/HeroHall/HeadTexs/Mike.png" id="19_2xqn1"]
 [ext_resource type="Texture2D" uid="uid://ojwbeiddrigt" path="res://Assets/Images/UI/Maps/closebook选择.png" id="19_yncx5"]
+[ext_resource type="Texture2D" uid="uid://buvpgsqxhku2p" path="res://Assets/Images/UI/HeroHall/HeadTexs/蔷薇.png" id="20_hdjcm"]
 [ext_resource type="Texture2D" uid="uid://dhptphkshfwby" path="res://Assets/Images/UI/铁镐.png" id="20_u6wdi"]
 [ext_resource type="Texture2D" uid="uid://ddeyxbmdfbs1" path="res://Assets/Images/UI/铁镐hover.png" id="21_uuknu"]
+[ext_resource type="Texture2D" uid="uid://c5150r63utidg" path="res://Assets/Images/UI/HeroHall/HeadTexs/史蒂夫SP.png" id="21_wosxi"]
+[ext_resource type="Script" path="res://Savs/hero_sav_block.gd" id="23_rwu1y"]
 [ext_resource type="PackedScene" uid="uid://bxnvsktxw8nid" path="res://Scenes/UI-Components/Map/level_flag.tscn" id="25_5blhy"]
+[ext_resource type="Texture2D" uid="uid://dyvrq6wqotw8e" path="res://Assets/Images/UI/danger_tip.png" id="25_jj55l"]
 [ext_resource type="Texture2D" uid="uid://d1sjkrxoq5ldk" path="res://Assets/Images/UI/star.png" id="25_pof2k"]
 [ext_resource type="Script" path="res://Scripts/Classes/map_path.gd" id="26_gtiyn"]
 [ext_resource type="Texture2D" uid="uid://tg7ejbqyeqcv" path="res://Assets/Images/UI/Maps/map_path.png" id="27_bjcvd"]
 [ext_resource type="AudioStream" uid="uid://duvqp5eu8d8c3" path="res://Assets/Sounds/FXs/UIs/mcexp.wav" id="28_4awfl"]
+[ext_resource type="Script" path="res://Scripts/GameBased/Map/hero_unlock_manager.gd" id="38_1fgsn"]
+
+[sub_resource type="Resource" id="Resource_eb7wu"]
+script = ExtResource("23_rwu1y")
+hero_level = 1
+hero_exp = 0
+unlocked = true
+skill_levels = Array[int]([0, 0, 0, 0, 0])
+current_skill_point = 0
+
+[sub_resource type="Resource" id="Resource_ywf16"]
+script = ExtResource("23_rwu1y")
+hero_level = 2
+hero_exp = 0
+unlocked = false
+skill_levels = Array[int]([0, 0, 0, 0, 0])
+current_skill_point = 4
+
+[sub_resource type="Resource" id="Resource_2585x"]
+script = ExtResource("23_rwu1y")
+hero_level = 3
+hero_exp = 0
+unlocked = false
+skill_levels = Array[int]([0, 0, 0, 0, 0])
+current_skill_point = 8
+
+[sub_resource type="Resource" id="Resource_3kusx"]
+script = ExtResource("23_rwu1y")
+hero_level = 4
+hero_exp = 0
+unlocked = false
+skill_levels = Array[int]([0, 0, 0, 0, 0])
+current_skill_point = 12
+
+[sub_resource type="Resource" id="Resource_y1pmt"]
+script = ExtResource("23_rwu1y")
+hero_level = 5
+hero_exp = 0
+unlocked = false
+skill_levels = Array[int]([0, 0, 0, 0, 0])
+current_skill_point = 16
+
+[sub_resource type="Resource" id="Resource_hasn5"]
+script = ExtResource("23_rwu1y")
+hero_level = 5
+hero_exp = 0
+unlocked = false
+skill_levels = Array[int]([0, 0, 0, 0, 0])
+current_skill_point = 16
+
+[sub_resource type="Resource" id="Resource_bjnrs"]
+script = ExtResource("23_rwu1y")
+hero_level = 5
+hero_exp = 0
+unlocked = false
+skill_levels = Array[int]([0, 0, 0, 0, 0])
+current_skill_point = 16
+
+[sub_resource type="Resource" id="Resource_uuurn"]
+script = ExtResource("23_rwu1y")
+hero_level = 5
+hero_exp = 0
+unlocked = false
+skill_levels = Array[int]([0, 0, 0, 0, 0])
+current_skill_point = 16
+
+[sub_resource type="Resource" id="Resource_cxmy5"]
+script = ExtResource("23_rwu1y")
+hero_level = 5
+hero_exp = 0
+unlocked = false
+skill_levels = Array[int]([0, 0, 0, 0, 0])
+current_skill_point = 16
+
+[sub_resource type="Resource" id="Resource_jwq24"]
+script = ExtResource("23_rwu1y")
+hero_level = 6
+hero_exp = 0
+unlocked = false
+skill_levels = Array[int]([0, 0, 0, 0, 0])
+current_skill_point = 20
+
+[sub_resource type="Resource" id="Resource_2it2t"]
+script = ExtResource("23_rwu1y")
+hero_level = 5
+hero_exp = 0
+unlocked = false
+skill_levels = Array[int]([0, 0, 0, 0, 0])
+current_skill_point = 16
+
+[sub_resource type="Resource" id="Resource_b5wjf"]
+script = ExtResource("23_rwu1y")
+hero_level = 10
+hero_exp = 0
+unlocked = false
+skill_levels = Array[int]([0, 0, 0, 0, 0])
+current_skill_point = 36
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ghyds"]
 size = Vector2(1953, 894)
@@ -1550,6 +1660,14 @@ upgrade_ui_mobile_scene = ExtResource("7_ypg45")
 seen_book_mobile_scene = ExtResource("8_fcra7")
 difficulty_selection_scene = ExtResource("9_v1eho")
 
+[node name="HeroUnlockManager" type="Node" parent="." node_paths=PackedStringArray("tip_icon", "hero_head_sprite")]
+script = ExtResource("38_1fgsn")
+tip_icon = NodePath("../MapUI/ButtonGroups/HeroHallButton/TipIcon")
+hero_head_sprite = NodePath("../MapUI/ButtonGroups/HeroHallButton/HeadTex")
+hero_head_tex_list = Array[Texture2D]([ExtResource("13_5f68u"), ExtResource("11_okmlh"), ExtResource("12_py0hh"), ExtResource("13_qmrcm"), ExtResource("14_12exn"), ExtResource("15_031m2"), ExtResource("16_hnm76"), ExtResource("17_63du3"), ExtResource("18_y8hd8"), ExtResource("19_2xqn1"), ExtResource("20_hdjcm"), ExtResource("21_wosxi")])
+hero_sav_block_list = Array[ExtResource("23_rwu1y")]([SubResource("Resource_eb7wu"), SubResource("Resource_ywf16"), SubResource("Resource_2585x"), SubResource("Resource_3kusx"), SubResource("Resource_y1pmt"), SubResource("Resource_hasn5"), SubResource("Resource_bjnrs"), SubResource("Resource_uuurn"), SubResource("Resource_cxmy5"), SubResource("Resource_jwq24"), SubResource("Resource_2it2t"), SubResource("Resource_b5wjf")])
+hero_unlock_level_count_list = Array[int]([0, 3, 6, 8, 9, 18, 18, 12, 14, -1, 16, 20])
+
 [node name="Map" type="Sprite2D" parent="."]
 texture = ExtResource("1_x6d7x")
 
@@ -1756,6 +1874,11 @@ offset_bottom = 268.0
 scale = Vector2(0.397973, 0.397973)
 disabled = true
 button_title = "英雄殿堂"
+
+[node name="TipIcon" type="Sprite2D" parent="MapUI/ButtonGroups/HeroHallButton"]
+position = Vector2(115, 4)
+scale = Vector2(0.742697, 0.742697)
+texture = ExtResource("25_jj55l")
 
 [node name="UpgradeButton" type="TextureButton" parent="MapUI/ButtonGroups"]
 layout_mode = 0

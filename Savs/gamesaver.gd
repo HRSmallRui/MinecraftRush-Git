@@ -15,6 +15,7 @@ enum Difficulty{
 @export var total_bedrocks: int
 @export var has_selected_difficulty: bool
 @export_group("英雄相关")
+@export var new_hero_unlock: bool = false
 @export var select_hero_id: int = 0
 @export var hero_sav: Array[HeroSavBlock] = [
 	HeroSavBlock.new(1,0,true)
