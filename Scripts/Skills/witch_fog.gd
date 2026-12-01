@@ -1,5 +1,7 @@
 extends SkillConditionArea2D
 
+@export var hurt_buff_scene: PackedScene
+
 @onready var shot_timer: Timer = $ShotTimer
 @onready var fog_audio: AudioStreamPlayer = $FogAudio
 
@@ -41,5 +43,8 @@ func _on_shot_timer_timeout() -> void:
 			if!(enemy_group.has("undead") or enemy_group.has("no_live")):
 				enemy.take_damage(damage,DataProcess.DamageType.TrueDamage,0,)
 			var buff: PropertyBuff = buff_scene.instantiate()
+			var hurt_buff: PropertyBuff = hurt_buff_scene.instantiate()
+			hurt_buff.duration = 0.5
+			enemy.buffs.add_child(hurt_buff)
 			enemy.buffs.add_child(buff)
 	pass # Replace with function body.
