@@ -23,6 +23,10 @@ func _init() -> void:
 	digital_saver = DigitalFightingSaver.get_digital_fighting_saver()
 	if digital_saver == null:
 		digital_saver = DigitalFightingSaver.new()
+		for i in 3:
+			var summon_block: SummonWaveBlock = SummonWaveBlock.new()
+			summon_block.summon_list.append(SummonBlock.new())
+			digital_saver.summon_block_list.append(summon_block)
 		DigitalFightingSaver.save_digital_fighting_saver(digital_saver)
 	pass
 

@@ -115,3 +115,17 @@ func final_boss_die():
 func on_enemy_take_damage(damage_event_data: DamageEventData):
 	total_caused_damage += damage_event_data.final_damage
 	pass
+
+
+func on_check_point_saver_forced(saver: CheckPointSaver):
+	for tower:DefenceTower in towers.get_children():
+		tower.destroy_tower()
+	for tower: DefenceTower in towers.get_children():
+		tower.queue_free()
+	for tower_block in saver.tower_sav_block_list:
+		var tower: DefenceTower = tower_block.tower_packed_scene.instantiate()
+		tower.position = tower_block.tower_position
+		tower.tower_skill_levels = tower_block.tower_skill_levels.duplicate()
+		if tower is BarrackTower: tower.is_new_tower = true
+		towers.add_child(tower)
+	pass

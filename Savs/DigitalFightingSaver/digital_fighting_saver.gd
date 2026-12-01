@@ -7,6 +7,7 @@ class_name DigitalFightingSaver
 @export var ban_hero: bool = false
 @export var select_map_id: int
 @export var difficulty: GameSaver.Difficulty = GameSaver.Difficulty.NORMAL
+@export var tower_group_saver_list: Array[DigitalFightingTowerSavBlock]
 
 
 static func get_digital_fighting_saver() -> DigitalFightingSaver:

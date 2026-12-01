@@ -1,36 +1,130 @@
-[gd_resource type="Resource" script_class="DigitalFightingSaver" load_steps=9 format=3]
+[gd_resource type="Resource" script_class="DigitalFightingSaver" load_steps=25 format=3 uid="uid://dxxc5vqfucxq0"]
 
-[ext_resource type="Script" path="res://Savs/DigitalFightingSaver/digital_fighting_saver.gd" id="1_m1hsp"]
-[ext_resource type="Script" path="res://Library/EnemySummon/wave_block.gd" id="3_7iq4l"]
-[ext_resource type="Script" path="res://Library/EnemySummon/summon_block.gd" id="3_xcjmg"]
-[ext_resource type="Script" path="res://Library/EnemySummon/enemy_summon_digital_fighting.gd" id="4_h84vm"]
+[ext_resource type="Script" path="res://Savs/DigitalFightingSaver/digital_fighting_saver.gd" id="1_rboao"]
+[ext_resource type="Script" path="res://Library/EnemySummon/wave_block.gd" id="2_8s4yr"]
+[ext_resource type="Script" path="res://Library/EnemySummon/summon_block.gd" id="3_wqhse"]
+[ext_resource type="Script" path="res://Savs/DigitalFightingSaver/digital_fighting_tower_sav_block.gd" id="4_kr3ma"]
+[ext_resource type="Script" path="res://Savs/CheckPointSaver/tower_sav_block.gd" id="5_wsknv"]
 
-[sub_resource type="Resource" id="Resource_yl7dw"]
-script = ExtResource("4_h84vm")
-enemy_id = 32
-summon_count = 2
-time_interval = 1.0
+[sub_resource type="Resource" id="Resource_x187a"]
+script = ExtResource("3_wqhse")
 
-[sub_resource type="Resource" id="Resource_8tcx2"]
-script = ExtResource("3_7iq4l")
+[sub_resource type="Resource" id="Resource_fh5fp"]
+script = ExtResource("2_8s4yr")
 calculate_time = false
-summon_list = Array[ExtResource("3_xcjmg")]([SubResource("Resource_yl7dw")])
+summon_list = Array[ExtResource("3_wqhse")]([SubResource("Resource_x187a")])
 
-[sub_resource type="Resource" id="Resource_gpvvb"]
-script = ExtResource("3_7iq4l")
-calculate_time = false
-summon_list = Array[ExtResource("3_xcjmg")]([])
+[sub_resource type="Resource" id="Resource_xw5fs"]
+script = ExtResource("3_wqhse")
 
-[sub_resource type="Resource" id="Resource_1t18n"]
-script = ExtResource("3_7iq4l")
+[sub_resource type="Resource" id="Resource_6dpej"]
+script = ExtResource("2_8s4yr")
 calculate_time = false
-summon_list = Array[ExtResource("3_xcjmg")]([])
+summon_list = Array[ExtResource("3_wqhse")]([SubResource("Resource_xw5fs")])
+
+[sub_resource type="Resource" id="Resource_37mmn"]
+script = ExtResource("3_wqhse")
+
+[sub_resource type="Resource" id="Resource_k4vio"]
+script = ExtResource("2_8s4yr")
+calculate_time = false
+summon_list = Array[ExtResource("3_wqhse")]([SubResource("Resource_37mmn")])
+
+[sub_resource type="Resource" id="Resource_eeaqg"]
+script = ExtResource("5_wsknv")
+tower_type = 4
+tower_id = 0
+tower_skill_levels = Array[int]([])
+tower_position = Vector2(1087, 510)
+
+[sub_resource type="Resource" id="Resource_rw2gt"]
+script = ExtResource("5_wsknv")
+tower_type = 4
+tower_id = 0
+tower_skill_levels = Array[int]([])
+tower_position = Vector2(1364, 510)
+
+[sub_resource type="Resource" id="Resource_hobmr"]
+script = ExtResource("5_wsknv")
+tower_type = 4
+tower_id = 0
+tower_skill_levels = Array[int]([])
+tower_position = Vector2(1665, 510)
+
+[sub_resource type="Resource" id="Resource_o8vt7"]
+script = ExtResource("5_wsknv")
+tower_type = 4
+tower_id = 0
+tower_skill_levels = Array[int]([])
+tower_position = Vector2(1731, 668)
+
+[sub_resource type="Resource" id="Resource_fiqii"]
+script = ExtResource("5_wsknv")
+tower_type = 4
+tower_id = 0
+tower_skill_levels = Array[int]([])
+tower_position = Vector2(1538, 668)
+
+[sub_resource type="Resource" id="Resource_yc2ds"]
+script = ExtResource("5_wsknv")
+tower_type = 4
+tower_id = 0
+tower_skill_levels = Array[int]([])
+tower_position = Vector2(1234, 668)
+
+[sub_resource type="Resource" id="Resource_0gncj"]
+script = ExtResource("5_wsknv")
+tower_type = 4
+tower_id = 0
+tower_skill_levels = Array[int]([])
+tower_position = Vector2(944, 667)
+
+[sub_resource type="Resource" id="Resource_4jroh"]
+script = ExtResource("5_wsknv")
+tower_type = 1
+tower_id = 0
+tower_skill_levels = Array[int]([0, 0, 0])
+tower_position = Vector2(193, 510)
+
+[sub_resource type="Resource" id="Resource_60sd1"]
+script = ExtResource("5_wsknv")
+tower_type = 2
+tower_id = 1
+tower_skill_levels = Array[int]([])
+tower_position = Vector2(638, 667)
+
+[sub_resource type="Resource" id="Resource_1nbh5"]
+script = ExtResource("5_wsknv")
+tower_type = 1
+tower_id = 3
+tower_skill_levels = Array[int]([0, 1, 0])
+tower_position = Vector2(492, 510)
+
+[sub_resource type="Resource" id="Resource_4eq26"]
+script = ExtResource("5_wsknv")
+tower_type = 0
+tower_id = 1
+tower_skill_levels = Array[int]([0, 0])
+tower_position = Vector2(338, 667)
+
+[sub_resource type="Resource" id="Resource_ubobo"]
+script = ExtResource("5_wsknv")
+tower_type = 3
+tower_id = 0
+tower_skill_levels = Array[int]([])
+tower_position = Vector2(788, 510)
+
+[sub_resource type="Resource" id="Resource_7mjju"]
+script = ExtResource("4_kr3ma")
+check_saver_list = Array[ExtResource("5_wsknv")]([SubResource("Resource_eeaqg"), SubResource("Resource_rw2gt"), SubResource("Resource_hobmr"), SubResource("Resource_o8vt7"), SubResource("Resource_fiqii"), SubResource("Resource_yc2ds"), SubResource("Resource_0gncj"), SubResource("Resource_4jroh"), SubResource("Resource_60sd1"), SubResource("Resource_1nbh5"), SubResource("Resource_4eq26"), SubResource("Resource_ubobo")])
+time_string = "2026-12-01T18:55:45"
 
 [resource]
-script = ExtResource("1_m1hsp")
-hero_id = 4
+script = ExtResource("1_rboao")
+hero_id = 0
 tech_level_list = Array[int]([5, 5, 5, 5, 5, 5])
-summon_block_list = Array[ExtResource("3_7iq4l")]([SubResource("Resource_8tcx2"), SubResource("Resource_gpvvb"), SubResource("Resource_1t18n")])
+summon_block_list = Array[ExtResource("2_8s4yr")]([SubResource("Resource_fh5fp"), SubResource("Resource_6dpej"), SubResource("Resource_k4vio")])
 ban_hero = false
 select_map_id = 0
 difficulty = 1
+tower_group_saver_list = Array[ExtResource("4_kr3ma")]([SubResource("Resource_7mjju")])
