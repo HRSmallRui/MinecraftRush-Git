@@ -4,7 +4,6 @@ var can_control: bool = false
 
 
 func _ready() -> void:
-	hero_unlock_check()
 	get_tree().paused = true
 	await $AnimationPlayer.animation_finished
 	var health: int = Stage.instance.current_health
@@ -117,24 +116,4 @@ func save_reward(star_count: int):
 	Global.sav_game_sav(Stage.instance.stage_sav)
 	print(Map.level_animation_type)
 	print(Map.animation_stage_count)
-	pass
-
-
-func hero_unlock_check():
-	var hero_list: Array[HeroSavBlock] = Stage.instance.stage_sav.hero_sav
-	match Stage.instance.stage_count:
-		3: hero_list[1].unlocked = true #Fuchen
-		6: hero_list[2].unlocked = true #Alex
-		8: hero_list[3].unlocked = true #Talzin
-		9: hero_list[4].unlocked = true #Robort
-		12: hero_list[7].unlocked = true #Salem
-		14: hero_list[8].unlocked = true #Johnny
-		16: hero_list[10].unlocked = true #Rosa
-		18: 
-			hero_list[5].unlocked = true #KongShuLin
-			hero_list[6].unlocked = true #GoldenDiamond
-		
-		20: hero_list[11].unlocked = true #Steve
-	
-	Global.sav_game_sav(Stage.instance.stage_sav)
 	pass
