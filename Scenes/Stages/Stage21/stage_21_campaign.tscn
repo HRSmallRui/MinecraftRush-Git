@@ -1,0 +1,26 @@
+[gd_scene load_steps=6 format=3 uid="uid://bo8ryt42x2cio"]
+
+[ext_resource type="PackedScene" uid="uid://05u6aueicvo4" path="res://Scenes/Classes/stage_class.tscn" id="1_vg4nj"]
+[ext_resource type="Script" path="res://Library/EnemySummon/stage_summon_config.gd" id="2_v8xyw"]
+[ext_resource type="AudioStream" uid="uid://b40dsvim02cjc" path="res://Assets/Sounds/Music/雪域-准备1.ogg" id="3_7vxgd"]
+[ext_resource type="AudioStream" uid="uid://db38ef475siyi" path="res://Assets/Sounds/Music/雪域-战斗1.mp3" id="4_xi2wq"]
+
+[sub_resource type="Resource" id="Resource_akd2d"]
+script = ExtResource("2_v8xyw")
+next_wave_timers = Array[float]([0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0])
+wave_exist_timers = Array[float]([0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0])
+wave_money_get = Array[int]([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
+reinforce_cooling_fast = Array[float]([0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0])
+firerain_cooling_fast = Array[float]([0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0])
+hero_skill_cooling_fast = Array[float]([0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0])
+
+[node name="Stage21Campaign" instance=ExtResource("1_vg4nj")]
+stage_count = 21
+total_waves = 15
+stage_summon_config = SubResource("Resource_akd2d")
+
+[node name="PreparationMusic" parent="Musics" index="0"]
+stream = ExtResource("3_7vxgd")
+
+[node name="BattleMusic" parent="Musics" index="1"]
+stream = ExtResource("4_xi2wq")
