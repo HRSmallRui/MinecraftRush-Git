@@ -1,9 +1,18 @@
-[gd_scene load_steps=6 format=3 uid="uid://bo8ryt42x2cio"]
+[gd_scene load_steps=19 format=3 uid="uid://bo8ryt42x2cio"]
 
 [ext_resource type="PackedScene" uid="uid://05u6aueicvo4" path="res://Scenes/Classes/stage_class.tscn" id="1_vg4nj"]
+[ext_resource type="Texture2D" uid="uid://df3w2mo1stp1p" path="res://Assets/Images/Stages/Stage21/stage21.png" id="2_fpn6g"]
 [ext_resource type="Script" path="res://Library/EnemySummon/stage_summon_config.gd" id="2_v8xyw"]
 [ext_resource type="AudioStream" uid="uid://b40dsvim02cjc" path="res://Assets/Sounds/Music/雪域-准备1.ogg" id="3_7vxgd"]
 [ext_resource type="AudioStream" uid="uid://db38ef475siyi" path="res://Assets/Sounds/Music/雪域-战斗1.mp3" id="4_xi2wq"]
+[ext_resource type="Texture2D" uid="uid://cu8da0omcjwp8" path="res://Assets/Images/Stages/Stage21/stage21-based.png" id="6_yogf7"]
+[ext_resource type="Texture2D" uid="uid://cb7n0rp6m5v2t" path="res://Assets/Images/Stages/Flag.png" id="7_228km"]
+[ext_resource type="Texture2D" uid="uid://dwfkdmrvgyyal" path="res://Assets/Images/Stages/Stage21/stage21-based2.png" id="7_p8wro"]
+[ext_resource type="Texture2D" uid="uid://be7ey5njqh1q6" path="res://Assets/Images/Stages/Stage21/normal_tree_mask1.png" id="8_cv7f4"]
+[ext_resource type="Texture2D" uid="uid://bqwaj8r6x4mi0" path="res://Assets/Images/Stages/Stage21/normal_tree_mask2.png" id="9_xvhuf"]
+[ext_resource type="Texture2D" uid="uid://b63q2ekc7acyg" path="res://Assets/Images/Stages/Stage21/normal_house.png" id="10_f2kqy"]
+[ext_resource type="Texture2D" uid="uid://cieq51m06uenr" path="res://Assets/Images/Stages/Stage21/tree_mask3.png" id="11_cfac5"]
+[ext_resource type="Texture2D" uid="uid://c1afg2hx3m4yi" path="res://Assets/Images/Stages/Stage21/tree_mask4.png" id="12_y8th3"]
 
 [sub_resource type="Resource" id="Resource_akd2d"]
 script = ExtResource("2_v8xyw")
@@ -14,13 +23,99 @@ reinforce_cooling_fast = Array[float]([0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0
 firerain_cooling_fast = Array[float]([0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0])
 hero_skill_cooling_fast = Array[float]([0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0])
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bri0s"]
+size = Vector2(2000, 1100)
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_migps"]
+vertices = PackedVector2Array(-7.0625, 1103.02, -13.9297, -4.96094, 1513.43, -0.0234375, 1530.09, 106.781, 1746.13, 805.453, 1737.28, 1107.97, 1685.62, 153.023, 2014.95, 561.602, 2011.09, 148.148)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 0, 3, 6), PackedInt32Array(7, 4, 6, 8)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-24, -15, 1522, -10, 1539, 99, 1687, 143, 2021, 138, 2025, 566, 1756, 810, 1747, 1118, -17, 1113)])
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_6g1oa"]
+vertices = PackedVector2Array(1213.56, 8.03125, 1361.29, 8.85156, 1276.35, 82.2578, 1183.11, 57.2734, 659.539, 32.1719, 665.047, 7, 767.969, 7, 752.641, 64.2578, 683.383, 190.898, 618.852, 121.703, 531.898, 263.609, 629.328, 276.008, 587.219, 357.141, 487.977, 367.063, 487.008, 475.391, 576.82, 471.477, 513.313, 552.344, 549.398, 633.313, 617.406, 573.469, 602.477, 688.313, 1154.26, 143.82, 1249.7, 164.344, 1170.73, 244.539, 1268.48, 264.469, 1206.92, 349.219, 1255.14, 412.492, 1308.93, 336.273, 1343.63, 424.523, 1274.22, 482.477, 1367.56, 495.047, 689.906, 650.359, 682.633, 742.742, 1749.11, 249, 2004.9, 249, 2004.09, 331.938, 1815.44, 331, 1719.68, 342.203, 1610.98, 280.344, 1614.41, 380.391, 1517.65, 341.594, 1466.25, 400.906, 1532.83, 465.031, 1466.67, 533.156, 1382.03, 586.297, 1264.91, 538.352, 1303.99, 625.32, 1133.18, 650.008, 1206.88, 559.969, 965.031, 563.977, 1010.23, 652.008, 878.844, 670.203, 789.352, 598.531, 787.383, 698.18, 785.023, 709.867, 762.617, 797.406, 831.656, 873.563, 878.5, 787.758, 986.891, 949.367, 888.75, 946.961, 927.938, 1043.9, 1027.78, 1077.87, 929.711, 1099.9, 1023.42, 1109.11)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7, 8), PackedInt32Array(9, 4, 8), PackedInt32Array(10, 9, 8, 11), PackedInt32Array(10, 11, 12, 13), PackedInt32Array(14, 13, 12, 15, 16), PackedInt32Array(17, 16, 15, 18, 19), PackedInt32Array(20, 3, 2, 21, 22), PackedInt32Array(22, 21, 23, 24), PackedInt32Array(25, 24, 23, 26, 27), PackedInt32Array(28, 25, 27, 29), PackedInt32Array(19, 18, 30, 31), PackedInt32Array(32, 33, 34, 35), PackedInt32Array(32, 35, 36, 37), PackedInt32Array(37, 36, 38, 39), PackedInt32Array(40, 39, 38, 41, 42), PackedInt32Array(29, 40, 42, 43), PackedInt32Array(44, 28, 29, 43, 45), PackedInt32Array(44, 45, 46, 47), PackedInt32Array(48, 47, 46, 49), PackedInt32Array(48, 49, 50, 51), PackedInt32Array(51, 50, 52, 30), PackedInt32Array(31, 30, 52, 53, 54), PackedInt32Array(55, 54, 53, 56, 57), PackedInt32Array(58, 55, 57), PackedInt32Array(59, 58, 57, 60), PackedInt32Array(61, 59, 60, 62)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(657, -3, 650, 29, 610, 117, 523, 259, 478, 365, 477, 477, 504, 556, 541, 639, 596, 696, 677, 751, 756, 805, 824, 880, 880, 952, 918, 1046, 920, 1109, 1032, 1120, 1038, 1077, 996, 945, 886, 781, 796, 706, 881, 680, 1011, 662, 1134, 660, 1307, 635, 1387, 595, 1473, 541, 1540, 472, 1620, 389, 1722, 352, 1816, 341, 2014, 342, 2015, 239, 1922, 239, 1748, 239, 1607, 271, 1511, 334, 1459, 394, 1372, 477, 1353, 421, 1318, 332, 1278, 261, 1260, 165, 1285, 88, 1388, -1, 1208, -2, 1174, 53, 1144, 143, 1161, 247, 1198, 354, 1246, 417, 1264, 483, 1256, 531, 1205, 550, 964, 554, 786, 589, 692, 638, 626, 568, 587, 470, 597, 360, 638, 281, 692, 196, 762, 68, 781, -3)])
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k20yn"]
+size = Vector2(2040, 1150)
+
 [node name="Stage21Campaign" instance=ExtResource("1_vg4nj")]
 stage_count = 21
+current_money = 960
 total_waves = 15
+stage_map_start_image = ExtResource("2_fpn6g")
 stage_summon_config = SubResource("Resource_akd2d")
+
+[node name="CollisionShape2D" parent="StageCamera" index="0"]
+position = Vector2(1000, 550)
+shape = SubResource("RectangleShape2D_bri0s")
 
 [node name="PreparationMusic" parent="Musics" index="0"]
 stream = ExtResource("3_7vxgd")
 
 [node name="BattleMusic" parent="Musics" index="1"]
 stream = ExtResource("4_xi2wq")
+
+[node name="BasedSprite" parent="Background" index="0"]
+texture = ExtResource("6_yogf7")
+
+[node name="ProtectionPoint" parent="Background/BasedSprite" index="0"]
+position = Vector2(953, 991)
+
+[node name="BasedSprite2" type="Sprite2D" parent="Background" index="1"]
+visible = false
+z_index = -1
+y_sort_enabled = true
+texture = ExtResource("7_p8wro")
+centered = false
+
+[node name="Flag" parent="Background" index="3"]
+position = Vector2(874, 1005)
+
+[node name="Flag2" type="Sprite2D" parent="Background" index="4"]
+position = Vector2(1028, 996)
+texture = ExtResource("7_228km")
+offset = Vector2(-7, -22)
+region_enabled = true
+region_rect = Rect2(40, 38, 40, 73)
+
+[node name="NormalTreeMask1" type="Sprite2D" parent="Background" index="6"]
+position = Vector2(1860, 967)
+texture = ExtResource("8_cv7f4")
+offset = Vector2(-107, -342)
+
+[node name="NormalTreeMask2" type="Sprite2D" parent="Background" index="7"]
+position = Vector2(498, 1033)
+texture = ExtResource("9_xvhuf")
+offset = Vector2(-107, -342)
+
+[node name="NormalHouse" type="Sprite2D" parent="Background" index="8"]
+position = Vector2(1490, 1075)
+texture = ExtResource("10_f2kqy")
+offset = Vector2(19, -206)
+
+[node name="TreeMask1" type="Sprite2D" parent="Background" index="9"]
+position = Vector2(213, 429)
+texture = ExtResource("11_cfac5")
+offset = Vector2(71, -170)
+
+[node name="TreeMask2" type="Sprite2D" parent="Background" index="10"]
+position = Vector2(1768, 128)
+texture = ExtResource("12_y8th3")
+offset = Vector2(-1, -50)
+
+[node name="StageNavigationRegion" parent="." index="8"]
+navigation_polygon = SubResource("NavigationPolygon_migps")
+
+[node name="FirerainRandomRegion" parent="FirerainRandomRegions" index="0"]
+navigation_polygon = SubResource("NavigationPolygon_6g1oa")
+
+[node name="CollisionShape2D" parent="ClickArea" index="0"]
+position = Vector2(997, 542)
+shape = SubResource("RectangleShape2D_k20yn")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="PathArea" index="0"]
+polygon = PackedVector2Array(659, -4, 644, 51, 591, 152, 539, 246, 497, 317, 478, 399, 480, 495, 511, 572, 559, 648, 620, 716, 704, 769, 802, 847, 868, 931, 912, 1011, 924, 1106, 1032, 1105, 1019, 1004, 924, 824, 797, 708, 835, 693, 971, 662, 1088, 656, 1209, 655, 1332, 623, 1448, 556, 1546, 463, 1634, 378, 1746, 351, 1855, 336, 2010, 344, 2010, 234, 1874, 239, 1722, 245, 1619, 271, 1509, 335, 1459, 397, 1374, 481, 1346, 405, 1295, 296, 1254, 168, 1275, 98, 1388, -4, 1210, -5, 1180, 43, 1149, 124, 1152, 204, 1177, 299, 1209, 371, 1257, 431, 1261, 495, 1247, 540, 1151, 551, 995, 559, 881, 572, 761, 605, 693, 640, 614, 556, 581, 469, 587, 370, 640, 273, 691, 201, 744, 105, 772, -1)
+
+[node name="HeroSummonMarker" parent="." index="21"]
+position = Vector2(956, 999)

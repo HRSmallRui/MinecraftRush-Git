@@ -303,5 +303,6 @@ func move_to_last_stage():
 				camera.position = flag.global_position
 				await get_tree().process_frame
 				camera.position_smoothing_enabled = true
+				
 				break
 	pass
