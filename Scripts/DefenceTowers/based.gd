@@ -9,7 +9,8 @@ extends Node2D
 
 func _ready() -> void:
 	update_based_skin(tower.based_skin)
-	tower.tower_skin_changed.connect(update_based_skin)
+	if not Engine.is_editor_hint():
+		tower.tower_skin_changed.connect(update_based_skin)
 	pass
 
 
