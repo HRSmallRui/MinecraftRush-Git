@@ -8,19 +8,8 @@ extends Node2D
 
 
 func _ready() -> void:
-	var load_path: String = "res://Assets/Images/DefenceTowers/Based/"
-	if tower.based_skin == DefenceTower.BasedSkin.Royal: load_path += "royal-"
-	elif tower.based_skin == DefenceTower.BasedSkin.Jungle: load_path += "jungle-"
-	elif tower.based_skin == DefenceTower.BasedSkin.Desert: load_path += "desert-"
-	elif tower.based_skin == DefenceTower.BasedSkin.Rising: load_path += "rising-"
-	elif tower.based_skin == DefenceTower.BasedSkin.Mountain: load_path += "mountain-"
-	elif tower.based_skin == DefenceTower.BasedSkin.Swamp: load_path += "swamp-"
-	
-	if tower.tower_type == DefenceTower.TowerType.Based: load_path += "tower"
-	else: load_path += "build"
-	
-	based_sprite.texture = load(load_path + ".png")
-	based_sprite_select.texture = load(load_path + "-select.png")
+	update_based_skin(tower.based_skin)
+	tower.tower_skin_changed.connect(update_based_skin)
 	pass
 
 
@@ -33,4 +22,22 @@ func select():
 func select_cancel():
 	based_sprite.show()
 	based_sprite_select.hide()
+	pass
+
+
+func update_based_skin(based_skin_type: DefenceTower.BasedSkin):
+	var load_path: String = "res://Assets/Images/DefenceTowers/Based/"
+	if based_skin_type == DefenceTower.BasedSkin.Royal: load_path += "royal-"
+	elif based_skin_type == DefenceTower.BasedSkin.Jungle: load_path += "jungle-"
+	elif based_skin_type == DefenceTower.BasedSkin.Desert: load_path += "desert-"
+	elif based_skin_type == DefenceTower.BasedSkin.Rising: load_path += "rising-"
+	elif based_skin_type == DefenceTower.BasedSkin.Mountain: load_path += "mountain-"
+	elif based_skin_type == DefenceTower.BasedSkin.Swamp: load_path += "swamp-"
+	elif based_skin_type == DefenceTower.BasedSkin.Snow: load_path += "snow-"
+	
+	if tower.tower_type == DefenceTower.TowerType.Based: load_path += "tower"
+	else: load_path += "build"
+	
+	based_sprite.texture = load(load_path + ".png")
+	based_sprite_select.texture = load(load_path + "-select.png")
 	pass

@@ -2,13 +2,15 @@ extends Node2D
 class_name DefenceTower
 
 signal tower_unlock
+signal tower_skin_changed(skin_type: BasedSkin)
 
 enum TowerType{
 	Archer,
 	Barrack,
 	Magic,
 	Bombard,
-	Based
+	Based,
+	Other
 }
 
 enum BasedSkin{
@@ -17,7 +19,8 @@ enum BasedSkin{
 	Desert,
 	Rising,
 	Mountain,
-	Swamp
+	Swamp,
+	Snow
 }
 
 @export var tower_type: TowerType
