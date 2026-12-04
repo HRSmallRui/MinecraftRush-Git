@@ -20,7 +20,8 @@ enum BasedSkin{
 	Rising,
 	Mountain,
 	Swamp,
-	Snow
+	Snow,
+	Snow2
 }
 
 @export var tower_type: TowerType

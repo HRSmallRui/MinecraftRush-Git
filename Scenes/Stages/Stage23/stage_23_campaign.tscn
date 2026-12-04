@@ -1,9 +1,22 @@
-[gd_scene load_steps=6 format=3 uid="uid://cf71n577ipiqq"]
+[gd_scene load_steps=21 format=3 uid="uid://cf71n577ipiqq"]
 
 [ext_resource type="PackedScene" uid="uid://05u6aueicvo4" path="res://Scenes/Classes/stage_class.tscn" id="1_jncis"]
+[ext_resource type="Texture2D" uid="uid://c271i7ehsqnyx" path="res://Assets/Images/Stages/Stage23/stage23.png" id="2_f4xbx"]
 [ext_resource type="Script" path="res://Library/EnemySummon/stage_summon_config.gd" id="2_ry611"]
 [ext_resource type="AudioStream" uid="uid://dnwaskgi325ss" path="res://Assets/Sounds/Music/雪域-准备2.mp3" id="3_m7plj"]
 [ext_resource type="AudioStream" uid="uid://blhf3x00lkkmd" path="res://Assets/Sounds/Music/雪域-战斗2.mp3" id="4_6vsdc"]
+[ext_resource type="Texture2D" uid="uid://d2rl66vbfwcs7" path="res://Assets/Images/Stages/Stage23/stage23-based.png" id="5_dl74v"]
+[ext_resource type="Texture2D" uid="uid://pe1sf035jhvg" path="res://Assets/Animations/StageComponents/保护点.png" id="7_qy44v"]
+[ext_resource type="Texture2D" uid="uid://3nagn08ej1bl" path="res://Assets/Images/Stages/Stage23/chair.png" id="7_v1f53"]
+[ext_resource type="Script" path="res://Scripts/Stages/protection_point.gd" id="8_7yb74"]
+[ext_resource type="Texture2D" uid="uid://gcirrkxdix2u" path="res://Assets/Images/Stages/Stage23/wall1.png" id="8_o8k5x"]
+[ext_resource type="Texture2D" uid="uid://cb7n0rp6m5v2t" path="res://Assets/Images/Stages/Flag.png" id="9_5e7ib"]
+[ext_resource type="Texture2D" uid="uid://csp1018ovgsf2" path="res://Assets/Images/Stages/Stage23/wall2.png" id="9_tvyx5"]
+[ext_resource type="Texture2D" uid="uid://hyhqh2tsk2w2" path="res://Assets/Images/Stages/Stage23/pillar1.png" id="10_xihs2"]
+[ext_resource type="Texture2D" uid="uid://cy1p4jmv2shdh" path="res://Assets/Images/Stages/Stage23/pillar2.png" id="11_vak4a"]
+[ext_resource type="Texture2D" uid="uid://c05uxgxoq8m56" path="res://Assets/Images/Stages/Stage23/pillar3.png" id="12_l53y1"]
+[ext_resource type="Texture2D" uid="uid://by5qjduaxfbe5" path="res://Assets/Images/Stages/Stage23/pillar4.png" id="13_t21nj"]
+[ext_resource type="Texture2D" uid="uid://qs4b7n3a1ubr" path="res://Assets/Images/Stages/Stage23/cristal.png" id="14_cnut2"]
 
 [sub_resource type="Resource" id="Resource_k6ixo"]
 script = ExtResource("2_ry611")
@@ -14,13 +27,173 @@ reinforce_cooling_fast = Array[float]([0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0
 firerain_cooling_fast = Array[float]([0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0])
 hero_skill_cooling_fast = Array[float]([0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0])
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3wp8e"]
+size = Vector2(2200, 1400)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lpihr"]
+size = Vector2(2233, 1428)
+
 [node name="Stage23Campaign" instance=ExtResource("1_jncis")]
 stage_count = 23
+current_money = 1400
 total_waves = 15
+stage_map_start_image = ExtResource("2_f4xbx")
 stage_summon_config = SubResource("Resource_k6ixo")
+
+[node name="CollisionShape2D" parent="StageCamera" index="0"]
+position = Vector2(1100, 700)
+shape = SubResource("RectangleShape2D_3wp8e")
 
 [node name="PreparationMusic" parent="Musics" index="0"]
 stream = ExtResource("3_m7plj")
 
 [node name="BattleMusic" parent="Musics" index="1"]
 stream = ExtResource("4_6vsdc")
+
+[node name="BasedSprite" parent="Background" index="0"]
+texture = ExtResource("5_dl74v")
+
+[node name="ProtectionPoint" parent="Background/BasedSprite" index="0"]
+position = Vector2(81, 1061)
+
+[node name="ProtectionPoint2" type="Sprite2D" parent="Background/BasedSprite" index="1"]
+position = Vector2(1089, 1326)
+texture = ExtResource("7_qy44v")
+script = ExtResource("8_7yb74")
+
+[node name="ProtectionPoint3" type="Sprite2D" parent="Background/BasedSprite" index="2"]
+position = Vector2(1956, 1220)
+texture = ExtResource("7_qy44v")
+script = ExtResource("8_7yb74")
+
+[node name="Flag" parent="Background" index="2"]
+position = Vector2(54, 1011)
+
+[node name="Flag2" type="Sprite2D" parent="Background" index="3"]
+position = Vector2(134, 1129)
+texture = ExtResource("9_5e7ib")
+offset = Vector2(-7, -22)
+region_enabled = true
+region_rect = Rect2(40, 38, 40, 73)
+
+[node name="Flag3" type="Sprite2D" parent="Background" index="4"]
+position = Vector2(1018, 1321)
+texture = ExtResource("9_5e7ib")
+offset = Vector2(-7, -22)
+region_enabled = true
+region_rect = Rect2(40, 38, 40, 73)
+
+[node name="Flag4" type="Sprite2D" parent="Background" index="5"]
+position = Vector2(1167, 1328)
+texture = ExtResource("9_5e7ib")
+offset = Vector2(-7, -22)
+region_enabled = true
+region_rect = Rect2(40, 38, 40, 73)
+
+[node name="Flag5" type="Sprite2D" parent="Background" index="6"]
+position = Vector2(1876, 1253)
+texture = ExtResource("9_5e7ib")
+offset = Vector2(-7, -22)
+region_enabled = true
+region_rect = Rect2(40, 38, 40, 73)
+
+[node name="Flag6" type="Sprite2D" parent="Background" index="7"]
+position = Vector2(2013, 1188)
+texture = ExtResource("9_5e7ib")
+offset = Vector2(-7, -22)
+region_enabled = true
+region_rect = Rect2(40, 38, 40, 73)
+
+[node name="Chair" type="Sprite2D" parent="Background" index="9"]
+position = Vector2(1079, 430)
+texture = ExtResource("7_v1f53")
+offset = Vector2(1, -187)
+
+[node name="Wall" type="Sprite2D" parent="Background" index="10"]
+position = Vector2(515, 1403)
+texture = ExtResource("8_o8k5x")
+offset = Vector2(-3, -71)
+
+[node name="Wall2" type="Sprite2D" parent="Background" index="11"]
+position = Vector2(1683, 1406)
+texture = ExtResource("9_tvyx5")
+offset = Vector2(-3, -71)
+
+[node name="Pillar1" type="Sprite2D" parent="Background" index="12"]
+position = Vector2(2125, 506)
+texture = ExtResource("10_xihs2")
+offset = Vector2(-9, -251)
+
+[node name="Pillar2" type="Sprite2D" parent="Background" index="13"]
+position = Vector2(78, 511)
+texture = ExtResource("11_vak4a")
+offset = Vector2(-9, -251)
+
+[node name="Pillar3" type="Sprite2D" parent="Background" index="14"]
+position = Vector2(1654, 1358)
+texture = ExtResource("12_l53y1")
+offset = Vector2(1, -265)
+
+[node name="Pillar4" type="Sprite2D" parent="Background" index="15"]
+position = Vector2(276, 1342)
+texture = ExtResource("13_t21nj")
+offset = Vector2(5, -304)
+
+[node name="CristalGroup" type="Node2D" parent="Background" index="16"]
+
+[node name="Cristial" type="Sprite2D" parent="Background/CristalGroup" index="0"]
+position = Vector2(1659, 322)
+texture = ExtResource("14_cnut2")
+offset = Vector2(0, -35)
+
+[node name="Cristial2" type="Sprite2D" parent="Background/CristalGroup" index="1"]
+position = Vector2(1453, 62)
+texture = ExtResource("14_cnut2")
+offset = Vector2(0, -35)
+
+[node name="Cristial3" type="Sprite2D" parent="Background/CristalGroup" index="2"]
+position = Vector2(469, 229)
+texture = ExtResource("14_cnut2")
+offset = Vector2(0, -35)
+
+[node name="Cristial4" type="Sprite2D" parent="Background/CristalGroup" index="3"]
+position = Vector2(751, 445)
+texture = ExtResource("14_cnut2")
+offset = Vector2(0, -35)
+
+[node name="Cristial5" type="Sprite2D" parent="Background/CristalGroup" index="4"]
+position = Vector2(90, 612)
+texture = ExtResource("14_cnut2")
+offset = Vector2(0, -35)
+
+[node name="Cristial6" type="Sprite2D" parent="Background/CristalGroup" index="5"]
+position = Vector2(-3, 753)
+texture = ExtResource("14_cnut2")
+offset = Vector2(0, -35)
+
+[node name="Cristial7" type="Sprite2D" parent="Background/CristalGroup" index="6"]
+position = Vector2(667, 1013)
+texture = ExtResource("14_cnut2")
+offset = Vector2(0, -35)
+
+[node name="Cristial8" type="Sprite2D" parent="Background/CristalGroup" index="7"]
+position = Vector2(571, 1295)
+texture = ExtResource("14_cnut2")
+offset = Vector2(0, -35)
+
+[node name="Cristial9" type="Sprite2D" parent="Background/CristalGroup" index="8"]
+position = Vector2(1594, 1263)
+texture = ExtResource("14_cnut2")
+offset = Vector2(0, -35)
+
+[node name="Cristial10" type="Sprite2D" parent="Background/CristalGroup" index="9"]
+position = Vector2(1318, 1067)
+texture = ExtResource("14_cnut2")
+offset = Vector2(0, -35)
+
+[node name="CollisionShape2D" parent="ClickArea" index="0"]
+position = Vector2(1106.5, 704)
+shape = SubResource("RectangleShape2D_lpihr")
+
+[node name="HeroSummonMarker" parent="." index="21"]
+position = Vector2(1090, 1332)

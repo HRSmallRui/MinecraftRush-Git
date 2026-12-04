@@ -35,6 +35,7 @@ func update_based_skin(based_skin_type: DefenceTower.BasedSkin):
 	elif based_skin_type == DefenceTower.BasedSkin.Mountain: load_path += "mountain-"
 	elif based_skin_type == DefenceTower.BasedSkin.Swamp: load_path += "swamp-"
 	elif based_skin_type == DefenceTower.BasedSkin.Snow: load_path += "snow-"
+	elif based_skin_type == DefenceTower.BasedSkin.Snow2: load_path += "snow2-"
 	
 	if tower.tower_type == DefenceTower.TowerType.Based: load_path += "tower"
 	else: load_path += "build"
