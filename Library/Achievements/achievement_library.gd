@@ -77,6 +77,15 @@ static var achievement_library: Dictionary = {
 	"campaign_end": AchievementStruct.new("旅途的终点？","完整通关主线关卡。"),
 	"diamond!": AchievementStruct.new("钻石！","通关所有主线关卡的钻石挑战。"),
 	"bedrock": AchievementStruct.new("世界基层","通关所有主线关卡的基岩挑战。"),
-	"sb_beggar": AchievementStruct.new("等破解哥","这是一个塞我游戏里都嫌脏的成就。")
+	"sb_beggar": AchievementStruct.new("等破解哥","这是一个塞我游戏里都嫌脏的成就。"),
 	#uid:692224551 硬撑重振全身撞击吧
+	
+	#Chapter7
+	"GenshinEye": AchievementStruct.new("生命的重量","释放愚人之眼的力量。"),
+	"RE8WoodGoat": AchievementStruct.new("异村护符","打破雪域关卡的所有辟邪山羊。"),
+	"PVZIceMeshroom": AchievementStruct.new("植物大战冰魔","找到寒冰菇并冻结敌人。"),
+	"SnowmanBaby": AchievementStruct.new("你好，我是雪宝","找到雪宝。"),
+	"GenshinDeath": AchievementStruct.new("死亡就在身边","死使一切平等。"),
+	"WeissSchnee": AchievementStruct.new("雪倪家的荣耀","找到召唤法阵并召唤守护骑士。"),
+	"Boss7Dead": AchievementStruct.new("寂静的冬天","击败冰魔-艾塞・金。"),
 }
