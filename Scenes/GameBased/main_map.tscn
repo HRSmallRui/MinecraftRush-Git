@@ -1,7 +1,6 @@
 [gd_scene load_steps=90 format=3 uid="uid://uhm8meaesci4"]
 
 [ext_resource type="Script" path="res://Scripts/GameBased/main_map.gd" id="1_ga3pc"]
-[ext_resource type="Texture2D" uid="uid://dyv6e38dhtlqh" path="res://Assets/Images/Map/map2.png" id="1_x6d7x"]
 [ext_resource type="Script" path="res://Scripts/drage_area.gd" id="2_dw8cc"]
 [ext_resource type="PackedScene" uid="uid://c0cqm3ip8juns" path="res://Scenes/UI-Components/Map/hero_hall.tscn" id="2_hisex"]
 [ext_resource type="AudioStream" uid="uid://fdslhd74xekr" path="res://Assets/Sounds/Music/MapMusic.ogg" id="2_rsnhv"]
@@ -44,6 +43,7 @@
 [ext_resource type="Texture2D" uid="uid://ddeyxbmdfbs1" path="res://Assets/Images/UI/铁镐hover.png" id="21_uuknu"]
 [ext_resource type="Texture2D" uid="uid://c5150r63utidg" path="res://Assets/Images/UI/HeroHall/HeadTexs/史蒂夫SP.png" id="21_wosxi"]
 [ext_resource type="Script" path="res://Savs/hero_sav_block.gd" id="23_rwu1y"]
+[ext_resource type="Texture2D" uid="uid://jorpclpkvfid" path="res://Assets/Images/Map/map3.png" id="24_31t44"]
 [ext_resource type="PackedScene" uid="uid://bxnvsktxw8nid" path="res://Scenes/UI-Components/Map/level_flag.tscn" id="25_5blhy"]
 [ext_resource type="Texture2D" uid="uid://dyvrq6wqotw8e" path="res://Assets/Images/UI/danger_tip.png" id="25_jj55l"]
 [ext_resource type="Texture2D" uid="uid://d1sjkrxoq5ldk" path="res://Assets/Images/UI/star.png" id="25_pof2k"]
@@ -1669,7 +1669,7 @@ hero_sav_block_list = Array[ExtResource("23_rwu1y")]([SubResource("Resource_eb7w
 hero_unlock_level_count_list = Array[int]([0, 3, 6, 8, 9, 18, 18, 12, 14, -1, 16, 20])
 
 [node name="Map" type="Sprite2D" parent="."]
-texture = ExtResource("1_x6d7x")
+texture = ExtResource("24_31t44")
 
 [node name="MapAreas" type="Node2D" parent="Map"]
 
@@ -2247,7 +2247,7 @@ flag_level = 22
 
 [node name="LevelFlag23" parent="Flags" instance=ExtResource("25_5blhy")]
 y_sort_enabled = true
-position = Vector2(128, -788)
+position = Vector2(135, -802)
 scale = Vector2(0.2, 0.2)
 last_level = 22
 flag_level = 23
@@ -3881,6 +3881,13 @@ region_rect = Rect2(7, 7, 50, 50)
 
 [node name="Sprite2D9" type="Sprite2D" parent="Paths/MapPath23"]
 position = Vector2(89, -63)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("27_bjcvd")
+region_enabled = true
+region_rect = Rect2(7, 7, 50, 50)
+
+[node name="Sprite2D10" type="Sprite2D" parent="Paths/MapPath23"]
+position = Vector2(81, -77)
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("27_bjcvd")
 region_enabled = true
