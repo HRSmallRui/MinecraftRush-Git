@@ -118,10 +118,10 @@ func _enter_tree() -> void:
 
 
 func _ready() -> void:
-	on_pause_finished()
 	stage_sav.property_bus["last_stage"] = stage_count
 	stage_map.map_image = stage_map_start_image
 	Global.stage_first = false
+	on_pause_finished()
 	#save_button.visible = OS.is_debug_build()
 	#load_button.visible = OS.is_debug_build()
 	set_camera()
