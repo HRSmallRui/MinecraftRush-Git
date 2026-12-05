@@ -17,7 +17,7 @@ func get_tower_loading_path() -> String:
 			return Global.magic_loading_path_list[tower_id]
 		DefenceTower.TowerType.Bombard:
 			return Global.bombard_loading_path_list[tower_id]
-		DefenceTower.TowerType.Based:
+		DefenceTower.TowerType.Other:
 			return Global.other_loading_path_list[tower_id]
 		_:
 			return ""

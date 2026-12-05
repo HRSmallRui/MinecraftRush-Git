@@ -5,7 +5,8 @@ static var limit_tech_levels = [
 	1,2,2,2,3,
 	3,3,4,4,5,
 	5,5,5,5,5,
-	5,5,5,5,5
+	5,5,5,5,5,
+	5,5,5
 ]
 
 static var can_use_tower_type = [
@@ -33,5 +34,9 @@ static var can_use_tower_type = [
 	
 	[false,false,true,false],
 	[false,true,false,true],
-	[true,true,false,true]
+	[true,true,false,true],
+	
+	[true,true,false,true],
+	[false,true,false,true],
+	[true,false,true,false]
 ]

@@ -1,0 +1,577 @@
+[gd_scene load_steps=59 format=3 uid="uid://cf71n577ipiqq"]
+
+[ext_resource type="PackedScene" uid="uid://05u6aueicvo4" path="res://Scenes/Classes/stage_class.tscn" id="1_jncis"]
+[ext_resource type="Texture2D" uid="uid://c271i7ehsqnyx" path="res://Assets/Images/Stages/Stage23/stage23.png" id="2_f4xbx"]
+[ext_resource type="Script" path="res://Library/EnemySummon/stage_summon_config.gd" id="2_ry611"]
+[ext_resource type="AudioStream" uid="uid://dnwaskgi325ss" path="res://Assets/Sounds/Music/雪域-准备2.mp3" id="3_m7plj"]
+[ext_resource type="AudioStream" uid="uid://blhf3x00lkkmd" path="res://Assets/Sounds/Music/雪域-战斗2.mp3" id="4_6vsdc"]
+[ext_resource type="Texture2D" uid="uid://d2rl66vbfwcs7" path="res://Assets/Images/Stages/Stage23/stage23-based.png" id="5_dl74v"]
+[ext_resource type="Texture2D" uid="uid://pe1sf035jhvg" path="res://Assets/Animations/StageComponents/保护点.png" id="7_qy44v"]
+[ext_resource type="Texture2D" uid="uid://3nagn08ej1bl" path="res://Assets/Images/Stages/Stage23/chair.png" id="7_v1f53"]
+[ext_resource type="Script" path="res://Scripts/Stages/protection_point.gd" id="8_7yb74"]
+[ext_resource type="Texture2D" uid="uid://gcirrkxdix2u" path="res://Assets/Images/Stages/Stage23/wall1.png" id="8_o8k5x"]
+[ext_resource type="Texture2D" uid="uid://cb7n0rp6m5v2t" path="res://Assets/Images/Stages/Flag.png" id="9_5e7ib"]
+[ext_resource type="Texture2D" uid="uid://csp1018ovgsf2" path="res://Assets/Images/Stages/Stage23/wall2.png" id="9_tvyx5"]
+[ext_resource type="Texture2D" uid="uid://hyhqh2tsk2w2" path="res://Assets/Images/Stages/Stage23/pillar1.png" id="10_xihs2"]
+[ext_resource type="Texture2D" uid="uid://cy1p4jmv2shdh" path="res://Assets/Images/Stages/Stage23/pillar2.png" id="11_vak4a"]
+[ext_resource type="Texture2D" uid="uid://c05uxgxoq8m56" path="res://Assets/Images/Stages/Stage23/pillar3.png" id="12_l53y1"]
+[ext_resource type="Texture2D" uid="uid://by5qjduaxfbe5" path="res://Assets/Images/Stages/Stage23/pillar4.png" id="13_t21nj"]
+[ext_resource type="Texture2D" uid="uid://qs4b7n3a1ubr" path="res://Assets/Images/Stages/Stage23/cristal.png" id="14_cnut2"]
+[ext_resource type="Script" path="res://Scripts/Classes/enemy_path.gd" id="18_u5tjj"]
+[ext_resource type="Resource" uid="uid://fn6qdflml717" path="res://Library/SummonConfigs/Stage23/Campaign/path1.res" id="19_mgecg"]
+[ext_resource type="Script" path="res://Scripts/path_config_save.gd" id="19_o5aou"]
+[ext_resource type="Resource" uid="uid://s7rik1q3mbxv" path="res://Library/SummonConfigs/Stage23/Campaign/path2.res" id="20_f3ynw"]
+[ext_resource type="Script" path="res://Scripts/path_config_load.gd" id="20_pmogg"]
+[ext_resource type="Resource" uid="uid://dnb0ywa18xixy" path="res://Library/SummonConfigs/wave_15_template.res" id="20_qs0rm"]
+[ext_resource type="Resource" uid="uid://d304oxagftwdh" path="res://Library/SummonConfigs/Stage23/Campaign/path3.res" id="21_00hsh"]
+[ext_resource type="Script" path="res://Scripts/summon_count_porcess.gd" id="21_o68ne"]
+[ext_resource type="Resource" uid="uid://be67w3cvv1314" path="res://Library/SummonConfigs/Stage23/Campaign/path4.res" id="22_m01l8"]
+[ext_resource type="Resource" uid="uid://dboh4kuvafwis" path="res://Library/SummonConfigs/Stage23/Campaign/path5.res" id="23_x31x5"]
+[ext_resource type="Resource" uid="uid://cbyoayro7jdwk" path="res://Library/SummonConfigs/Stage23/Campaign/path6.res" id="24_tmy4q"]
+[ext_resource type="Resource" uid="uid://dwqudxc4ul1vr" path="res://Library/SummonConfigs/Stage23/Campaign/path7.res" id="25_cbhv3"]
+[ext_resource type="Resource" uid="uid://bh3v35v8n0c7u" path="res://Library/SummonConfigs/Stage23/Campaign/path8.res" id="26_jwuvg"]
+[ext_resource type="Resource" uid="uid://b1ulhkn6r2iy7" path="res://Library/SummonConfigs/Stage23/Campaign/path9.res" id="27_7qt8m"]
+[ext_resource type="Resource" uid="uid://bjavhitlwjwfo" path="res://Library/SummonConfigs/Stage23/Campaign/path10.res" id="28_kmg8a"]
+[ext_resource type="Resource" uid="uid://c1ppexc3ml7ik" path="res://Library/SummonConfigs/Stage23/Campaign/path11.res" id="29_lsx1r"]
+[ext_resource type="Resource" uid="uid://bmcxilxci1dp0" path="res://Library/SummonConfigs/Stage23/Campaign/path12.res" id="30_fm0bf"]
+[ext_resource type="PackedScene" uid="uid://4j747edyffkd" path="res://Scenes/UI-Components/Stages/wave_button.tscn" id="31_30b1n"]
+[ext_resource type="PackedScene" uid="uid://d0sta1lv6shgl" path="res://Scenes/DefenceTowers/defence_tower_based.tscn" id="31_du4md"]
+[ext_resource type="Script" path="res://Library/EnemySummon/wave_summon_text.gd" id="32_if0dg"]
+[ext_resource type="Texture2D" uid="uid://d4h7uga26vrgq" path="res://Assets/Images/UI/WaveButtons/wave-direction.png" id="32_nyq2c"]
+[ext_resource type="Script" path="res://Library/EnemySummon/SummonTextBlock/summon_text_block.gd" id="33_5ysdy"]
+[ext_resource type="PackedScene" uid="uid://dijjgy2lt1p7w" path="res://Scenes/UI-Components/Stages/wave_panel.tscn" id="35_ky6ns"]
+
+[sub_resource type="Resource" id="Resource_k6ixo"]
+script = ExtResource("2_ry611")
+next_wave_timers = Array[float]([0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0])
+wave_exist_timers = Array[float]([0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0])
+wave_money_get = Array[int]([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
+reinforce_cooling_fast = Array[float]([0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0])
+firerain_cooling_fast = Array[float]([0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0])
+hero_skill_cooling_fast = Array[float]([0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0])
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3wp8e"]
+size = Vector2(2200, 1400)
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_en4yx"]
+vertices = PackedVector2Array(1360.06, 17.5, 2230.15, -38.3438, 2250.85, 1370.95, 1253.92, 478.156, -0.0703125, 1360.04, 896.203, 470.859, -10.9063, -9.64063, 712.156, 15.7578)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(3, 2, 4, 5), PackedInt32Array(5, 4, 6, 7)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-21, -20, -10, 1370, 2261, 1381, 2240, -49, 1352, 8, 1246, 468, 903, 461, 719, 6)])
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_6miv1"]
+vertices = PackedVector2Array(2066.59, 1234.04, 2152.48, 1265.5, 1950.35, 1275.81, 224, 2.34375, 335.18, 8.4375, 287, 43.1563, 195.531, 59.2734, 1682.1, 11.7578, 1780.88, 7.96875, 1772.71, 16.1484, 1671.51, 31.5313, 1937.65, 1153.82, 1859.6, 1201.47, 225.656, 1051.42, 137.172, 1100.24, 1.36719, 1174.48, -2.78125, 1065.61, 134.797, 985.352, 264.938, 953.578, 327.18, 1034.33, 368.828, 914.867, 437.477, 987.477, 1804.31, 1014.42, 1761.41, 1107.25, 1638.88, 954.094, 1713, 888.633, 1593.98, 824.359, 1638.78, 731.852, 1684.9, 804.328, 1548.33, 760.461, 511.773, 918.977, 439, 862.508, 567.93, 797.797, 487.352, 758.617, 601.383, 725.117, 178.219, 144.867, 264.68, 150.492, 200.539, 242.852, 308.906, 293.438, 249.023, 353.672, 344.367, 501.211, 290.43, 433.539, 423.469, 457.68, 408.656, 561.539, 565.82, 584.891, 519.523, 655.656, 1149.95, 1332.21, 1144.75, 1398.92, 1041.68, 1398.08, 1049.04, 1287.78, 1133.15, 1191.92, 1033.85, 1150.11, 1074.14, 972.391, 1002.35, 1036.3, 959.938, 955.617, 1021.83, 897.469, 1089.94, 872.211, 731.703, 698.492, 731.031, 795.352, 880.898, 888.898, 915.148, 802.18, 1267.98, 884.844, 1278.95, 780.188, 1403.82, 826.906, 1466.94, 708.203, 1624.42, 633.492, 1794.04, 605.773, 1714.99, 558.188, 1799.46, 462.391, 1881.66, 507.438, 1914.07, 327.719, 1816, 350.742, 1919.76, 247.938, 1816, 240.391, 1856.22, 161.297, 1776.25, 66.9688, 1751.19, 184.992, 1686.31, 104.617)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2), PackedInt32Array(3, 4, 5, 6), PackedInt32Array(7, 8, 9, 10), PackedInt32Array(11, 0, 2, 12), PackedInt32Array(13, 14, 15, 16, 17, 18), PackedInt32Array(19, 13, 18, 20, 21), PackedInt32Array(22, 11, 12, 23, 24), PackedInt32Array(25, 22, 24, 26), PackedInt32Array(27, 28, 25, 26, 29), PackedInt32Array(30, 21, 20, 31, 32), PackedInt32Array(32, 31, 33, 34), PackedInt32Array(35, 6, 5, 36, 37), PackedInt32Array(37, 36, 38, 39), PackedInt32Array(40, 41, 39, 38, 42, 43), PackedInt32Array(43, 42, 44, 45), PackedInt32Array(46, 47, 48, 49, 50), PackedInt32Array(50, 49, 51, 52), PackedInt32Array(52, 51, 53), PackedInt32Array(52, 53, 54, 55, 56), PackedInt32Array(34, 33, 45), PackedInt32Array(34, 45, 44, 57, 58), PackedInt32Array(59, 58, 57, 60, 55), PackedInt32Array(54, 59, 55), PackedInt32Array(61, 52, 56, 62), PackedInt32Array(63, 61, 62, 64, 29), PackedInt32Array(27, 29, 64, 65, 66), PackedInt32Array(66, 65, 67), PackedInt32Array(66, 67, 68, 69), PackedInt32Array(70, 69, 68, 71), PackedInt32Array(72, 70, 71, 73, 74), PackedInt32Array(75, 74, 73, 76, 77, 10), PackedInt32Array(9, 75, 10)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(218, -8, 186, 56, 168, 145, 191, 246, 240, 358, 282, 439, 337, 508, 402, 569, 508, 659, 478, 755, 431, 856, 364, 906, 262, 944, 131, 976, -13, 1060, -8, 1191, 142, 1109, 229, 1061, 330, 1044, 443, 996, 520, 925, 577, 802, 606, 739, 726, 804, 875, 897, 952, 962, 993, 1040, 1024, 1152, 1039, 1288, 1031, 1408, 1154, 1409, 1160, 1332, 1143, 1190, 1086, 978, 1272, 894, 1408, 836, 1545, 773, 1585, 829, 1630, 959, 1754, 1114, 1853, 1209, 1947, 1286, 2202, 1273, 2071, 1225, 1944, 1146, 1812, 1008, 1722, 884, 1694, 800, 1652, 734, 1801, 613, 1891, 512, 1924, 329, 1930, 245, 1864, 155, 1786, 63, 1783, 20, 1806, -3, 1676, 2, 1661, 30, 1677, 109, 1744, 192, 1806, 245, 1806, 350, 1790, 458, 1708, 551, 1619, 625, 1463, 699, 1275, 771, 1086, 863, 1024, 886, 921, 794, 737, 690, 572, 577, 431, 451, 318, 289, 275, 150, 296, 49, 364, 0)])
+
+[sub_resource type="Curve2D" id="Curve2D_3r8xb"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 326, -72, 16.2757, -29.7452, -16.2757, 29.7452, 265, 1, 0, -24.6942, 0, 24.6942, 228, 113, -15.1532, -43.776, 15.1532, 43.776, 240, 196, -19.0819, -53.8782, 19.0819, 53.8782, 287, 339, -42.0923, -42.0923, 42.0923, 42.0923, 360, 458, 0, 0, 0, 0, 468, 548, -5.34539, -18.7089, 5.34539, 18.7089, 561, 637, 10.2453, -28.5088, -10.2453, 28.5088, 561, 698, 15.4597, -30.9194, -15.4597, 30.9194, 530, 768, 31.1815, -27.1724, -31.1815, 27.1724, 456, 905, 29.8451, -15.1453, -29.8451, 15.1453, 367, 964, 43.2086, -15.1453, -43.2086, 15.1453, 218, 1012, 44.9904, -20.0452, -44.9904, 20.0452, 85, 1069, 35.1905, -10.2453, -35.1905, 10.2453, -76, 1138, 0, 0, 0, 0, -133, 1149)
+}
+point_count = 16
+
+[sub_resource type="Curve2D" id="Curve2D_y3edg"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 382, -60, 27.3875, -34.9043, -27.3875, 34.9043, 333, 1, 1.5874, -48.1083, -1.5874, 48.1083, 273, 117, -15.1532, -43.776, 15.1532, 43.776, 288, 208, -21.6767, -52.5933, 21.6767, 52.5933, 332, 327, -42.0923, -42.0923, 42.0923, 42.0923, 405, 435, -25.8284, -20.7887, 25.8284, 20.7887, 501, 524, -11.645, -40.7575, 11.645, 40.7575, 601, 625, 10.2453, -28.5088, -10.2453, 28.5088, 598, 713, 15.4597, -30.9194, -15.4597, 30.9194, 569, 791, 31.1815, -27.1724, -31.1815, 27.1724, 487, 935, 29.8451, -15.1453, -29.8451, 15.1453, 380, 1006, 43.2086, -15.1453, -43.2086, 15.1453, 219, 1059, 44.9904, -20.0452, -44.9904, 20.0452, 99, 1118, 35.1905, -10.2453, -35.1905, 10.2453, -55, 1190, 0, 0, 0, 0, -121, 1203)
+}
+point_count = 16
+
+[sub_resource type="Curve2D" id="Curve2D_ee1gt"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 274, -81, 16.2757, -29.7452, -16.2757, 29.7452, 224, -2, 0, -24.6942, 0, 24.6942, 189, 106, -15.1532, -43.776, 15.1532, 43.776, 196, 215, -19.0819, -53.8782, 19.0819, 53.8782, 248, 347, -42.0923, -42.0923, 42.0923, 42.0923, 332, 484, -26.595, -17.9797, 26.595, 17.9797, 428, 578, -5.34539, -18.7089, 5.34539, 18.7089, 514, 646, 7.24872, -17.2715, -7.24872, 17.2715, 511, 704, 6.09527, -16.3109, -6.09527, 16.3109, 492, 750, 31.556, -34.2894, -31.556, 34.2894, 434, 860, 29.8451, -15.1453, -29.8451, 15.1453, 354, 923, 43.2086, -15.1453, -43.2086, 15.1453, 205, 971, 44.9904, -20.0452, -44.9904, 20.0452, 69, 1032, 35.1905, -10.2453, -35.1905, 10.2453, -82, 1102, 0, 0, 0, 0, -143, 1111)
+}
+point_count = 16
+
+[sub_resource type="Curve2D" id="Curve2D_ahr6m"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 328, -75, 23.9385, -42.2074, -23.9385, 42.2074, 261, 7, 2.51984, -27.0883, -2.51984, 27.0883, 228, 127, -22.0486, -68.0357, 22.0486, 68.0357, 250, 232, -25.8284, -48.507, 25.8284, 48.507, 295, 359, -46.6171, -38.4276, 46.6171, 38.4276, 364, 470, -43.4673, -43.4673, 43.4673, 43.4673, 520, 594, -56.0665, -34.0179, 56.0665, 34.0179, 623, 696, -49.7669, -31.498, 49.7669, 31.498, 808, 790, -36.5377, -46.6171, 36.5377, 46.6171, 987, 932, -13.2292, -56.6964, 13.2292, 56.6964, 1061, 1068, 0, -47.877, 0, 47.877, 1091, 1217, 0, 0, 0, 0, 1090, 1330, 9.44941, -39.0576, -9.44941, 39.0576, 1088, 1426, 0, 0, 0, 0, 1073, 1509)
+}
+point_count = 15
+
+[sub_resource type="Curve2D" id="Curve2D_u1pvw"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 384, -62, 28.4385, -28.7074, -28.4385, 28.7074, 326, 12, 3.51984, -44.5883, -3.51984, 44.5883, 272, 123, -22.0486, -68.0357, 22.0486, 68.0357, 295, 225, -25.8284, -48.507, 25.8284, 48.507, 342, 352, -46.6171, -38.4276, 46.6171, 38.4276, 423, 448, -43.4673, -43.4673, 43.4673, 43.4673, 554, 573, -56.0665, -34.0179, 56.0665, 34.0179, 665, 661, -49.7669, -31.498, 49.7669, 31.498, 851, 760, -36.5377, -46.6171, 36.5377, 46.6171, 1030, 901, -13.2292, -56.6964, 13.2292, 56.6964, 1106, 1066, 0, -47.877, 0, 47.877, 1137, 1219, 0.0848885, -25.4951, -0.0848885, 25.4951, 1141, 1334, 9.44941, -39.0576, -9.44941, 39.0576, 1133, 1425, 0, 0, 0, 0, 1116, 1512)
+}
+point_count = 15
+
+[sub_resource type="Curve2D" id="Curve2D_a66nh"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 273, -80, 27.714, -47.8706, -27.714, 47.8706, 225, -7, 2.52144, -38.6564, -2.52144, 38.6564, 184, 129, -24.3949, -65.0725, 24.3949, 65.0725, 211, 257, -22.2648, -51.6251, 22.2648, 51.6251, 263, 379, -50.1526, -51.1555, 50.1526, 51.1555, 347, 496, -54.781, -49.1242, 54.781, 49.1242, 492, 630, -56.0665, -34.0179, 56.0665, 34.0179, 611, 723, -49.7669, -31.498, 49.7669, 31.498, 778, 822, -36.5377, -46.6171, 36.5377, 46.6171, 955, 953, -15.4741, -56.6964, 15.4741, 56.6964, 1012, 1077, -2.80616, -48.9995, 2.80616, 48.9995, 1043, 1219, 0, 0, 0, 0, 1045, 1329, 9.44941, -39.0576, -9.44941, 39.0576, 1040, 1416, 0, 0, 0, 0, 1023, 1504)
+}
+point_count = 15
+
+[sub_resource type="Curve2D" id="Curve2D_p3n4l"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 1767, -86, 10.0908, -18.9202, -10.0908, 18.9202, 1726, 2, -14.7157, -30.2723, 14.7157, 30.2723, 1720, 60, -18.4997, -23.5451, 18.4997, 23.5451, 1784, 144, -8.38311, -43.3988, 8.38311, 43.3988, 1858, 251, 1.57251, -34.4175, -1.57251, 34.4175, 1866, 337, 9.80003, -21.4541, -9.80003, 21.4541, 1852, 449, 17.4811, -22.7785, -17.4811, 22.7785, 1798, 521, 9.53517, -6.88651, -9.53517, 6.88651, 1702, 625, 17.2163, -9.53517, -17.2163, 9.53517, 1668, 646, 6.49261, -14.5548, -6.49261, 14.5548, 1602, 698, -4.00452, -34.0384, 4.00452, 34.0384, 1597, 746, -21.2094, -32.6226, 21.2094, 32.6226, 1643, 830, -12.0136, -45.3846, 12.0136, 45.3846, 1719, 969, -42.0475, -44.7171, 42.0475, 44.7171, 1776, 1060, -38.7104, -44.0497, 38.7104, 44.0497, 1878, 1143, -55, -36.5, 55, 36.5, 1968, 1236, 0, 0, 0, 0, 2082, 1297, 0, 0, 0, 0, 2193, 1348, 0, 0, 0, 0, 2376, 1422)
+}
+point_count = 20
+
+[sub_resource type="Curve2D" id="Curve2D_hkoc6"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 1809, -78, 10.0908, -18.9202, -10.0908, 18.9202, 1769, 4, -7.97332, -17.5367, 7.97332, 17.5367, 1764, 48, -18.4997, -23.5451, 18.4997, 23.5451, 1814, 118, -8.38311, -43.3988, 8.38311, 43.3988, 1898, 236, 1.57251, -34.4175, -1.57251, 34.4175, 1912, 340, 9.80003, -21.4541, -9.80003, 21.4541, 1888, 464, 17.4811, -22.7785, -17.4811, 22.7785, 1835, 550, 9.53517, -6.88651, -9.53517, 6.88651, 1748, 648, 17.2163, -9.53517, -17.2163, 9.53517, 1702, 681, 16.2528, -12.753, -16.2528, 12.753, 1661, 709, -0.0360177, -18.9581, 0.0360177, 18.9581, 1632, 736, -16.0181, -34.0384, 16.0181, 34.0384, 1674, 802, -6.4577, -21.1767, 6.4577, 21.1767, 1744, 939, -21.4113, -22.0966, 21.4113, 22.0966, 1813, 1019, -38.7104, -44.0497, 38.7104, 44.0497, 1892, 1097, -55, -36.5, 55, 36.5, 1987, 1183, -32.5269, -17.6777, 32.5269, 17.6777, 2084, 1238, 0, 0, 0, 0, 2202, 1281, 0, 0, 0, 0, 2395, 1360)
+}
+point_count = 20
+
+[sub_resource type="Curve2D" id="Curve2D_hgwhs"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 1726, -91, 10.0908, -18.9202, -10.0908, 18.9202, 1685, 4, -14.7157, -30.2723, 14.7157, 30.2723, 1686, 77, -18.4997, -23.5451, 18.4997, 23.5451, 1754, 177, -9.38311, -41.8988, 9.38311, 41.8988, 1816, 265, -0.92749, -19.9175, 0.92749, 19.9175, 1823, 336, 9.80003, -21.4541, -9.80003, 21.4541, 1806, 431, 17.4811, -22.7785, -17.4811, 22.7785, 1772, 491, 9.53517, -6.88651, -9.53517, 6.88651, 1674, 598, 17.2163, -9.53517, -17.2163, 9.53517, 1627, 629, 13.151, -15.0777, -13.151, 15.0777, 1564, 681, -11.3005, -37.4058, 11.3005, 37.4058, 1553, 756, -11.7707, -35.9261, 11.7707, 35.9261, 1612, 855, -16.733, -46.8004, 16.733, 46.8004, 1688, 992, -42.0475, -44.7171, 42.0475, 44.7171, 1754, 1088, -38.7104, -44.0497, 38.7104, 44.0497, 1840, 1179, -55, -36.5, 55, 36.5, 1932, 1265, 0, 0, 0, 0, 2082, 1297, 0, 0, 0, 0, 2171, 1396, 0, 0, 0, 0, 2349, 1471)
+}
+point_count = 20
+
+[sub_resource type="Curve2D" id="Curve2D_h4dbk"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 1769, -91, 0, 0, 0, 0, 1726, 2, -2.12132, -26.8701, 2.12132, 26.8701, 1715, 41, -15.2028, -18.3848, 15.2028, 18.3848, 1737, 90, -18.0312, -21.2132, 18.0312, 21.2132, 1815, 178, -7.42462, -21.5668, 7.42462, 21.5668, 1853, 230, -2.12132, -29.6985, 2.12132, 29.6985, 1864, 295, 4.48985, -34.7963, -4.48985, 34.7963, 1860, 416, 19.0819, -23.5717, -19.0819, 23.5717, 1834, 482, 21.888, -23.5717, -21.888, 23.5717, 1754, 571, 26.3779, -27.5003, -26.3779, 27.5003, 1680, 641, 28.6228, -12.9083, -28.6228, 12.9083, 1590, 715, 40.9699, -14.592, -40.9699, 14.592, 1469, 760, 38.7249, -24.6942, -38.7249, 24.6942, 1274, 834, 14.7157, -10.5112, -14.7157, 10.5112, 1071, 922, 1.26134, -21.4429, -1.26134, 21.4429, 1040, 975, -5.46583, -18.0793, 5.46583, 18.0793, 1050, 1028, -8.40896, -27.3291, 8.40896, 27.3291, 1073, 1115, -0.420448, -33.2154, 0.420448, 33.2154, 1090, 1198, 0.840896, -16.8179, -0.840896, 16.8179, 1092, 1290, -5.04538, -42.8857, 5.04538, 42.8857, 1090, 1356, 0, 0, 0, 0, 1075, 1507)
+}
+point_count = 22
+
+[sub_resource type="Curve2D" id="Curve2D_qtrvn"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 1726, -93, 0, 0, 0, 0, 1690, -6, -2.12132, -26.8701, 2.12132, 26.8701, 1676, 47, -15.2028, -18.3848, 15.2028, 18.3848, 1714, 120, -18.0312, -21.2132, 18.0312, 21.2132, 1785, 209, -4.08752, -21.9005, 4.08752, 21.9005, 1818, 264, -2.12132, -29.6985, 2.12132, 29.6985, 1825, 324, 9.82921, -31.7929, -9.82921, 31.7929, 1816, 407, 19.0819, -23.5717, -19.0819, 23.5717, 1787, 466, 21.888, -23.5717, -21.888, 23.5717, 1729, 542, 30.3824, -17.1553, -30.3824, 17.1553, 1653, 616, 28.6228, -12.9083, -28.6228, 12.9083, 1558, 670, 40.9699, -14.592, -40.9699, 14.592, 1454, 711, 38.7249, -24.6942, -38.7249, 24.6942, 1259, 793, 29.0652, -19.8551, -29.0652, 19.8551, 1054, 891, 7.93554, -25.4474, -7.93554, 25.4474, 997, 954, -9.80406, -38.4356, 9.80406, 38.4356, 1000, 1041, -8.40896, -27.3291, 8.40896, 27.3291, 1026, 1130, -0.420448, -33.2154, 0.420448, 33.2154, 1042, 1210, 0.840896, -16.8179, -0.840896, 16.8179, 1045, 1292, 1.96253, -41.2172, -1.96253, 41.2172, 1048, 1352, 0, 0, 0, 0, 1023, 1503)
+}
+point_count = 22
+
+[sub_resource type="Curve2D" id="Curve2D_5yw3j"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 1811, -80, 0, 0, 0, 0, 1773, 1, -3.53553, -15.9099, 3.53553, 15.9099, 1760, 39, -15.2028, -18.3848, 15.2028, 18.3848, 1791, 88, -18.0312, -21.2132, 18.0312, 21.2132, 1845, 151, -9.54594, -17.3241, 9.54594, 17.3241, 1887, 204, -0.546419, -25.9187, 0.546419, 25.9187, 1911, 295, 8.58459, -34.7963, -8.58459, 34.7963, 1900, 416, 14.9871, -22.9417, -14.9871, 22.9417, 1875, 492, 21.888, -23.5717, -21.888, 23.5717, 1800, 595, 33.6224, -24.6655, -33.6224, 24.6655, 1713, 672, 29.8827, -15.7431, -29.8827, 15.7431, 1608, 747, 40.9699, -14.592, -40.9699, 14.592, 1485, 797, 41.8747, -18.3946, -41.8747, 18.3946, 1282, 873, 14.7157, -10.5112, -14.7157, 10.5112, 1109, 950, 2.3019, -11.6319, -2.3019, 11.6319, 1079, 977, -3.38472, -7.97101, 3.38472, 7.97101, 1096, 1027, -8.40896, -27.3291, 8.40896, 27.3291, 1115, 1100, -0.420448, -33.2154, 0.420448, 33.2154, 1135, 1188, 0.840896, -16.8179, -0.840896, 16.8179, 1141, 1285, 0.510525, -38.9172, -0.510525, 38.9172, 1140, 1354, 0, 0, 0, 0, 1116, 1509)
+}
+point_count = 22
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lpihr"]
+size = Vector2(2233, 1428)
+
+[sub_resource type="Resource" id="Resource_jao4i"]
+script = ExtResource("32_if0dg")
+wave_summon_text_list = Array[ExtResource("33_5ysdy")]([])
+
+[node name="Stage23Campaign" instance=ExtResource("1_jncis")]
+stage_count = 23
+current_money = 1400
+total_waves = 15
+stage_map_start_image = ExtResource("2_f4xbx")
+stage_summon_config = SubResource("Resource_k6ixo")
+
+[node name="CollisionShape2D" parent="StageCamera" index="0"]
+position = Vector2(1100, 700)
+shape = SubResource("RectangleShape2D_3wp8e")
+
+[node name="PreparationMusic" parent="Musics" index="0"]
+stream = ExtResource("3_m7plj")
+
+[node name="BattleMusic" parent="Musics" index="1"]
+stream = ExtResource("4_6vsdc")
+
+[node name="BasedSprite" parent="Background" index="0"]
+texture = ExtResource("5_dl74v")
+
+[node name="ProtectionPoint" parent="Background/BasedSprite" index="0"]
+position = Vector2(81, 1061)
+
+[node name="ProtectionPoint2" type="Sprite2D" parent="Background/BasedSprite" index="1"]
+position = Vector2(1089, 1326)
+texture = ExtResource("7_qy44v")
+script = ExtResource("8_7yb74")
+
+[node name="ProtectionPoint3" type="Sprite2D" parent="Background/BasedSprite" index="2"]
+position = Vector2(1956, 1220)
+texture = ExtResource("7_qy44v")
+script = ExtResource("8_7yb74")
+
+[node name="Flag" parent="Background" index="2"]
+position = Vector2(54, 1011)
+
+[node name="Flag2" type="Sprite2D" parent="Background" index="3"]
+position = Vector2(134, 1129)
+texture = ExtResource("9_5e7ib")
+offset = Vector2(-7, -22)
+region_enabled = true
+region_rect = Rect2(40, 38, 40, 73)
+
+[node name="Flag3" type="Sprite2D" parent="Background" index="4"]
+position = Vector2(1018, 1321)
+texture = ExtResource("9_5e7ib")
+offset = Vector2(-7, -22)
+region_enabled = true
+region_rect = Rect2(40, 38, 40, 73)
+
+[node name="Flag4" type="Sprite2D" parent="Background" index="5"]
+position = Vector2(1167, 1328)
+texture = ExtResource("9_5e7ib")
+offset = Vector2(-7, -22)
+region_enabled = true
+region_rect = Rect2(40, 38, 40, 73)
+
+[node name="Flag5" type="Sprite2D" parent="Background" index="6"]
+position = Vector2(1876, 1253)
+texture = ExtResource("9_5e7ib")
+offset = Vector2(-7, -22)
+region_enabled = true
+region_rect = Rect2(40, 38, 40, 73)
+
+[node name="Flag6" type="Sprite2D" parent="Background" index="7"]
+position = Vector2(2013, 1188)
+texture = ExtResource("9_5e7ib")
+offset = Vector2(-7, -22)
+region_enabled = true
+region_rect = Rect2(40, 38, 40, 73)
+
+[node name="Chair" type="Sprite2D" parent="Background" index="9"]
+position = Vector2(1079, 430)
+texture = ExtResource("7_v1f53")
+offset = Vector2(1, -187)
+
+[node name="Wall" type="Sprite2D" parent="Background" index="10"]
+position = Vector2(515, 1403)
+texture = ExtResource("8_o8k5x")
+offset = Vector2(-3, -71)
+
+[node name="Wall2" type="Sprite2D" parent="Background" index="11"]
+position = Vector2(1683, 1406)
+texture = ExtResource("9_tvyx5")
+offset = Vector2(-3, -71)
+
+[node name="Pillar1" type="Sprite2D" parent="Background" index="12"]
+position = Vector2(2125, 506)
+texture = ExtResource("10_xihs2")
+offset = Vector2(-9, -251)
+
+[node name="Pillar2" type="Sprite2D" parent="Background" index="13"]
+position = Vector2(78, 511)
+texture = ExtResource("11_vak4a")
+offset = Vector2(-9, -251)
+
+[node name="Pillar3" type="Sprite2D" parent="Background" index="14"]
+position = Vector2(1654, 1358)
+texture = ExtResource("12_l53y1")
+offset = Vector2(1, -265)
+
+[node name="Pillar4" type="Sprite2D" parent="Background" index="15"]
+position = Vector2(276, 1342)
+texture = ExtResource("13_t21nj")
+offset = Vector2(5, -304)
+
+[node name="CristalGroup" type="Node2D" parent="Background" index="16"]
+
+[node name="Cristial" type="Sprite2D" parent="Background/CristalGroup" index="0"]
+position = Vector2(1659, 322)
+texture = ExtResource("14_cnut2")
+offset = Vector2(0, -35)
+
+[node name="Cristial2" type="Sprite2D" parent="Background/CristalGroup" index="1"]
+position = Vector2(1453, 62)
+texture = ExtResource("14_cnut2")
+offset = Vector2(0, -35)
+
+[node name="Cristial3" type="Sprite2D" parent="Background/CristalGroup" index="2"]
+position = Vector2(469, 229)
+texture = ExtResource("14_cnut2")
+offset = Vector2(0, -35)
+
+[node name="Cristial4" type="Sprite2D" parent="Background/CristalGroup" index="3"]
+position = Vector2(751, 445)
+texture = ExtResource("14_cnut2")
+offset = Vector2(0, -35)
+
+[node name="Cristial5" type="Sprite2D" parent="Background/CristalGroup" index="4"]
+position = Vector2(90, 612)
+texture = ExtResource("14_cnut2")
+offset = Vector2(0, -35)
+
+[node name="Cristial6" type="Sprite2D" parent="Background/CristalGroup" index="5"]
+position = Vector2(-3, 753)
+texture = ExtResource("14_cnut2")
+offset = Vector2(0, -35)
+
+[node name="Cristial7" type="Sprite2D" parent="Background/CristalGroup" index="6"]
+position = Vector2(667, 1013)
+texture = ExtResource("14_cnut2")
+offset = Vector2(0, -35)
+
+[node name="Cristial8" type="Sprite2D" parent="Background/CristalGroup" index="7"]
+position = Vector2(571, 1295)
+texture = ExtResource("14_cnut2")
+offset = Vector2(0, -35)
+
+[node name="Cristial9" type="Sprite2D" parent="Background/CristalGroup" index="8"]
+position = Vector2(1594, 1263)
+texture = ExtResource("14_cnut2")
+offset = Vector2(0, -35)
+
+[node name="Cristial10" type="Sprite2D" parent="Background/CristalGroup" index="9"]
+position = Vector2(1318, 1067)
+texture = ExtResource("14_cnut2")
+offset = Vector2(0, -35)
+
+[node name="StageNavigationRegion" parent="." index="8"]
+navigation_polygon = SubResource("NavigationPolygon_en4yx")
+
+[node name="FirerainRandomRegion" parent="FirerainRandomRegions" index="0"]
+navigation_polygon = SubResource("NavigationPolygon_6miv1")
+
+[node name="EnemyPath" type="Path2D" parent="Enemies" index="0"]
+y_sort_enabled = true
+curve = SubResource("Curve2D_3r8xb")
+script = ExtResource("18_u5tjj")
+path_summon_config = ExtResource("19_mgecg")
+
+[node name="EnemyPath2" type="Path2D" parent="Enemies" index="1"]
+y_sort_enabled = true
+curve = SubResource("Curve2D_y3edg")
+script = ExtResource("18_u5tjj")
+path_summon_config = ExtResource("20_f3ynw")
+
+[node name="EnemyPath3" type="Path2D" parent="Enemies" index="2"]
+y_sort_enabled = true
+curve = SubResource("Curve2D_ee1gt")
+script = ExtResource("18_u5tjj")
+path_summon_config = ExtResource("21_00hsh")
+
+[node name="EnemyPath4" type="Path2D" parent="Enemies" index="3"]
+y_sort_enabled = true
+curve = SubResource("Curve2D_ahr6m")
+script = ExtResource("18_u5tjj")
+path_summon_config = ExtResource("22_m01l8")
+
+[node name="EnemyPath5" type="Path2D" parent="Enemies" index="4"]
+y_sort_enabled = true
+curve = SubResource("Curve2D_u1pvw")
+script = ExtResource("18_u5tjj")
+path_summon_config = ExtResource("23_x31x5")
+
+[node name="EnemyPath6" type="Path2D" parent="Enemies" index="5"]
+y_sort_enabled = true
+curve = SubResource("Curve2D_a66nh")
+script = ExtResource("18_u5tjj")
+path_summon_config = ExtResource("24_tmy4q")
+
+[node name="EnemyPath7" type="Path2D" parent="Enemies" index="6"]
+y_sort_enabled = true
+curve = SubResource("Curve2D_p3n4l")
+script = ExtResource("18_u5tjj")
+path_summon_config = ExtResource("25_cbhv3")
+
+[node name="EnemyPath8" type="Path2D" parent="Enemies" index="7"]
+y_sort_enabled = true
+curve = SubResource("Curve2D_hkoc6")
+script = ExtResource("18_u5tjj")
+path_summon_config = ExtResource("26_jwuvg")
+
+[node name="EnemyPath9" type="Path2D" parent="Enemies" index="8"]
+y_sort_enabled = true
+curve = SubResource("Curve2D_hgwhs")
+script = ExtResource("18_u5tjj")
+path_summon_config = ExtResource("27_7qt8m")
+
+[node name="EnemyPath10" type="Path2D" parent="Enemies" index="9"]
+curve = SubResource("Curve2D_h4dbk")
+script = ExtResource("18_u5tjj")
+path_summon_config = ExtResource("28_kmg8a")
+
+[node name="EnemyPath11" type="Path2D" parent="Enemies" index="10"]
+curve = SubResource("Curve2D_qtrvn")
+script = ExtResource("18_u5tjj")
+path_summon_config = ExtResource("29_lsx1r")
+
+[node name="EnemyPath12" type="Path2D" parent="Enemies" index="11"]
+curve = SubResource("Curve2D_5yw3j")
+script = ExtResource("18_u5tjj")
+path_summon_config = ExtResource("30_fm0bf")
+
+[node name="DefenceTowerBased" parent="Towers" index="0" instance=ExtResource("31_du4md")]
+position = Vector2(1034, 815)
+based_skin = 7
+
+[node name="DefenceTowerBased2" parent="Towers" index="1" instance=ExtResource("31_du4md")]
+position = Vector2(1158, 996)
+based_skin = 7
+
+[node name="DefenceTowerBased3" parent="Towers" index="2" instance=ExtResource("31_du4md")]
+position = Vector2(904, 998)
+based_skin = 7
+
+[node name="DefenceTowerBased4" parent="Towers" index="3" instance=ExtResource("31_du4md")]
+position = Vector2(636, 825)
+based_skin = 7
+
+[node name="DefenceTowerBased5" parent="Towers" index="4" instance=ExtResource("31_du4md")]
+position = Vector2(420, 671)
+based_skin = 7
+
+[node name="DefenceTowerBased6" parent="Towers" index="5" instance=ExtResource("31_du4md")]
+position = Vector2(648, 570)
+based_skin = 7
+
+[node name="DefenceTowerBased7" parent="Towers" index="6" instance=ExtResource("31_du4md")]
+position = Vector2(866, 695)
+based_skin = 7
+
+[node name="DefenceTowerBased8" parent="Towers" index="7" instance=ExtResource("31_du4md")]
+position = Vector2(1519, 850)
+based_skin = 7
+
+[node name="DefenceTowerBased9" parent="Towers" index="8" instance=ExtResource("31_du4md")]
+position = Vector2(1734, 740)
+based_skin = 7
+
+[node name="DefenceTowerBased10" parent="Towers" index="9" instance=ExtResource("31_du4md")]
+position = Vector2(1557, 606)
+based_skin = 7
+
+[node name="DefenceTowerBased11" parent="Towers" index="10" instance=ExtResource("31_du4md")]
+position = Vector2(1298, 704)
+based_skin = 7
+
+[node name="DefenceTowerBased12" parent="Towers" index="11" instance=ExtResource("31_du4md")]
+position = Vector2(443, 1044)
+based_skin = 7
+
+[node name="DefenceTowerBased13" parent="Towers" index="12" instance=ExtResource("31_du4md")]
+position = Vector2(1855, 968)
+based_skin = 7
+
+[node name="DefenceTowerBased14" parent="Towers" index="13" instance=ExtResource("31_du4md")]
+position = Vector2(949, 1163)
+based_skin = 7
+
+[node name="DefenceTowerBased15" parent="Towers" index="14" instance=ExtResource("31_du4md")]
+position = Vector2(396, 295)
+based_skin = 7
+
+[node name="DefenceTowerBased16" parent="Towers" index="15" instance=ExtResource("31_du4md")]
+position = Vector2(249, 498)
+based_skin = 7
+
+[node name="DefenceTowerBased17" parent="Towers" index="16" instance=ExtResource("31_du4md")]
+position = Vector2(1715, 427)
+based_skin = 7
+
+[node name="DefenceTowerBased18" parent="Towers" index="17" instance=ExtResource("31_du4md")]
+position = Vector2(1974, 446)
+based_skin = 7
+
+[node name="DefenceTowerBased19" parent="Towers" index="18" instance=ExtResource("31_du4md")]
+position = Vector2(1898, 601)
+based_skin = 7
+
+[node name="DefenceTowerBased20" parent="Towers" index="19" instance=ExtResource("31_du4md")]
+position = Vector2(193, 915)
+based_skin = 7
+
+[node name="DefenceTowerBased21" parent="Towers" index="20" instance=ExtResource("31_du4md")]
+position = Vector2(1979, 228)
+based_skin = 7
+
+[node name="CollisionShape2D" parent="ClickArea" index="0"]
+position = Vector2(1106.5, 704)
+shape = SubResource("RectangleShape2D_lpihr")
+
+[node name="WaveButton" parent="WaveButtons" index="0" node_paths=PackedStringArray("linked_wave_panel", "linked_enemy_path") instance=ExtResource("31_30b1n")]
+offset_left = 208.0
+offset_top = 169.0
+offset_right = 208.0
+offset_bottom = 169.0
+linked_wave_panel = NodePath("../WavePanel")
+linked_enemy_path = NodePath("../../Enemies/EnemyPath")
+summon_text_list = Array[ExtResource("32_if0dg")]([SubResource("Resource_jao4i"), null, null, null, null, null, null, null, null, null, null, null, null, null, null])
+summon_style_list = Array[int]([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
+
+[node name="Direction" type="Sprite2D" parent="WaveButtons/WaveButton" index="4"]
+show_behind_parent = true
+rotation = -1.58603
+scale = Vector2(0.942457, 0.942457)
+texture = ExtResource("32_nyq2c")
+
+[node name="WaveButton2" parent="WaveButtons" index="1" node_paths=PackedStringArray("linked_wave_panel", "linked_enemy_path") instance=ExtResource("31_30b1n")]
+offset_left = 262.0
+offset_top = 168.0
+offset_right = 262.0
+offset_bottom = 168.0
+linked_wave_panel = NodePath("../WavePanel2")
+linked_enemy_path = NodePath("../../Enemies/EnemyPath4")
+summon_text_list = Array[ExtResource("32_if0dg")]([SubResource("Resource_jao4i"), null, null, null, null, null, null, null, null, null, null, null, null, null, null])
+summon_style_list = Array[int]([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
+
+[node name="Direction" type="Sprite2D" parent="WaveButtons/WaveButton2" index="4"]
+show_behind_parent = true
+rotation = -1.58697
+scale = Vector2(0.942457, 0.942457)
+texture = ExtResource("32_nyq2c")
+
+[node name="WaveButton3" parent="WaveButtons" index="2" node_paths=PackedStringArray("linked_wave_panel", "linked_enemy_path") instance=ExtResource("31_30b1n")]
+offset_left = 1800.0
+offset_top = 134.0
+offset_right = 1800.0
+offset_bottom = 134.0
+linked_wave_panel = NodePath("../WavePanel3")
+linked_enemy_path = NodePath("../../Enemies/EnemyPath7")
+summon_text_list = Array[ExtResource("32_if0dg")]([SubResource("Resource_jao4i"), null, null, null, null, null, null, null, null, null, null, null, null, null, null])
+summon_style_list = Array[int]([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
+
+[node name="Direction" type="Sprite2D" parent="WaveButtons/WaveButton3" index="4"]
+show_behind_parent = true
+rotation = -2.03647
+scale = Vector2(0.942457, 0.942457)
+texture = ExtResource("32_nyq2c")
+
+[node name="WaveButton4" parent="WaveButtons" index="3" node_paths=PackedStringArray("linked_wave_panel", "linked_enemy_path") instance=ExtResource("31_30b1n")]
+offset_left = 1738.0
+offset_top = 141.0
+offset_right = 1738.0
+offset_bottom = 141.0
+linked_wave_panel = NodePath("../WavePanel4")
+linked_enemy_path = NodePath("../../Enemies/EnemyPath10")
+summon_text_list = Array[ExtResource("32_if0dg")]([SubResource("Resource_jao4i"), null, null, null, null, null, null, null, null, null, null, null, null, null, null])
+summon_style_list = Array[int]([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
+
+[node name="Direction" type="Sprite2D" parent="WaveButtons/WaveButton4" index="4"]
+show_behind_parent = true
+rotation = -2.13322
+scale = Vector2(0.942457, 0.942457)
+texture = ExtResource("32_nyq2c")
+
+[node name="WavePanel" parent="WaveButtons" index="4" instance=ExtResource("35_ky6ns")]
+layout_mode = 0
+offset_left = 236.0
+offset_top = 107.0
+offset_right = 840.0
+offset_bottom = 401.0
+
+[node name="WavePanel2" parent="WaveButtons" index="5" instance=ExtResource("35_ky6ns")]
+layout_mode = 0
+offset_left = 295.0
+offset_top = 108.0
+offset_right = 899.0
+offset_bottom = 402.0
+
+[node name="WavePanel3" parent="WaveButtons" index="6" instance=ExtResource("35_ky6ns")]
+layout_mode = 0
+offset_left = 1453.0
+offset_top = 84.0
+offset_right = 2057.0
+offset_bottom = 378.0
+
+[node name="WavePanel4" parent="WaveButtons" index="7" instance=ExtResource("35_ky6ns")]
+layout_mode = 0
+offset_left = 1386.0
+offset_top = 85.0
+offset_right = 1990.0
+offset_bottom = 379.0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="PathArea" index="0"]
+polygon = PackedVector2Array(218, -1, 186, 57, 171, 139, 198, 263, 245, 360, 314, 472, 398, 572, 511, 671, 485, 740, 439, 828, 381, 902, 330, 932, 198, 959, -5, 1062, -5, 1187, 55, 1151, 173, 1089, 236, 1059, 328, 1041, 368, 1034, 482, 963, 538, 874, 587, 763, 607, 727, 652, 754, 745, 814, 872, 888, 960, 972, 1005, 1098, 1052, 1257, 1045, 1343, 1034, 1404, 1162, 1401, 1155, 1293, 1136, 1140, 1086, 983, 1168, 939, 1292, 883, 1432, 827, 1531, 781, 1555, 773, 1598, 845, 1633, 960, 1723, 1071, 1803, 1164, 1873, 1237, 1915, 1268, 2195, 1269, 2050, 1218, 1957, 1157, 1862, 1060, 1744, 938, 1703, 831, 1650, 733, 1761, 650, 1867, 540, 1912, 438, 1927, 314, 1919, 234, 1867, 155, 1811, 98, 1782, 56, 1778, 21, 1807, -1, 1665, 1, 1659, 38, 1669, 100, 1720, 171, 1786, 232, 1809, 252, 1812, 334, 1798, 441, 1736, 517, 1652, 598, 1545, 664, 1340, 746, 1197, 798, 1034, 887, 993, 858, 891, 775, 757, 691, 617, 613, 473, 487, 377, 383, 309, 271, 276, 156, 285, 77, 361, 0)
+
+[node name="HeroSummonMarker" parent="." index="21"]
+position = Vector2(1090, 1332)
+
+[node name="PathConfigSave" type="Node2D" parent="." index="22"]
+script = ExtResource("19_o5aou")
+sample_config = ExtResource("20_qs0rm")
+path_front = "res://Library/SummonConfigs/Stage23/Campaign"
+loop_count = 12
+
+[node name="PathConfigLoadProcess" type="Node" parent="." index="23" node_paths=PackedStringArray("enemy_parent_node")]
+script = ExtResource("20_pmogg")
+enemy_parent_node = NodePath("../Enemies")
+config_path_front = "res://Library/SummonConfigs/Stage23/Campaign"
+loading_count = 12
+
+[node name="SummonCountProcess" type="Node2D" parent="." index="24"]
+script = ExtResource("21_o68ne")

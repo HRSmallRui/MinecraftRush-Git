@@ -35,7 +35,7 @@ func _ready() -> void:
 	map_camera_control.position = Stage.instance.stage_camera.get_screen_center_position() - Stage.instance.stage_based_position
 	map_camera_control.scale = Vector2.ONE / Stage.instance.stage_camera.zoom
 	await get_tree().create_timer(0.1,false).timeout
-	if Stage.instance.stage_mode != Stage.StageMode.DigitalFighting:
+	if Stage.instance.stage_mode != Stage.StageMode.DigitalFighting and Stage.instance.stage_sav.minimap_show:
 		show()
 	pass
 
