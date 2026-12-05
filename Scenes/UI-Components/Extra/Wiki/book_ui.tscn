@@ -1,4 +1,4 @@
-[gd_scene load_steps=60 format=3 uid="uid://b6gtwjjsws3id"]
+[gd_scene load_steps=66 format=3 uid="uid://b6gtwjjsws3id"]
 
 [ext_resource type="Script" path="res://Scripts/UI-Components/Extra/book_ui.gd" id="1_7g2fm"]
 [ext_resource type="FontFile" uid="uid://drfv8ak22g1rm" path="res://Assets/Fonts/simhei.ttf" id="2_ph2hg"]
@@ -31,7 +31,10 @@
 [ext_resource type="Resource" uid="uid://b8qkrbma0000a" path="res://Library/ExtraLibrary/Arts/stage9.tres" id="18_blscc"]
 [ext_resource type="Resource" uid="uid://ck3io25g7s7c8" path="res://Library/ExtraLibrary/Arts/stage10.tres" id="19_eq1na"]
 [ext_resource type="Resource" uid="uid://7y5chcwdpvuj" path="res://Library/ExtraLibrary/Arts/stage11.tres" id="20_geuqa"]
+[ext_resource type="Resource" uid="uid://1ohc63kyjfsd" path="res://Library/ExtraLibrary/Others/ice1.tres" id="20_qyqby"]
+[ext_resource type="Resource" uid="uid://bx53holowrpof" path="res://Library/ExtraLibrary/Others/ice2.tres" id="21_1caod"]
 [ext_resource type="Resource" uid="uid://6qq7jf3a0f84" path="res://Library/ExtraLibrary/Arts/stage12.tres" id="21_7ybug"]
+[ext_resource type="Resource" uid="uid://d4f01l3xj4ymx" path="res://Library/ExtraLibrary/Others/ice3.tres" id="22_u52se"]
 [ext_resource type="Resource" uid="uid://cl27d6jwxgh2p" path="res://Library/ExtraLibrary/Arts/stage16.tres" id="25_heolc"]
 [ext_resource type="Resource" uid="uid://cp53nh711xd8" path="res://Library/ExtraLibrary/Arts/stage17.tres" id="26_huqlx"]
 [ext_resource type="Resource" uid="uid://b6iuouqo1r2le" path="res://Library/ExtraLibrary/Arts/stage18.tres" id="27_5kmgh"]
@@ -142,6 +145,30 @@ content = ""
 background_texture_path = "res://Assets/Images/Stages/Stage15/stage15.png"
 texture_alpha = 1.0
 unlock_tag = "normal"
+
+[sub_resource type="Resource" id="Resource_xwdbw"]
+script = ExtResource("17_4ej8h")
+title = "白鸦村"
+content = ""
+background_texture_path = "res://Assets/Images/Stages/Stage21/stage21.png"
+texture_alpha = 1.0
+unlock_tag = "ice1"
+
+[sub_resource type="Resource" id="Resource_s40l0"]
+script = ExtResource("17_4ej8h")
+title = "寂雪荒原"
+content = ""
+background_texture_path = "res://Assets/Images/Stages/Stage22/stage22.png"
+texture_alpha = 1.0
+unlock_tag = "ice2"
+
+[sub_resource type="Resource" id="Resource_dbolv"]
+script = ExtResource("17_4ej8h")
+title = "寒冰神庙"
+content = ""
+background_texture_path = "res://Assets/Images/Stages/Stage23/stage23.png"
+texture_alpha = 1.0
+unlock_tag = "ice3"
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dkiph"]
 bg_color = Color(1, 1, 1, 1)
@@ -390,6 +417,18 @@ book_config = ExtResource("16_6ckdr")
 layout_mode = 2
 book_config = ExtResource("17_dyb0w")
 
+[node name="Ice1" parent="HBoxContainer/TagSlot/OtehrSlot/HBoxContainer/VBoxContainer" instance=ExtResource("2_qm0j8")]
+layout_mode = 2
+book_config = ExtResource("20_qyqby")
+
+[node name="Ice2" parent="HBoxContainer/TagSlot/OtehrSlot/HBoxContainer/VBoxContainer" instance=ExtResource("2_qm0j8")]
+layout_mode = 2
+book_config = ExtResource("21_1caod")
+
+[node name="Ice3" parent="HBoxContainer/TagSlot/OtehrSlot/HBoxContainer/VBoxContainer" instance=ExtResource("2_qm0j8")]
+layout_mode = 2
+book_config = ExtResource("22_u52se")
+
 [node name="ArtSlot" type="ScrollContainer" parent="HBoxContainer/TagSlot"]
 visible = false
 layout_mode = 0
@@ -491,6 +530,18 @@ book_config = ExtResource("28_28rn5")
 [node name="StageView20" parent="HBoxContainer/TagSlot/ArtSlot/HBoxContainer/VBoxContainer" instance=ExtResource("2_qm0j8")]
 layout_mode = 2
 book_config = ExtResource("29_bc2kj")
+
+[node name="StageView21" parent="HBoxContainer/TagSlot/ArtSlot/HBoxContainer/VBoxContainer" instance=ExtResource("2_qm0j8")]
+layout_mode = 2
+book_config = SubResource("Resource_xwdbw")
+
+[node name="StageView22" parent="HBoxContainer/TagSlot/ArtSlot/HBoxContainer/VBoxContainer" instance=ExtResource("2_qm0j8")]
+layout_mode = 2
+book_config = SubResource("Resource_s40l0")
+
+[node name="StageView23" parent="HBoxContainer/TagSlot/ArtSlot/HBoxContainer/VBoxContainer" instance=ExtResource("2_qm0j8")]
+layout_mode = 2
+book_config = SubResource("Resource_dbolv")
 
 [node name="VSeparator" type="VSeparator" parent="HBoxContainer"]
 layout_mode = 2
