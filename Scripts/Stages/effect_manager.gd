@@ -28,7 +28,7 @@ func play_fire_effect(summon_pos: Vector2, effect_scale: Vector2 = Vector2.ONE, 
 
 
 func play_block_effect(summon_pos: Vector2, effect_scale: Vector2 = Vector2.ONE, effect_modulate: Color = Color.WHITE, z_index: int = 0) -> AnimatedSprite2D:
-	return play_sprite_effect(explosion_effect_scene,summon_pos,effect_scale,effect_modulate,z_index)
+	return play_sprite_effect(block_particle_scene,summon_pos,effect_scale,effect_modulate,z_index)
 
 
 func play_sprite_effect(effect_scene: PackedScene, summon_pos: Vector2, effect_scale: Vector2 = Vector2.ONE, effect_modulate: Color = Color.WHITE, z_index: int = 0) -> AnimatedSprite2D:

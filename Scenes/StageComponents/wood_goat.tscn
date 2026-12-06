@@ -1,0 +1,159 @@
+[gd_scene load_steps=14 format=3 uid="uid://cnk2sbenebhp8"]
+
+[ext_resource type="Texture2D" uid="uid://c0covaa3u3rkg" path="res://Assets/Images/Stages/Stage21/goat_shadow.png" id="1_63u6y"]
+[ext_resource type="Script" path="res://Scripts/StageComponents/wood_goat.gd" id="1_egpgq"]
+[ext_resource type="Texture2D" uid="uid://bn116i6hfbs8t" path="res://Assets/Images/Stages/Stage21/goat_body.png" id="2_468oa"]
+[ext_resource type="Texture2D" uid="uid://6o7p14e8pgkd" path="res://Assets/Images/Stages/Stage21/goat_neck.png" id="3_80odg"]
+[ext_resource type="AudioStream" uid="uid://b2fdilwendial" path="res://Assets/Sounds/FXs/Stages/Stage21/wood.ogg" id="4_jdgre"]
+[ext_resource type="AudioStream" uid="uid://dv2qekrqjyyjt" path="res://Assets/Sounds/FXs/Skills/splash1.wav" id="5_qo73i"]
+[ext_resource type="AudioStream" uid="uid://28wyvuelh0ah" path="res://Assets/Sounds/FXs/Skills/splash2.wav" id="6_qkql0"]
+[ext_resource type="AudioStream" uid="uid://ex5wm8d4mv2r" path="res://Assets/Sounds/FXs/Skills/splash3.wav" id="7_ep5h1"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_20ha4"]
+radius = 11.0
+
+[sub_resource type="Animation" id="Animation_bi47v"]
+resource_name = "loop"
+loop_mode = 2
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("GoatSprite/Head:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(-22, -0.25, 0, 0.25, 0, -22, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 1)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("GoatSprite/Head:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(-43, -0.25, 0, 0.25, 0, -43, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 1)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("GoatSprite/Head:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(0.202503, -0.25, 0, 0.25, 0, -0.195813, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 1)
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Wood:playing")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_kar2s"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("GoatSprite/Head:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(-22, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("GoatSprite/Head:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(-43, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("GoatSprite/Head:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0.202503, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_c23j6"]
+_data = {
+"RESET": SubResource("Animation_kar2s"),
+"loop": SubResource("Animation_bi47v")
+}
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_jot5o"]
+playback_mode = 1
+streams_count = 3
+stream_0/stream = ExtResource("5_qo73i")
+stream_1/stream = ExtResource("6_qkql0")
+stream_2/stream = ExtResource("7_ep5h1")
+
+[node name="WoodGoat" type="Node2D"]
+script = ExtResource("1_egpgq")
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(-1, -5)
+shape = SubResource("CircleShape2D_20ha4")
+
+[node name="GoatSprite" type="Node2D" parent="."]
+scale = Vector2(0.154899, 0.154899)
+
+[node name="Shadow" type="Sprite2D" parent="GoatSprite"]
+position = Vector2(9, 25)
+texture = ExtResource("1_63u6y")
+offset = Vector2(-8, -24)
+
+[node name="Body" type="Sprite2D" parent="GoatSprite"]
+position = Vector2(1, -22)
+texture = ExtResource("2_468oa")
+
+[node name="Head" type="Sprite2D" parent="GoatSprite"]
+position = Vector2(-22, -43)
+rotation = 0.202503
+texture = ExtResource("3_80odg")
+offset = Vector2(-8, -24)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_c23j6")
+}
+autoplay = "loop"
+speed_scale = 2.0
+
+[node name="Wood" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_jdgre")
+volume_db = -8.0
+autoplay = true
+bus = &"Sound"
+
+[node name="BreakAudio" type="AudioStreamPlayer" parent="."]
+stream = SubResource("AudioStreamRandomizer_jot5o")
+bus = &"Sound"
+
+[connection signal="input_event" from="Area2D" to="." method="_on_area_2d_input_event"]

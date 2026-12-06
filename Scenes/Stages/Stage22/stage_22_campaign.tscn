@@ -1,4 +1,4 @@
-[gd_scene load_steps=68 format=3 uid="uid://bx4jsj6q7uyrg"]
+[gd_scene load_steps=69 format=3 uid="uid://bx4jsj6q7uyrg"]
 
 [ext_resource type="PackedScene" uid="uid://05u6aueicvo4" path="res://Scenes/Classes/stage_class.tscn" id="1_ak4mg"]
 [ext_resource type="Texture2D" uid="uid://drlcxlsdu6ds6" path="res://Assets/Images/Stages/Stage22/stage22.png" id="2_8l36q"]
@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://byjj8c0bnbi1v" path="res://Assets/Images/Stages/Stage22/path_mask2.png" id="10_4km27"]
 [ext_resource type="Texture2D" uid="uid://bixses8fdjc5a" path="res://Assets/Images/Stages/Stage22/tree_snow.png" id="11_y7vd4"]
 [ext_resource type="Script" path="res://Scripts/Classes/enemy_path.gd" id="13_k3fx3"]
+[ext_resource type="PackedScene" uid="uid://cnk2sbenebhp8" path="res://Scenes/StageComponents/wood_goat.tscn" id="13_s2ww4"]
 [ext_resource type="PackedScene" uid="uid://d0sta1lv6shgl" path="res://Scenes/DefenceTowers/defence_tower_based.tscn" id="14_frg35"]
 [ext_resource type="Resource" uid="uid://cxxv6dh7gh3uv" path="res://Library/SummonConfigs/Stage22/Campaign/path1.res" id="14_tsj01"]
 [ext_resource type="Script" path="res://Scripts/path_config_load.gd" id="15_bg3bx"]
@@ -359,6 +360,10 @@ y_sort_enabled = true
 position = Vector2(1721, 758)
 texture = ExtResource("11_y7vd4")
 offset = Vector2(-9, -204)
+
+[node name="WoodGoat" parent="Background" index="10" instance=ExtResource("13_s2ww4")]
+position = Vector2(1064, 173)
+goat_tag = "stage22"
 
 [node name="StageNavigationRegion" parent="." index="8"]
 navigation_polygon = SubResource("NavigationPolygon_xrpy5")

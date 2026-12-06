@@ -1,4 +1,4 @@
-[gd_scene load_steps=71 format=3 uid="uid://bo8ryt42x2cio"]
+[gd_scene load_steps=72 format=3 uid="uid://bo8ryt42x2cio"]
 
 [ext_resource type="PackedScene" uid="uid://05u6aueicvo4" path="res://Scenes/Classes/stage_class.tscn" id="1_vg4nj"]
 [ext_resource type="Texture2D" uid="uid://df3w2mo1stp1p" path="res://Assets/Images/Stages/Stage21/stage21.png" id="2_fpn6g"]
@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://b63q2ekc7acyg" path="res://Assets/Images/Stages/Stage21/normal_house.png" id="10_f2kqy"]
 [ext_resource type="Texture2D" uid="uid://cieq51m06uenr" path="res://Assets/Images/Stages/Stage21/tree_mask3.png" id="11_cfac5"]
 [ext_resource type="Texture2D" uid="uid://cii36q0x6hbmy" path="res://Assets/Images/Stages/Stage21/snow_house.png" id="12_8qqa5"]
+[ext_resource type="PackedScene" uid="uid://cnk2sbenebhp8" path="res://Scenes/StageComponents/wood_goat.tscn" id="12_uyw8l"]
 [ext_resource type="Texture2D" uid="uid://c1afg2hx3m4yi" path="res://Assets/Images/Stages/Stage21/tree_mask4.png" id="12_y8th3"]
 [ext_resource type="Texture2D" uid="uid://c00siad3w6yla" path="res://Assets/Images/Stages/Stage21/snow_tress_mask1.png" id="14_i7rq6"]
 [ext_resource type="PackedScene" uid="uid://d0sta1lv6shgl" path="res://Scenes/DefenceTowers/defence_tower_based.tscn" id="14_ttghx"]
@@ -291,6 +292,11 @@ position = Vector2(1827, 983)
 texture = ExtResource("15_sfedo")
 offset = Vector2(-77, -365)
 
+[node name="WoodGoat" parent="Background" index="14" instance=ExtResource("12_uyw8l")]
+z_index = 1
+position = Vector2(1595, 993)
+goat_tag = "stage21"
+
 [node name="StageNavigationRegion" parent="." index="8"]
 navigation_polygon = SubResource("NavigationPolygon_migps")
 
@@ -410,7 +416,7 @@ position = Vector2(1733, 393)
 based_skin = 6
 
 [node name="CollisionShape2D" parent="ClickArea" index="0"]
-position = Vector2(997, 542)
+position = Vector2(1023, 529)
 shape = SubResource("RectangleShape2D_k20yn")
 
 [node name="WaveButton" parent="WaveButtons" index="0" node_paths=PackedStringArray("linked_wave_panel", "linked_enemy_path") instance=ExtResource("16_4q86g")]
