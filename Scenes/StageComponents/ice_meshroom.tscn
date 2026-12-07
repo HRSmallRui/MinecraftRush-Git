@@ -1,0 +1,32 @@
+[gd_scene load_steps=6 format=3 uid="uid://b57pukyfnvpqf"]
+
+[ext_resource type="Script" path="res://Scripts/StageComponents/ice_meshroom.gd" id="1_bc6la"]
+[ext_resource type="Texture2D" uid="uid://budm4rhk0mq6j" path="res://Assets/Images/Stages/Stage22/ice_meshroom.png" id="1_hlhpy"]
+[ext_resource type="PackedScene" uid="uid://d1iia4ju8b8kx" path="res://Scenes/Buffs/EnvironmentBuffs/meshroom_freeze_buff.tscn" id="2_legix"]
+[ext_resource type="AudioStream" uid="uid://cco7s5jlntv5c" path="res://Assets/Sounds/FXs/Stages/SnowChapter/ice_meshroom.ogg" id="2_sfq8p"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7m2g6"]
+radius = 20.0
+
+[node name="IceMeshroom" type="Node2D"]
+script = ExtResource("1_bc6la")
+freeze_buff_scene = ExtResource("2_legix")
+
+[node name="IceMeshroomAudio" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_sfq8p")
+bus = &"Sound"
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -11)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("1_hlhpy")
+
+[node name="ClickArea" type="Area2D" parent="."]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ClickArea"]
+position = Vector2(0, -9)
+shape = SubResource("CircleShape2D_7m2g6")
+
+[connection signal="input_event" from="ClickArea" to="." method="_on_click_area_input_event"]

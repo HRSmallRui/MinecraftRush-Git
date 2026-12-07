@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3 uid="uid://d1iia4ju8b8kx"]
+
+[ext_resource type="PackedScene" uid="uid://ctmojslbqhrgw" path="res://Scenes/Buffs/Mike/freeze_buff.tscn" id="1_4wyk0"]
+[ext_resource type="PackedScene" uid="uid://8ekyiq718v3c" path="res://Scenes/Buffs/BuffComponents/color_buff_component.tscn" id="2_q1ns2"]
+
+[node name="MeshroomFreezeBuff" instance=ExtResource("1_4wyk0")]
+duration = 4.0
+buff_tag = "meshroom_freeze_buff"
+
+[node name="ColorBuffComponent" parent="." index="0" node_paths=PackedStringArray("linked_buff") instance=ExtResource("2_q1ns2")]
+linked_buff = NodePath("..")
+buff_color = Color(0.501961, 1, 1, 1)

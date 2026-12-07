@@ -1,4 +1,4 @@
-[gd_scene load_steps=66 format=3 uid="uid://cd7x6fbrsebe"]
+[gd_scene load_steps=69 format=3 uid="uid://cd7x6fbrsebe"]
 
 [ext_resource type="PackedScene" uid="uid://05u6aueicvo4" path="res://Scenes/Classes/stage_class.tscn" id="1_bud07"]
 [ext_resource type="Texture2D" uid="uid://c47blhf43fyqe" path="res://Assets/Images/Stages/Stage22/stage22-3.png" id="2_w540x"]
@@ -9,8 +9,10 @@
 [ext_resource type="Texture2D" uid="uid://pe1sf035jhvg" path="res://Assets/Animations/StageComponents/保护点.png" id="7_agh5c"]
 [ext_resource type="Script" path="res://Scripts/Stages/protection_point.gd" id="8_egf5p"]
 [ext_resource type="Texture2D" uid="uid://cb7n0rp6m5v2t" path="res://Assets/Images/Stages/Flag.png" id="11_rrfgv"]
+[ext_resource type="PackedScene" uid="uid://chu1lebj7lbtl" path="res://Scenes/StageComponents/snow_baby.tscn" id="11_wtyeo"]
 [ext_resource type="Texture2D" uid="uid://bixses8fdjc5a" path="res://Assets/Images/Stages/Stage22/tree_snow.png" id="12_cvqkt"]
 [ext_resource type="Resource" uid="uid://n1apnuy4fysj" path="res://Library/SummonConfigs/Stage22/Diamond/path1.res" id="12_edhpb"]
+[ext_resource type="PackedScene" uid="uid://b57pukyfnvpqf" path="res://Scenes/StageComponents/ice_meshroom.tscn" id="12_w74kn"]
 [ext_resource type="Resource" uid="uid://cegi8jx25rh1e" path="res://Library/SummonConfigs/Stage22/Diamond/path2.res" id="13_0gym7"]
 [ext_resource type="Script" path="res://Scripts/Classes/enemy_path.gd" id="13_ppdyv"]
 [ext_resource type="Resource" uid="uid://bfdosgh8owavs" path="res://Library/SummonConfigs/Stage22/Diamond/path3.res" id="14_j0kbq"]
@@ -51,6 +53,9 @@ hero_skill_cooling_fast = Array[float]([0.0, 0.0, 0.0, 0.0])
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_t6g6p"]
 size = Vector2(2000, 1450)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_psemx"]
+size = Vector2(2085, 1534)
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_xrpy5"]
 vertices = PackedVector2Array(2022.01, 1469.92, -25.8438, 1454.07, -4.14063, 9.96094, 2023.98, 2.03125)
@@ -315,6 +320,32 @@ y_sort_enabled = true
 position = Vector2(1788, 1475)
 texture = ExtResource("12_cvqkt")
 offset = Vector2(-9, -204)
+
+[node name="SnowBaby" parent="Background" index="8" instance=ExtResource("11_wtyeo")]
+position = Vector2(923, 1201)
+
+[node name="FreezeMonitorArea" type="Area2D" parent="Background" index="9"]
+top_level = true
+position = Vector2(279, 749)
+collision_layer = 0
+collision_mask = 96
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Background/FreezeMonitorArea" index="0"]
+position = Vector2(727.5, 0)
+shape = SubResource("RectangleShape2D_psemx")
+debug_color = Color(0, 0.6, 0.701961, 0)
+
+[node name="IceMeshroom" parent="Background" index="10" node_paths=PackedStringArray("monitor_area") instance=ExtResource("12_w74kn")]
+position = Vector2(92, 939)
+monitor_area = NodePath("../FreezeMonitorArea")
+
+[node name="IceMeshroom2" parent="Background" index="11" node_paths=PackedStringArray("monitor_area") instance=ExtResource("12_w74kn")]
+position = Vector2(971, 142)
+monitor_area = NodePath("../FreezeMonitorArea")
+
+[node name="IceMeshroom3" parent="Background" index="12" node_paths=PackedStringArray("monitor_area") instance=ExtResource("12_w74kn")]
+position = Vector2(1711, 1367)
+monitor_area = NodePath("../FreezeMonitorArea")
 
 [node name="StageNavigationRegion" parent="." index="8"]
 navigation_polygon = SubResource("NavigationPolygon_xrpy5")
