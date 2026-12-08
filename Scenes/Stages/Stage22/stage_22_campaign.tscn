@@ -1,4 +1,4 @@
-[gd_scene load_steps=72 format=3 uid="uid://bx4jsj6q7uyrg"]
+[gd_scene load_steps=73 format=3 uid="uid://bx4jsj6q7uyrg"]
 
 [ext_resource type="PackedScene" uid="uid://05u6aueicvo4" path="res://Scenes/Classes/stage_class.tscn" id="1_ak4mg"]
 [ext_resource type="Texture2D" uid="uid://drlcxlsdu6ds6" path="res://Assets/Images/Stages/Stage22/stage22.png" id="2_8l36q"]
@@ -22,6 +22,7 @@
 [ext_resource type="Resource" uid="uid://jif86qkaqd7t" path="res://Library/SummonConfigs/Stage22/Campaign/path2.res" id="15_p8umk"]
 [ext_resource type="Resource" uid="uid://cefbed4ui8s3q" path="res://Library/SummonConfigs/Stage22/Campaign/path3.res" id="16_6gng5"]
 [ext_resource type="Script" path="res://Scripts/path_config_save.gd" id="16_jtw1y"]
+[ext_resource type="PackedScene" uid="uid://cyibq6fj1a0mf" path="res://Scenes/StageComponents/genshin_fish.tscn" id="16_o0pvx"]
 [ext_resource type="Resource" uid="uid://xxkn4ale1fga" path="res://Library/SummonConfigs/Stage22/Campaign/path4.res" id="17_bvcns"]
 [ext_resource type="Resource" uid="uid://dnb0ywa18xixy" path="res://Library/SummonConfigs/wave_15_template.res" id="17_i2k1o"]
 [ext_resource type="Resource" uid="uid://d1oqgkd8l38aa" path="res://Library/SummonConfigs/Stage22/Campaign/path5.res" id="18_02lek"]
@@ -396,6 +397,9 @@ monitor_area = NodePath("../FreezeMonitorArea")
 position = Vector2(1937, 1116)
 monitor_area = NodePath("../FreezeMonitorArea")
 
+[node name="GenshinFish" parent="Background" index="16" instance=ExtResource("16_o0pvx")]
+position = Vector2(560, 650)
+
 [node name="StageNavigationRegion" parent="." index="8"]
 navigation_polygon = SubResource("NavigationPolygon_xrpy5")
 
@@ -536,99 +540,95 @@ based_skin = 6
 position = Vector2(898, 573)
 based_skin = 6
 
-[node name="DefenceTowerBased3" parent="Towers" index="2" instance=ExtResource("14_frg35")]
-position = Vector2(543, 612)
-based_skin = 6
-
-[node name="DefenceTowerBased4" parent="Towers" index="3" instance=ExtResource("14_frg35")]
+[node name="DefenceTowerBased4" parent="Towers" index="2" instance=ExtResource("14_frg35")]
 position = Vector2(882, 801)
 based_skin = 6
 
-[node name="DefenceTowerBased5" parent="Towers" index="4" instance=ExtResource("14_frg35")]
+[node name="DefenceTowerBased5" parent="Towers" index="3" instance=ExtResource("14_frg35")]
 position = Vector2(682, 709)
 based_skin = 6
 
-[node name="DefenceTowerBased6" parent="Towers" index="5" instance=ExtResource("14_frg35")]
+[node name="DefenceTowerBased6" parent="Towers" index="4" instance=ExtResource("14_frg35")]
 position = Vector2(1188, 749)
 based_skin = 6
 
-[node name="DefenceTowerBased7" parent="Towers" index="6" instance=ExtResource("14_frg35")]
+[node name="DefenceTowerBased7" parent="Towers" index="5" instance=ExtResource("14_frg35")]
 position = Vector2(1079, 924)
 based_skin = 6
 
-[node name="DefenceTowerBased8" parent="Towers" index="7" instance=ExtResource("14_frg35")]
+[node name="DefenceTowerBased8" parent="Towers" index="6" instance=ExtResource("14_frg35")]
 position = Vector2(1195, 1096)
 based_skin = 6
 
-[node name="DefenceTowerBased9" parent="Towers" index="8" instance=ExtResource("14_frg35")]
+[node name="DefenceTowerBased9" parent="Towers" index="7" instance=ExtResource("14_frg35")]
 position = Vector2(1479, 1120)
 based_skin = 6
 
-[node name="DefenceTowerBased10" parent="Towers" index="9" instance=ExtResource("14_frg35")]
+[node name="DefenceTowerBased10" parent="Towers" index="8" instance=ExtResource("14_frg35")]
 position = Vector2(1383, 928)
 based_skin = 6
 
-[node name="DefenceTowerBased11" parent="Towers" index="10" instance=ExtResource("14_frg35")]
+[node name="DefenceTowerBased11" parent="Towers" index="9" instance=ExtResource("14_frg35")]
 position = Vector2(580, 1070)
 based_skin = 6
 
-[node name="DefenceTowerBased12" parent="Towers" index="11" instance=ExtResource("14_frg35")]
+[node name="DefenceTowerBased12" parent="Towers" index="10" instance=ExtResource("14_frg35")]
 position = Vector2(665, 851)
 based_skin = 6
 
-[node name="DefenceTowerBased13" parent="Towers" index="12" instance=ExtResource("14_frg35")]
+[node name="DefenceTowerBased13" parent="Towers" index="11" instance=ExtResource("14_frg35")]
 position = Vector2(392, 907)
 based_skin = 6
 
-[node name="DefenceTowerBased14" parent="Towers" index="13" instance=ExtResource("14_frg35")]
+[node name="DefenceTowerBased14" parent="Towers" index="12" instance=ExtResource("14_frg35")]
 position = Vector2(272, 1074)
 based_skin = 6
 
-[node name="DefenceTowerBased15" parent="Towers" index="14" instance=ExtResource("14_frg35")]
+[node name="DefenceTowerBased15" parent="Towers" index="13" instance=ExtResource("14_frg35")]
 position = Vector2(879, 1017)
 based_skin = 6
 
-[node name="DefenceTowerBased16" parent="Towers" index="15" instance=ExtResource("14_frg35")]
+[node name="DefenceTowerBased16" parent="Towers" index="14" instance=ExtResource("14_frg35")]
 position = Vector2(1054, 348)
 based_skin = 6
 
-[node name="DefenceTowerBased17" parent="Towers" index="16" instance=ExtResource("14_frg35")]
+[node name="DefenceTowerBased17" parent="Towers" index="15" instance=ExtResource("14_frg35")]
 position = Vector2(1186, 536)
 based_skin = 6
 
-[node name="DefenceTowerBased18" parent="Towers" index="17" instance=ExtResource("14_frg35")]
+[node name="DefenceTowerBased18" parent="Towers" index="16" instance=ExtResource("14_frg35")]
 position = Vector2(1507, 284)
 based_skin = 6
 
-[node name="DefenceTowerBased19" parent="Towers" index="18" instance=ExtResource("14_frg35")]
+[node name="DefenceTowerBased19" parent="Towers" index="17" instance=ExtResource("14_frg35")]
 position = Vector2(1601, 461)
 based_skin = 6
 
-[node name="DefenceTowerBased20" parent="Towers" index="19" instance=ExtResource("14_frg35")]
+[node name="DefenceTowerBased20" parent="Towers" index="18" instance=ExtResource("14_frg35")]
 position = Vector2(648, 293)
 based_skin = 6
 
-[node name="DefenceTowerBasedHide1" parent="Towers" index="20" instance=ExtResource("14_frg35")]
+[node name="DefenceTowerBasedHide1" parent="Towers" index="19" instance=ExtResource("14_frg35")]
 visible = false
 position = Vector2(345, 602)
 based_skin = 6
 
-[node name="DefenceTowerBasedHide2" parent="Towers" index="21" instance=ExtResource("14_frg35")]
+[node name="DefenceTowerBasedHide2" parent="Towers" index="20" instance=ExtResource("14_frg35")]
 visible = false
 position = Vector2(283, 787)
 based_skin = 6
 
-[node name="DefenceTowerBasedHide3" parent="Towers" index="22" instance=ExtResource("14_frg35")]
+[node name="DefenceTowerBasedHide3" parent="Towers" index="21" instance=ExtResource("14_frg35")]
 visible = false
 position = Vector2(1739, 845)
 based_skin = 6
 
-[node name="DefenceTowerBasedHide4" parent="Towers" index="23" instance=ExtResource("14_frg35")]
+[node name="DefenceTowerBasedHide4" parent="Towers" index="22" instance=ExtResource("14_frg35")]
 visible = false
 position = Vector2(1523, 748)
 based_skin = 6
 
-[node name="DefenceTowerBasedHide5" parent="Towers" index="24" instance=ExtResource("14_frg35")]
+[node name="DefenceTowerBasedHide5" parent="Towers" index="23" instance=ExtResource("14_frg35")]
 visible = false
 position = Vector2(1701, 653)
 based_skin = 6
