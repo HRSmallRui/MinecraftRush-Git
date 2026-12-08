@@ -90,6 +90,13 @@ static func enemy_id_to_string(enemy_id: int) -> String:
 		56: return "巨型尸壳"
 		58: return "LIVER"
 		
+		60: return "流浪者战士"
+		61: return "流浪铁甲"
+		62: return "流浪者弓箭手"
+		63: return "流浪切割者"
+		64: return "流浪者巨魔"
+		65: return "冰魔-艾塞・金"
+		
 		_: return ""
 	pass
 
