@@ -1,0 +1,32 @@
+[gd_scene load_steps=6 format=3 uid="uid://cm5ewd8u47260"]
+
+[ext_resource type="Script" path="res://Scripts/StageComponents/stone_death.gd" id="1_myk7r"]
+[ext_resource type="Texture2D" uid="uid://bahmq7yyymvem" path="res://Assets/Images/Stages/Stage23/stone_death.png" id="1_rcwj1"]
+[ext_resource type="Texture2D" uid="uid://cvw3ekq7kbdmp" path="res://Assets/Images/Stages/Stage23/snow_death.png" id="2_s6mjw"]
+[ext_resource type="AudioStream" uid="uid://bv6py0hp1nb7j" path="res://Assets/Sounds/FXs/Stages/SnowChapter/stone_snow_disappear.ogg" id="4_v1uqy"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_dipmy"]
+radius = 63.2851
+
+[node name="StoneDeath" type="Node2D"]
+script = ExtResource("1_myk7r")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_rcwj1")
+
+[node name="SnowSprite" type="Sprite2D" parent="."]
+position = Vector2(0, -14)
+texture = ExtResource("2_s6mjw")
+
+[node name="ClickArea" type="Area2D" parent="."]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ClickArea"]
+shape = SubResource("CircleShape2D_dipmy")
+
+[node name="StoneSnowDisappear" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_v1uqy")
+bus = &"Sound"
+
+[connection signal="input_event" from="ClickArea" to="." method="_on_click_area_input_event"]

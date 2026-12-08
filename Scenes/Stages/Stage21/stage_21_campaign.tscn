@@ -1,4 +1,4 @@
-[gd_scene load_steps=71 format=3 uid="uid://bo8ryt42x2cio"]
+[gd_scene load_steps=74 format=3 uid="uid://bo8ryt42x2cio"]
 
 [ext_resource type="PackedScene" uid="uid://05u6aueicvo4" path="res://Scenes/Classes/stage_class.tscn" id="1_vg4nj"]
 [ext_resource type="Texture2D" uid="uid://df3w2mo1stp1p" path="res://Assets/Images/Stages/Stage21/stage21.png" id="2_fpn6g"]
@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://b63q2ekc7acyg" path="res://Assets/Images/Stages/Stage21/normal_house.png" id="10_f2kqy"]
 [ext_resource type="Texture2D" uid="uid://cieq51m06uenr" path="res://Assets/Images/Stages/Stage21/tree_mask3.png" id="11_cfac5"]
 [ext_resource type="Texture2D" uid="uid://cii36q0x6hbmy" path="res://Assets/Images/Stages/Stage21/snow_house.png" id="12_8qqa5"]
+[ext_resource type="PackedScene" uid="uid://cnk2sbenebhp8" path="res://Scenes/StageComponents/wood_goat.tscn" id="12_uyw8l"]
 [ext_resource type="Texture2D" uid="uid://c1afg2hx3m4yi" path="res://Assets/Images/Stages/Stage21/tree_mask4.png" id="12_y8th3"]
 [ext_resource type="Texture2D" uid="uid://c00siad3w6yla" path="res://Assets/Images/Stages/Stage21/snow_tress_mask1.png" id="14_i7rq6"]
 [ext_resource type="PackedScene" uid="uid://d0sta1lv6shgl" path="res://Scenes/DefenceTowers/defence_tower_based.tscn" id="14_ttghx"]
@@ -24,6 +25,7 @@
 [ext_resource type="Script" path="res://Library/EnemySummon/wave_summon_text.gd" id="17_jidsj"]
 [ext_resource type="Resource" uid="uid://pp3sjnsyjwu" path="res://Library/SummonConfigs/Stage21/Campaign/path3.res" id="17_wwweh"]
 [ext_resource type="Resource" uid="uid://cr4xdmyxeeogt" path="res://Library/SummonConfigs/Stage21/Campaign/path4.res" id="18_8ivm5"]
+[ext_resource type="PackedScene" uid="uid://cl52y2x35utnt" path="res://Scenes/StageComponents/genshin_eye.tscn" id="18_c1qp8"]
 [ext_resource type="Texture2D" uid="uid://d4h7uga26vrgq" path="res://Assets/Images/UI/WaveButtons/wave-direction.png" id="18_q705m"]
 [ext_resource type="PackedScene" uid="uid://dijjgy2lt1p7w" path="res://Scenes/UI-Components/Stages/wave_panel.tscn" id="19_i3a73"]
 [ext_resource type="Resource" uid="uid://br62wo2g8ao8h" path="res://Library/SummonConfigs/Stage21/Campaign/path5.res" id="19_whk7j"]
@@ -37,6 +39,7 @@
 [ext_resource type="Resource" uid="uid://bsl14bbltpv6g" path="res://Library/SummonConfigs/Stage21/Campaign/path9.res" id="23_6f46i"]
 [ext_resource type="Script" path="res://Library/EnemySummon/summon_block.gd" id="24_nuxkn"]
 [ext_resource type="Script" path="res://Library/EnemySummon/SummonTextBlock/summon_text_block.gd" id="27_s4jpb"]
+[ext_resource type="PackedScene" uid="uid://o3xssgmrkof1" path="res://Scenes/Enemies/enemy_20.tscn" id="27_sfa12"]
 
 [sub_resource type="Resource" id="Resource_akd2d"]
 script = ExtResource("2_v8xyw")
@@ -291,6 +294,14 @@ position = Vector2(1827, 983)
 texture = ExtResource("15_sfedo")
 offset = Vector2(-77, -365)
 
+[node name="WoodGoat" parent="Background" index="14" instance=ExtResource("12_uyw8l")]
+z_index = 1
+position = Vector2(1595, 993)
+goat_tag = "stage21"
+
+[node name="GenshinEye" parent="Background" index="15" instance=ExtResource("18_c1qp8")]
+position = Vector2(1716, 159)
+
 [node name="StageNavigationRegion" parent="." index="8"]
 navigation_polygon = SubResource("NavigationPolygon_migps")
 
@@ -338,6 +349,10 @@ y_sort_enabled = true
 curve = SubResource("Curve2D_1ly5h")
 script = ExtResource("14_xsu2f")
 path_summon_config = ExtResource("21_0thmc")
+
+[node name="Enemy20" parent="Enemies/EnemyPath7" index="0" instance=ExtResource("27_sfa12")]
+position = Vector2(2094, 299)
+rotation = -3.05209
 
 [node name="EnemyPath8" type="Path2D" parent="Enemies" index="7"]
 y_sort_enabled = true
@@ -410,7 +425,7 @@ position = Vector2(1733, 393)
 based_skin = 6
 
 [node name="CollisionShape2D" parent="ClickArea" index="0"]
-position = Vector2(997, 542)
+position = Vector2(1023, 529)
 shape = SubResource("RectangleShape2D_k20yn")
 
 [node name="WaveButton" parent="WaveButtons" index="0" node_paths=PackedStringArray("linked_wave_panel", "linked_enemy_path") instance=ExtResource("16_4q86g")]

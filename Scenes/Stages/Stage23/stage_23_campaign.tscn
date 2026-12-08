@@ -1,4 +1,4 @@
-[gd_scene load_steps=59 format=3 uid="uid://cf71n577ipiqq"]
+[gd_scene load_steps=62 format=3 uid="uid://cf71n577ipiqq"]
 
 [ext_resource type="PackedScene" uid="uid://05u6aueicvo4" path="res://Scenes/Classes/stage_class.tscn" id="1_jncis"]
 [ext_resource type="Texture2D" uid="uid://c271i7ehsqnyx" path="res://Assets/Images/Stages/Stage23/stage23.png" id="2_f4xbx"]
@@ -18,9 +18,12 @@
 [ext_resource type="Texture2D" uid="uid://by5qjduaxfbe5" path="res://Assets/Images/Stages/Stage23/pillar4.png" id="13_t21nj"]
 [ext_resource type="Texture2D" uid="uid://qs4b7n3a1ubr" path="res://Assets/Images/Stages/Stage23/cristal.png" id="14_cnut2"]
 [ext_resource type="Script" path="res://Scripts/Classes/enemy_path.gd" id="18_u5tjj"]
+[ext_resource type="PackedScene" uid="uid://cnk2sbenebhp8" path="res://Scenes/StageComponents/wood_goat.tscn" id="18_vtm8t"]
+[ext_resource type="PackedScene" uid="uid://cm5ewd8u47260" path="res://Scenes/StageComponents/stone_death.tscn" id="19_6aale"]
 [ext_resource type="Resource" uid="uid://fn6qdflml717" path="res://Library/SummonConfigs/Stage23/Campaign/path1.res" id="19_mgecg"]
 [ext_resource type="Script" path="res://Scripts/path_config_save.gd" id="19_o5aou"]
 [ext_resource type="Resource" uid="uid://s7rik1q3mbxv" path="res://Library/SummonConfigs/Stage23/Campaign/path2.res" id="20_f3ynw"]
+[ext_resource type="PackedScene" uid="uid://cyhfcd0affvau" path="res://Scenes/StageComponents/weiss.tscn" id="20_g1lqc"]
 [ext_resource type="Script" path="res://Scripts/path_config_load.gd" id="20_pmogg"]
 [ext_resource type="Resource" uid="uid://dnb0ywa18xixy" path="res://Library/SummonConfigs/wave_15_template.res" id="20_qs0rm"]
 [ext_resource type="Resource" uid="uid://d304oxagftwdh" path="res://Library/SummonConfigs/Stage23/Campaign/path3.res" id="21_00hsh"]
@@ -249,6 +252,7 @@ texture = ExtResource("13_t21nj")
 offset = Vector2(5, -304)
 
 [node name="CristalGroup" type="Node2D" parent="Background" index="16"]
+y_sort_enabled = true
 
 [node name="Cristial" type="Sprite2D" parent="Background/CristalGroup" index="0"]
 position = Vector2(1659, 322)
@@ -299,6 +303,17 @@ offset = Vector2(0, -35)
 position = Vector2(1318, 1067)
 texture = ExtResource("14_cnut2")
 offset = Vector2(0, -35)
+
+[node name="WoodGoat" parent="Background" index="17" instance=ExtResource("18_vtm8t")]
+position = Vector2(63, 592)
+goat_tag = "stage23"
+
+[node name="StoneDeath" parent="Background" index="18" instance=ExtResource("19_6aale")]
+position = Vector2(2091, 566)
+scale = Vector2(0.336249, 0.336249)
+
+[node name="Weiss" parent="Background" index="19" instance=ExtResource("20_g1lqc")]
+position = Vector2(2118, 865)
 
 [node name="StageNavigationRegion" parent="." index="8"]
 navigation_polygon = SubResource("NavigationPolygon_en4yx")

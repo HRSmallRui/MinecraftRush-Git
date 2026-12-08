@@ -85,6 +85,7 @@ static var achievement_library: Dictionary = {
 	"RE8WoodGoat": AchievementStruct.new("异村护符","打破雪域关卡的所有辟邪山羊。"),
 	"PVZIceMeshroom": AchievementStruct.new("植物大战冰魔","找到寒冰菇并冻结敌人。"),
 	"SnowmanBaby": AchievementStruct.new("你好，我是雪宝","找到雪宝。"),
+	"GenshinFish": AchievementStruct.new("沃沃头","居然找到沃了？"),
 	"GenshinDeath": AchievementStruct.new("死亡就在身边","死使一切平等。"),
 	"WeissSchnee": AchievementStruct.new("雪倪家的荣耀","找到召唤法阵并召唤守护骑士。"),
 	"Boss7Dead": AchievementStruct.new("寂静的冬天","击败冰魔-艾塞・金。"),

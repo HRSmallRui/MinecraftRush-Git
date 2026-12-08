@@ -1,0 +1,61 @@
+[gd_scene load_steps=12 format=3 uid="uid://cl52y2x35utnt"]
+
+[ext_resource type="Script" path="res://Scripts/StageComponents/genshin_eye.gd" id="1_5ibqc"]
+[ext_resource type="Texture2D" uid="uid://btxjk4e31rqou" path="res://Assets/Images/Stages/Stage21/eye.png" id="1_5rfhy"]
+[ext_resource type="Texture2D" uid="uid://b7opqi6uaik2a" path="res://Assets/Images/Effects/RobortSkill/LightningRandom2.png" id="3_85vwi"]
+[ext_resource type="Shader" path="res://Assets/Shaders/hue_color.gdshader" id="3_t0j30"]
+[ext_resource type="Texture2D" uid="uid://qvtngcyrqvvp" path="res://Assets/Images/Effects/RobortSkill/LightningRandom3.png" id="4_54m7i"]
+[ext_resource type="Texture2D" uid="uid://ddabpk6opguk2" path="res://Assets/Images/Effects/RobortSkill/LightningRandom1.png" id="4_l6f2h"]
+[ext_resource type="PackedScene" uid="uid://bfc4m6t0m1jdk" path="res://Scenes/StageComponents/genshin_ting.tscn" id="5_ct057"]
+[ext_resource type="AudioStream" uid="uid://dt6x3iyeqcmqd" path="res://Assets/Sounds/FXs/DefenceTowers/ProtectorChurch/RayElec.wav" id="8_j5c73"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_eouhi"]
+radius = 12.0416
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xe2bd"]
+shader = ExtResource("3_t0j30")
+shader_parameter/hue_shift = 0.2
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0krdx"]
+radius = 73.9444
+
+[node name="GenshinEye" type="Node2D"]
+script = ExtResource("1_5ibqc")
+random_texture_list = Array[Texture2D]([ExtResource("4_l6f2h"), ExtResource("3_85vwi"), ExtResource("4_54m7i")])
+genshin_ting_scene = ExtResource("5_ct057")
+
+[node name="EyeSprite" type="Sprite2D" parent="."]
+texture = ExtResource("1_5rfhy")
+
+[node name="ClickArea" type="Area2D" parent="."]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ClickArea"]
+shape = SubResource("CircleShape2D_eouhi")
+
+[node name="LightningSprite" type="Sprite2D" parent="."]
+visible = false
+material = SubResource("ShaderMaterial_xe2bd")
+texture = ExtResource("4_l6f2h")
+
+[node name="MonitorArea" type="Area2D" parent="."]
+scale = Vector2(8, 8)
+collision_layer = 0
+collision_mask = 96
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MonitorArea"]
+scale = Vector2(1, 0.7)
+shape = SubResource("CircleShape2D_0krdx")
+debug_color = Color(0, 0.6, 0.701961, 0)
+
+[node name="ShotTimer" type="Timer" parent="."]
+wait_time = 0.2
+autostart = true
+
+[node name="ElectroAudio" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_j5c73")
+bus = &"Sound"
+
+[connection signal="input_event" from="ClickArea" to="." method="_on_click_area_input_event"]
+[connection signal="timeout" from="ShotTimer" to="." method="_on_shot_timer_timeout"]

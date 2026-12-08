@@ -1,4 +1,4 @@
-[gd_scene load_steps=59 format=3 uid="uid://tmi0luk0ftbl"]
+[gd_scene load_steps=60 format=3 uid="uid://tmi0luk0ftbl"]
 
 [ext_resource type="PackedScene" uid="uid://05u6aueicvo4" path="res://Scenes/Classes/stage_class.tscn" id="1_4il6w"]
 [ext_resource type="Texture2D" uid="uid://c271i7ehsqnyx" path="res://Assets/Images/Stages/Stage23/stage23.png" id="2_al7xq"]
@@ -18,6 +18,7 @@
 [ext_resource type="Texture2D" uid="uid://by5qjduaxfbe5" path="res://Assets/Images/Stages/Stage23/pillar4.png" id="16_iid4n"]
 [ext_resource type="Texture2D" uid="uid://qs4b7n3a1ubr" path="res://Assets/Images/Stages/Stage23/cristal.png" id="17_ejoy6"]
 [ext_resource type="Script" path="res://Scripts/Classes/enemy_path.gd" id="18_baopd"]
+[ext_resource type="PackedScene" uid="uid://cyhfcd0affvau" path="res://Scenes/StageComponents/weiss.tscn" id="18_h7nbm"]
 [ext_resource type="Resource" uid="uid://cg7b6srtap668" path="res://Library/SummonConfigs/Stage23/Diamond/path1.res" id="19_qf4xk"]
 [ext_resource type="Resource" uid="uid://27oj21srp1b2" path="res://Library/SummonConfigs/Stage23/Diamond/path2.res" id="20_dyqay"]
 [ext_resource type="Resource" uid="uid://d1uoyxue1wbuv" path="res://Library/SummonConfigs/Stage23/Diamond/path3.res" id="21_a63td"]
@@ -251,6 +252,7 @@ texture = ExtResource("16_iid4n")
 offset = Vector2(5, -304)
 
 [node name="CristalGroup" type="Node2D" parent="Background" index="16"]
+y_sort_enabled = true
 
 [node name="Cristial" type="Sprite2D" parent="Background/CristalGroup" index="0"]
 position = Vector2(1659, 322)
@@ -301,6 +303,9 @@ offset = Vector2(0, -35)
 position = Vector2(1318, 1067)
 texture = ExtResource("17_ejoy6")
 offset = Vector2(0, -35)
+
+[node name="Weiss" parent="Background" index="17" instance=ExtResource("18_h7nbm")]
+position = Vector2(2118, 865)
 
 [node name="StageNavigationRegion" parent="." index="8"]
 navigation_polygon = SubResource("NavigationPolygon_en4yx")

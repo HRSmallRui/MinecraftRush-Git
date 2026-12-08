@@ -48,6 +48,7 @@ var total_defence_buffs: Array[PropertyBuffBlock]
 var move_speed_buffs: Array[PropertyBuffBlock]
 var hit_rate_buffs: Array[PropertyBuffBlock]
 var vulnerable_rate_buffs: Array[PropertyBuffBlock]
+var sprite_color_list: Array[Color]
 
 
 func ready_data(data: UnitData):
@@ -282,4 +283,16 @@ func update_near_attack_speed():
 	if damage_timer == null: return
 	
 	damage_timer.wait_time = near_attack_speed
+	pass
+
+
+func update_unit_color():
+	var unit_sprite: AnimatedSprite2D
+	if owner is Ally: unit_sprite = owner.ally_sprite
+	elif owner is Enemy: unit_sprite = owner.enemy_sprite
+	if unit_sprite == null: return
+	
+	unit_sprite.modulate = Color.WHITE
+	for color in sprite_color_list:
+		unit_sprite.modulate *= color
 	pass
