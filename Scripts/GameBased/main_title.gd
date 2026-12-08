@@ -90,8 +90,8 @@ total_diamonds: int = 0, total_bedrocks: int = 0, last_sav_time: String = ""):
 	sav_slot_panel.old_slot.show()
 	sav_slot_panel.slot_number_label.text = "档位 " + str(slot_number)
 	sav_slot_panel.star_label.text = str(total_stars) + "/ " + str(Global.total_stars)
-	sav_slot_panel.diamond_label.text = str(total_diamonds) + "/ " + str(Global.total_level_count - ReadyToFightUI.no_challenge_levels.size())
-	sav_slot_panel.bedrock_label.text = str(total_bedrocks) + "/ " + str(Global.total_level_count - ReadyToFightUI.no_challenge_levels.size())
+	sav_slot_panel.diamond_label.text = str(total_diamonds) + "/ " + str(Global.total_challenges)
+	sav_slot_panel.bedrock_label.text = str(total_bedrocks) + "/ " + str(Global.total_challenges)
 	sav_slot_panel.time_label.text = last_sav_time
 	sav_slot_panel.difficulty_label.text = "难度： " + difficulty
 	match difficulty:
