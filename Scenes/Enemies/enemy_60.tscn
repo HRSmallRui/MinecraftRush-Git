@@ -1,11 +1,14 @@
-[gd_scene load_steps=117 format=3 uid="uid://umnhag6lgovh"]
+[gd_scene load_steps=126 format=3 uid="uid://umnhag6lgovh"]
 
 [ext_resource type="PackedScene" uid="uid://c3a06iwf4hcp1" path="res://Scenes/Classes/enemy_class.tscn" id="1_au85n"]
 [ext_resource type="Script" path="res://Scripts/Enemies/enemy_60.gd" id="2_5o7bq"]
 [ext_resource type="Texture2D" uid="uid://rm2u0y1hgd4c" path="res://Assets/Images/UI/InformationBar/Enemies/EnemyChapter7/流浪者战士.png" id="2_fjosq"]
+[ext_resource type="PackedScene" uid="uid://tfvvpjconegs" path="res://Scenes/Buffs/Enemies/freeze_dot_buff.tscn" id="3_rp6n8"]
 [ext_resource type="Resource" uid="uid://dpxkcy4o1vcbe" path="res://Library/Enemies/EnemyDatas/enemy_60.tres" id="4_btvwx"]
 [ext_resource type="PackedScene" uid="uid://b8jjkpa7fqai6" path="res://Scenes/Effects/skeleton_dead_body_explosion.tscn" id="4_jqaq4"]
+[ext_resource type="AudioStream" uid="uid://dw404i27oeonp" path="res://Assets/Sounds/FXs/Enemies/流浪者/流浪者死亡1.ogg" id="6_ublmg"]
 [ext_resource type="Texture2D" uid="uid://bi74hvdj0ifaw" path="res://Assets/Animations/Enemies/60流浪者战士/attack_00.png" id="6_yhkrs"]
+[ext_resource type="AudioStream" uid="uid://bcf0wjwtm4roh" path="res://Assets/Sounds/FXs/Enemies/流浪者/流浪者死亡2.ogg" id="7_e4wcy"]
 [ext_resource type="Texture2D" uid="uid://58i5mt3lxn3n" path="res://Assets/Animations/Enemies/60流浪者战士/attack_01.png" id="7_hc02q"]
 [ext_resource type="Texture2D" uid="uid://2lbl73wtqj6d" path="res://Assets/Animations/Enemies/60流浪者战士/attack_02.png" id="8_7swaq"]
 [ext_resource type="Texture2D" uid="uid://1mvus8rkad40" path="res://Assets/Animations/Enemies/60流浪者战士/attack_03.png" id="9_jhbkh"]
@@ -115,6 +118,12 @@
 [ext_resource type="Texture2D" uid="uid://doqyc3t25idko" path="res://Assets/Animations/Enemies/60流浪者战士/move_normal_21.png" id="113_jnfjf"]
 [ext_resource type="Texture2D" uid="uid://d4hkb0y4yloo3" path="res://Assets/Animations/Enemies/60流浪者战士/move_normal_22.png" id="114_2mrv0"]
 [ext_resource type="Texture2D" uid="uid://dq6l45gomlf42" path="res://Assets/Animations/Enemies/60流浪者战士/move_normal_23.png" id="115_0fdcn"]
+[ext_resource type="AudioStream" uid="uid://cy21paby5onde" path="res://Assets/Sounds/FXs/Enemies/骷髅死亡.wav" id="119_5ad34"]
+[ext_resource type="PackedScene" uid="uid://dcjuved17hj6j" path="res://Scenes/Enemies/EnemyComponents/appear_audio_component.tscn" id="120_oi43m"]
+[ext_resource type="AudioStream" uid="uid://dwcwh2x1en1j6" path="res://Assets/Sounds/FXs/Enemies/流浪者/流浪者入场1.ogg" id="121_qnwes"]
+[ext_resource type="AudioStream" uid="uid://b7j52nfhcream" path="res://Assets/Sounds/FXs/Enemies/流浪者/流浪者入场2.ogg" id="122_llyy6"]
+[ext_resource type="AudioStream" uid="uid://hhwaydydgwmj" path="res://Assets/Sounds/FXs/Enemies/流浪者/流浪者入场3.ogg" id="123_gf6wb"]
+[ext_resource type="AudioStream" uid="uid://dsl6butsc0glw" path="res://Assets/Sounds/FXs/Enemies/流浪者/流浪者入场4.ogg" id="124_plq1k"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_5pk1x"]
 animations = [{
@@ -484,11 +493,13 @@ animations = [{
 
 [node name="Enemy60" instance=ExtResource("1_au85n")]
 script = ExtResource("2_5o7bq")
+freeze_dot_buff_scene = ExtResource("3_rp6n8")
 enemy_name = "流浪者战士"
 enemy_id = 60
 enemy_texture = ExtResource("2_fjosq")
 start_data = ExtResource("4_btvwx")
 bounty = 4
+die_audio_stream_list = Array[AudioStream]([ExtResource("6_ublmg"), ExtResource("7_e4wcy")])
 die_blood_scene = null
 die_explosion_effect_scene = ExtResource("4_jqaq4")
 
@@ -497,3 +508,11 @@ position = Vector2(5, -95)
 sprite_frames = SubResource("SpriteFrames_5pk1x")
 animation = &"attack"
 autoplay = "idle"
+
+[node name="SkeletonExplosionAudio" type="AudioStreamPlayer" parent="." index="7"]
+stream = ExtResource("119_5ad34")
+volume_db = -8.0
+bus = &"Sound"
+
+[node name="AppearAudioComponent" parent="." index="8" instance=ExtResource("120_oi43m")]
+appear_audio_list = Array[AudioStream]([ExtResource("121_qnwes"), ExtResource("122_llyy6"), ExtResource("123_gf6wb"), ExtResource("124_plq1k")])

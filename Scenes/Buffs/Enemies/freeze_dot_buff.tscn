@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://tfvvpjconegs"]
+
+[ext_resource type="PackedScene" uid="uid://bwifge7de0uys" path="res://Scenes/Buffs/dot_buff.tscn" id="1_iva6b"]
+[ext_resource type="PackedScene" uid="uid://8ekyiq718v3c" path="res://Scenes/Buffs/BuffComponents/color_buff_component.tscn" id="2_fe25n"]
+
+[node name="FreezeDotBuff" instance=ExtResource("1_iva6b")]
+dot_damage = Array[int]([2])
+dot_damage_type = 3
+can_be_dead = false
+duration = 10.0
+buff_tag = "freeze_dot_debuff"
+immune_groups = Array[String](["god", "boss", "snow"])
+
+[node name="DotTimer" parent="." index="0"]
+wait_time = 0.4
+
+[node name="ColorBuffComponent" parent="." index="1" node_paths=PackedStringArray("linked_buff") instance=ExtResource("2_fe25n")]
+linked_buff = NodePath("..")
+buff_color = Color(0.447059, 1, 1, 1)
