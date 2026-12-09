@@ -1,0 +1,15 @@
+[gd_scene load_steps=4 format=3 uid="uid://box5r4s1jwb17"]
+
+[ext_resource type="PackedScene" uid="uid://c1rmis5jlhvqk" path="res://Scenes/Bullets/physics_arrow.tscn" id="1_vi7qi"]
+[ext_resource type="Script" path="res://Scripts/Bullets/ice_freeze_arrow.gd" id="2_uohvx"]
+[ext_resource type="PackedScene" uid="uid://tfvvpjconegs" path="res://Scenes/Buffs/Enemies/freeze_dot_buff.tscn" id="3_mcndx"]
+
+[node name="IceFreezeArrow" instance=ExtResource("1_vi7qi")]
+script = ExtResource("2_uohvx")
+freeze_dot_buff_scene = ExtResource("3_mcndx")
+
+[node name="BulletSprite" parent="." index="0"]
+modulate = Color(0.341176, 1, 1, 1)
+
+[node name="HitBox" parent="." index="1"]
+collision_mask = 49176
