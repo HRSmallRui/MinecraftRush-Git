@@ -35,10 +35,6 @@ func frame_changed():
 	pass
 
 
-func die_explosion_process():
-	var effect: AnimatedSprite2D = die_explosion_effect_scene.instantiate()
-	effect.modulate = die_effect_modulate
-	effect.position = position
+func dead_body_explosion_audio_play():
 	skeleton_explosion_audio.play()
-	get_parent().add_child(effect)
 	pass

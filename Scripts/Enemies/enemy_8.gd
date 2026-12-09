@@ -25,10 +25,13 @@ func frame_changed():
 	pass
 
 
+func dead_body_explosion_audio_play():
+	skeleton_explosion_audio.play()
+	pass
+
+
 func die(explosion: bool = false):
 	super(explosion)
-	if explosion:
-		die_explosion_process()
-	else:
+	if !explosion:
 		skeleton_audio.play()
 	pass

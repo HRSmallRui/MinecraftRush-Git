@@ -411,8 +411,13 @@ func achievement_enemy_die():
 func die_explosion_process():
 	var dead_explosion: AnimatedSprite2D = die_explosion_effect_scene.instantiate()
 	dead_explosion.position = position
-	AudioManager.instance.explosion_dead_body_audio_play()
+	dead_body_explosion_audio_play()
 	Stage.instance.dead_body_node.add_child(dead_explosion)
+	pass
+
+
+func dead_body_explosion_audio_play():
+	AudioManager.instance.explosion_dead_body_audio_play()
 	pass
 
 
@@ -449,6 +454,16 @@ func cause_damage(damage_type: int = 0):
 
 func on_normal_attack_hit(target_ally: Ally):
 	
+	pass
+
+
+func normal_damage_attack(damage_rate:float = 1, damage_type: DataProcess.DamageType = DataProcess.DamageType.PhysicsDamage,broken_rate: float = 0):
+	if current_intercepting_units.size() > 0:
+		var target_ally: Ally = current_intercepting_units[0]
+		var damage: int = randi_range(current_data.near_damage_low,current_data.near_damage_high) * damage_rate
+		if target_ally.take_damage(damage,DataProcess.DamageType.PhysicsDamage,0,false,self,false,false):
+			if target_ally.ally_state != Ally.AllyState.DIE:
+				on_normal_attack_hit(target_ally)
 	pass
 
 
