@@ -1,7 +1,8 @@
-[gd_scene load_steps=62 format=3 uid="uid://cf71n577ipiqq"]
+[gd_scene load_steps=104 format=3 uid="uid://cf71n577ipiqq"]
 
 [ext_resource type="PackedScene" uid="uid://05u6aueicvo4" path="res://Scenes/Classes/stage_class.tscn" id="1_jncis"]
 [ext_resource type="Texture2D" uid="uid://c271i7ehsqnyx" path="res://Assets/Images/Stages/Stage23/stage23.png" id="2_f4xbx"]
+[ext_resource type="Script" path="res://Scripts/Stages/stage_23_campaign.gd" id="2_on1dn"]
 [ext_resource type="Script" path="res://Library/EnemySummon/stage_summon_config.gd" id="2_ry611"]
 [ext_resource type="AudioStream" uid="uid://dnwaskgi325ss" path="res://Assets/Sounds/Music/雪域-准备2.mp3" id="3_m7plj"]
 [ext_resource type="AudioStream" uid="uid://blhf3x00lkkmd" path="res://Assets/Sounds/Music/雪域-战斗2.mp3" id="4_6vsdc"]
@@ -18,8 +19,8 @@
 [ext_resource type="Texture2D" uid="uid://by5qjduaxfbe5" path="res://Assets/Images/Stages/Stage23/pillar4.png" id="13_t21nj"]
 [ext_resource type="Texture2D" uid="uid://qs4b7n3a1ubr" path="res://Assets/Images/Stages/Stage23/cristal.png" id="14_cnut2"]
 [ext_resource type="Script" path="res://Scripts/Classes/enemy_path.gd" id="18_u5tjj"]
-[ext_resource type="PackedScene" uid="uid://cnk2sbenebhp8" path="res://Scenes/StageComponents/wood_goat.tscn" id="18_vtm8t"]
-[ext_resource type="PackedScene" uid="uid://cm5ewd8u47260" path="res://Scenes/StageComponents/stone_death.tscn" id="19_6aale"]
+[ext_resource type="PackedScene" path="res://Scenes/StageComponents/wood_goat.tscn" id="18_vtm8t"]
+[ext_resource type="PackedScene" path="res://Scenes/StageComponents/stone_death.tscn" id="19_6aale"]
 [ext_resource type="Resource" uid="uid://fn6qdflml717" path="res://Library/SummonConfigs/Stage23/Campaign/path1.res" id="19_mgecg"]
 [ext_resource type="Script" path="res://Scripts/path_config_save.gd" id="19_o5aou"]
 [ext_resource type="Resource" uid="uid://s7rik1q3mbxv" path="res://Library/SummonConfigs/Stage23/Campaign/path2.res" id="20_f3ynw"]
@@ -46,12 +47,12 @@
 
 [sub_resource type="Resource" id="Resource_k6ixo"]
 script = ExtResource("2_ry611")
-next_wave_timers = Array[float]([0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0])
-wave_exist_timers = Array[float]([0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0])
-wave_money_get = Array[int]([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
-reinforce_cooling_fast = Array[float]([0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0])
-firerain_cooling_fast = Array[float]([0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0])
-hero_skill_cooling_fast = Array[float]([0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0])
+next_wave_timers = Array[float]([50.0, 55.0, 56.0, 58.0, 60.0, 60.0, 62.0, 64.0, 65.0, 65.0, 68.0, 68.0, 70.0, 75.0])
+wave_exist_timers = Array[float]([15.0, 18.0, 20.0, 21.0, 21.0, 24.0, 24.0, 25.0, 25.0, 26.0, 26.0, 28.0, 30.0, 32.0])
+wave_money_get = Array[int]([20, 22, 24, 25, 26, 28, 30, 35, 38, 40, 42, 45, 50, 60])
+reinforce_cooling_fast = Array[float]([10.0, 12.0, 14.0, 15.0, 18.0, 20.0, 21.0, 24.0, 25.0, 26.0, 28.0, 30.0, 32.0, 34.0])
+firerain_cooling_fast = Array[float]([40.0, 45.0, 46.0, 48.0, 50.0, 52.0, 54.0, 55.0, 56.0, 58.0, 60.0, 62.0, 64.0, 65.0])
+hero_skill_cooling_fast = Array[float]([20.0, 21.0, 24.0, 26.0, 28.0, 30.0, 32.0, 34.0, 35.0, 36.0, 38.0, 40.0, 42.0, 45.0])
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3wp8e"]
 size = Vector2(2200, 1400)
@@ -141,11 +142,176 @@ point_count = 22
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lpihr"]
 size = Vector2(2233, 1428)
 
-[sub_resource type="Resource" id="Resource_jao4i"]
+[sub_resource type="Resource" id="Resource_hvtdl"]
+script = ExtResource("32_if0dg")
+wave_summon_text_list = Array[ExtResource("33_5ysdy")]([])
+
+[sub_resource type="Resource" id="Resource_sdytc"]
+script = ExtResource("32_if0dg")
+wave_summon_text_list = Array[ExtResource("33_5ysdy")]([])
+
+[sub_resource type="Resource" id="Resource_ek8f0"]
+script = ExtResource("32_if0dg")
+wave_summon_text_list = Array[ExtResource("33_5ysdy")]([])
+
+[sub_resource type="Resource" id="Resource_uhaty"]
+script = ExtResource("32_if0dg")
+wave_summon_text_list = Array[ExtResource("33_5ysdy")]([])
+
+[sub_resource type="Resource" id="Resource_3qmcq"]
+script = ExtResource("32_if0dg")
+wave_summon_text_list = Array[ExtResource("33_5ysdy")]([])
+
+[sub_resource type="Resource" id="Resource_bc3gl"]
+script = ExtResource("32_if0dg")
+wave_summon_text_list = Array[ExtResource("33_5ysdy")]([])
+
+[sub_resource type="Resource" id="Resource_i6l1v"]
+script = ExtResource("32_if0dg")
+wave_summon_text_list = Array[ExtResource("33_5ysdy")]([])
+
+[sub_resource type="Resource" id="Resource_pk2b5"]
+script = ExtResource("32_if0dg")
+wave_summon_text_list = Array[ExtResource("33_5ysdy")]([])
+
+[sub_resource type="Resource" id="Resource_36ofj"]
+script = ExtResource("32_if0dg")
+wave_summon_text_list = Array[ExtResource("33_5ysdy")]([])
+
+[sub_resource type="Resource" id="Resource_vxbwj"]
+script = ExtResource("32_if0dg")
+wave_summon_text_list = Array[ExtResource("33_5ysdy")]([])
+
+[sub_resource type="Resource" id="Resource_d5mus"]
+script = ExtResource("32_if0dg")
+wave_summon_text_list = Array[ExtResource("33_5ysdy")]([])
+
+[sub_resource type="Resource" id="Resource_cmewf"]
+script = ExtResource("32_if0dg")
+wave_summon_text_list = Array[ExtResource("33_5ysdy")]([])
+
+[sub_resource type="Resource" id="Resource_p0agf"]
+script = ExtResource("32_if0dg")
+wave_summon_text_list = Array[ExtResource("33_5ysdy")]([])
+
+[sub_resource type="Resource" id="Resource_jsa15"]
+script = ExtResource("32_if0dg")
+wave_summon_text_list = Array[ExtResource("33_5ysdy")]([])
+
+[sub_resource type="Resource" id="Resource_7lhar"]
+script = ExtResource("32_if0dg")
+wave_summon_text_list = Array[ExtResource("33_5ysdy")]([])
+
+[sub_resource type="Resource" id="Resource_fgd4f"]
+script = ExtResource("32_if0dg")
+wave_summon_text_list = Array[ExtResource("33_5ysdy")]([])
+
+[sub_resource type="Resource" id="Resource_hdgqs"]
+script = ExtResource("32_if0dg")
+wave_summon_text_list = Array[ExtResource("33_5ysdy")]([])
+
+[sub_resource type="Resource" id="Resource_0gg2d"]
+script = ExtResource("32_if0dg")
+wave_summon_text_list = Array[ExtResource("33_5ysdy")]([])
+
+[sub_resource type="Resource" id="Resource_l2jwe"]
+script = ExtResource("32_if0dg")
+wave_summon_text_list = Array[ExtResource("33_5ysdy")]([])
+
+[sub_resource type="Resource" id="Resource_2lpl6"]
+script = ExtResource("32_if0dg")
+wave_summon_text_list = Array[ExtResource("33_5ysdy")]([])
+
+[sub_resource type="Resource" id="Resource_uw1hn"]
+script = ExtResource("32_if0dg")
+wave_summon_text_list = Array[ExtResource("33_5ysdy")]([])
+
+[sub_resource type="Resource" id="Resource_5517x"]
+script = ExtResource("32_if0dg")
+wave_summon_text_list = Array[ExtResource("33_5ysdy")]([])
+
+[sub_resource type="Resource" id="Resource_kltvi"]
+script = ExtResource("32_if0dg")
+wave_summon_text_list = Array[ExtResource("33_5ysdy")]([])
+
+[sub_resource type="Resource" id="Resource_nf3ku"]
+script = ExtResource("32_if0dg")
+wave_summon_text_list = Array[ExtResource("33_5ysdy")]([])
+
+[sub_resource type="Resource" id="Resource_yb3rm"]
+script = ExtResource("32_if0dg")
+wave_summon_text_list = Array[ExtResource("33_5ysdy")]([])
+
+[sub_resource type="Resource" id="Resource_ohb6j"]
+script = ExtResource("32_if0dg")
+wave_summon_text_list = Array[ExtResource("33_5ysdy")]([])
+
+[sub_resource type="Resource" id="Resource_dn3t3"]
+script = ExtResource("32_if0dg")
+wave_summon_text_list = Array[ExtResource("33_5ysdy")]([])
+
+[sub_resource type="Resource" id="Resource_p1vlh"]
+script = ExtResource("32_if0dg")
+wave_summon_text_list = Array[ExtResource("33_5ysdy")]([])
+
+[sub_resource type="Resource" id="Resource_1hn0d"]
+script = ExtResource("32_if0dg")
+wave_summon_text_list = Array[ExtResource("33_5ysdy")]([])
+
+[sub_resource type="Resource" id="Resource_6vuao"]
+script = ExtResource("32_if0dg")
+wave_summon_text_list = Array[ExtResource("33_5ysdy")]([])
+
+[sub_resource type="Resource" id="Resource_6r1ql"]
+script = ExtResource("32_if0dg")
+wave_summon_text_list = Array[ExtResource("33_5ysdy")]([])
+
+[sub_resource type="Resource" id="Resource_ft6ah"]
+script = ExtResource("32_if0dg")
+wave_summon_text_list = Array[ExtResource("33_5ysdy")]([])
+
+[sub_resource type="Resource" id="Resource_1sg4q"]
+script = ExtResource("32_if0dg")
+wave_summon_text_list = Array[ExtResource("33_5ysdy")]([])
+
+[sub_resource type="Resource" id="Resource_g80jc"]
+script = ExtResource("32_if0dg")
+wave_summon_text_list = Array[ExtResource("33_5ysdy")]([])
+
+[sub_resource type="Resource" id="Resource_il8cb"]
+script = ExtResource("32_if0dg")
+wave_summon_text_list = Array[ExtResource("33_5ysdy")]([])
+
+[sub_resource type="Resource" id="Resource_hl0ux"]
+script = ExtResource("32_if0dg")
+wave_summon_text_list = Array[ExtResource("33_5ysdy")]([])
+
+[sub_resource type="Resource" id="Resource_dv1e6"]
+script = ExtResource("32_if0dg")
+wave_summon_text_list = Array[ExtResource("33_5ysdy")]([])
+
+[sub_resource type="Resource" id="Resource_57waj"]
+script = ExtResource("32_if0dg")
+wave_summon_text_list = Array[ExtResource("33_5ysdy")]([])
+
+[sub_resource type="Resource" id="Resource_mwlk4"]
+script = ExtResource("32_if0dg")
+wave_summon_text_list = Array[ExtResource("33_5ysdy")]([])
+
+[sub_resource type="Resource" id="Resource_fr4t0"]
+script = ExtResource("32_if0dg")
+wave_summon_text_list = Array[ExtResource("33_5ysdy")]([])
+
+[sub_resource type="Resource" id="Resource_lv1th"]
+script = ExtResource("32_if0dg")
+wave_summon_text_list = Array[ExtResource("33_5ysdy")]([])
+
+[sub_resource type="Resource" id="Resource_7g1kx"]
 script = ExtResource("32_if0dg")
 wave_summon_text_list = Array[ExtResource("33_5ysdy")]([])
 
 [node name="Stage23Campaign" instance=ExtResource("1_jncis")]
+script = ExtResource("2_on1dn")
 stage_count = 23
 current_money = 1400
 total_waves = 15
@@ -485,7 +651,7 @@ offset_right = 208.0
 offset_bottom = 169.0
 linked_wave_panel = NodePath("../WavePanel")
 linked_enemy_path = NodePath("../../Enemies/EnemyPath")
-summon_text_list = Array[ExtResource("32_if0dg")]([SubResource("Resource_jao4i"), null, null, null, null, null, null, null, null, null, null, null, null, null, null])
+summon_text_list = Array[ExtResource("32_if0dg")]([SubResource("Resource_hvtdl"), null, SubResource("Resource_sdytc"), SubResource("Resource_ek8f0"), null, SubResource("Resource_uhaty"), SubResource("Resource_3qmcq"), null, SubResource("Resource_bc3gl"), SubResource("Resource_i6l1v"), SubResource("Resource_pk2b5"), null, SubResource("Resource_36ofj"), SubResource("Resource_vxbwj"), SubResource("Resource_d5mus")])
 summon_style_list = Array[int]([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
 
 [node name="Direction" type="Sprite2D" parent="WaveButtons/WaveButton" index="4"]
@@ -501,7 +667,7 @@ offset_right = 262.0
 offset_bottom = 168.0
 linked_wave_panel = NodePath("../WavePanel2")
 linked_enemy_path = NodePath("../../Enemies/EnemyPath4")
-summon_text_list = Array[ExtResource("32_if0dg")]([SubResource("Resource_jao4i"), null, null, null, null, null, null, null, null, null, null, null, null, null, null])
+summon_text_list = Array[ExtResource("32_if0dg")]([SubResource("Resource_cmewf"), SubResource("Resource_p0agf"), null, null, null, SubResource("Resource_jsa15"), SubResource("Resource_7lhar"), SubResource("Resource_fgd4f"), null, SubResource("Resource_hdgqs"), SubResource("Resource_0gg2d"), SubResource("Resource_l2jwe"), null, SubResource("Resource_2lpl6"), SubResource("Resource_uw1hn")])
 summon_style_list = Array[int]([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
 
 [node name="Direction" type="Sprite2D" parent="WaveButtons/WaveButton2" index="4"]
@@ -517,7 +683,7 @@ offset_right = 1800.0
 offset_bottom = 134.0
 linked_wave_panel = NodePath("../WavePanel3")
 linked_enemy_path = NodePath("../../Enemies/EnemyPath7")
-summon_text_list = Array[ExtResource("32_if0dg")]([SubResource("Resource_jao4i"), null, null, null, null, null, null, null, null, null, null, null, null, null, null])
+summon_text_list = Array[ExtResource("32_if0dg")]([null, SubResource("Resource_5517x"), SubResource("Resource_kltvi"), null, SubResource("Resource_nf3ku"), SubResource("Resource_yb3rm"), null, SubResource("Resource_ohb6j"), SubResource("Resource_dn3t3"), null, SubResource("Resource_p1vlh"), SubResource("Resource_1hn0d"), SubResource("Resource_6vuao"), SubResource("Resource_6r1ql"), SubResource("Resource_ft6ah")])
 summon_style_list = Array[int]([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
 
 [node name="Direction" type="Sprite2D" parent="WaveButtons/WaveButton3" index="4"]
@@ -533,7 +699,7 @@ offset_right = 1738.0
 offset_bottom = 141.0
 linked_wave_panel = NodePath("../WavePanel4")
 linked_enemy_path = NodePath("../../Enemies/EnemyPath10")
-summon_text_list = Array[ExtResource("32_if0dg")]([SubResource("Resource_jao4i"), null, null, null, null, null, null, null, null, null, null, null, null, null, null])
+summon_text_list = Array[ExtResource("32_if0dg")]([null, null, null, SubResource("Resource_1sg4q"), SubResource("Resource_g80jc"), null, SubResource("Resource_il8cb"), SubResource("Resource_hl0ux"), SubResource("Resource_dv1e6"), SubResource("Resource_57waj"), null, SubResource("Resource_mwlk4"), SubResource("Resource_fr4t0"), SubResource("Resource_lv1th"), SubResource("Resource_7g1kx")])
 summon_style_list = Array[int]([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
 
 [node name="Direction" type="Sprite2D" parent="WaveButtons/WaveButton4" index="4"]
