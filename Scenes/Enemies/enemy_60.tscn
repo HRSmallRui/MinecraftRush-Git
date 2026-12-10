@@ -1,0 +1,518 @@
+[gd_scene load_steps=126 format=3 uid="uid://umnhag6lgovh"]
+
+[ext_resource type="PackedScene" uid="uid://c3a06iwf4hcp1" path="res://Scenes/Classes/enemy_class.tscn" id="1_au85n"]
+[ext_resource type="Script" path="res://Scripts/Enemies/enemy_60.gd" id="2_5o7bq"]
+[ext_resource type="Texture2D" uid="uid://rm2u0y1hgd4c" path="res://Assets/Images/UI/InformationBar/Enemies/EnemyChapter7/流浪者战士.png" id="2_fjosq"]
+[ext_resource type="PackedScene" uid="uid://tfvvpjconegs" path="res://Scenes/Buffs/Enemies/freeze_dot_buff.tscn" id="3_rp6n8"]
+[ext_resource type="Resource" uid="uid://dpxkcy4o1vcbe" path="res://Library/Enemies/EnemyDatas/enemy_60.tres" id="4_btvwx"]
+[ext_resource type="PackedScene" uid="uid://b8jjkpa7fqai6" path="res://Scenes/Effects/skeleton_dead_body_explosion.tscn" id="4_jqaq4"]
+[ext_resource type="AudioStream" uid="uid://dw404i27oeonp" path="res://Assets/Sounds/FXs/Enemies/流浪者/流浪者死亡1.ogg" id="6_ublmg"]
+[ext_resource type="Texture2D" uid="uid://bi74hvdj0ifaw" path="res://Assets/Animations/Enemies/60流浪者战士/attack_00.png" id="6_yhkrs"]
+[ext_resource type="AudioStream" uid="uid://bcf0wjwtm4roh" path="res://Assets/Sounds/FXs/Enemies/流浪者/流浪者死亡2.ogg" id="7_e4wcy"]
+[ext_resource type="Texture2D" uid="uid://58i5mt3lxn3n" path="res://Assets/Animations/Enemies/60流浪者战士/attack_01.png" id="7_hc02q"]
+[ext_resource type="Texture2D" uid="uid://2lbl73wtqj6d" path="res://Assets/Animations/Enemies/60流浪者战士/attack_02.png" id="8_7swaq"]
+[ext_resource type="Texture2D" uid="uid://1mvus8rkad40" path="res://Assets/Animations/Enemies/60流浪者战士/attack_03.png" id="9_jhbkh"]
+[ext_resource type="Texture2D" uid="uid://5s3v1j62udjm" path="res://Assets/Animations/Enemies/60流浪者战士/attack_04.png" id="10_la3ii"]
+[ext_resource type="Texture2D" uid="uid://dax2dag68cl8e" path="res://Assets/Animations/Enemies/60流浪者战士/attack_05.png" id="11_mlk4y"]
+[ext_resource type="Texture2D" uid="uid://d1fyjeki32te0" path="res://Assets/Animations/Enemies/60流浪者战士/attack_06.png" id="12_ydhyw"]
+[ext_resource type="Texture2D" uid="uid://bx2xb6f2v1vc" path="res://Assets/Animations/Enemies/60流浪者战士/attack_07.png" id="13_ck063"]
+[ext_resource type="Texture2D" uid="uid://c4dvn3x51w8m4" path="res://Assets/Animations/Enemies/60流浪者战士/attack_08.png" id="14_sxdx7"]
+[ext_resource type="Texture2D" uid="uid://dxoq00y6txs2j" path="res://Assets/Animations/Enemies/60流浪者战士/attack_09.png" id="15_ttqeb"]
+[ext_resource type="Texture2D" uid="uid://c5y2yx6er015q" path="res://Assets/Animations/Enemies/60流浪者战士/attack_10.png" id="16_3gght"]
+[ext_resource type="Texture2D" uid="uid://deiovaajv3mho" path="res://Assets/Animations/Enemies/60流浪者战士/attack_11.png" id="17_jebst"]
+[ext_resource type="Texture2D" uid="uid://bits13jp0f1d6" path="res://Assets/Animations/Enemies/60流浪者战士/attack_12.png" id="18_0p2nu"]
+[ext_resource type="Texture2D" uid="uid://c0ia71o2mx48p" path="res://Assets/Animations/Enemies/60流浪者战士/attack_13.png" id="19_7s0ny"]
+[ext_resource type="Texture2D" uid="uid://bosgtdw3ncikk" path="res://Assets/Animations/Enemies/60流浪者战士/attack_14.png" id="20_y6jmk"]
+[ext_resource type="Texture2D" uid="uid://op7vvap2drit" path="res://Assets/Animations/Enemies/60流浪者战士/attack_15.png" id="21_ii1ey"]
+[ext_resource type="Texture2D" uid="uid://y8cphfg23anm" path="res://Assets/Animations/Enemies/60流浪者战士/attack_16.png" id="22_qwg3d"]
+[ext_resource type="Texture2D" uid="uid://dan4xjp3g1wsy" path="res://Assets/Animations/Enemies/60流浪者战士/attack_17.png" id="23_hfqsw"]
+[ext_resource type="Texture2D" uid="uid://dlhqpbitvl8cs" path="res://Assets/Animations/Enemies/60流浪者战士/attack_18.png" id="24_40rfj"]
+[ext_resource type="Texture2D" uid="uid://cdltk5vpiiqrt" path="res://Assets/Animations/Enemies/60流浪者战士/attack_19.png" id="25_cm1px"]
+[ext_resource type="Texture2D" uid="uid://b0027wcaq67bp" path="res://Assets/Animations/Enemies/60流浪者战士/attack_20.png" id="26_navno"]
+[ext_resource type="Texture2D" uid="uid://rur2hxcy5nre" path="res://Assets/Animations/Enemies/60流浪者战士/attack_21.png" id="27_v32h4"]
+[ext_resource type="Texture2D" uid="uid://dy4tuo85m52jk" path="res://Assets/Animations/Enemies/60流浪者战士/attack_22.png" id="28_i8v33"]
+[ext_resource type="Texture2D" uid="uid://c8qu6t22xuwdt" path="res://Assets/Animations/Enemies/60流浪者战士/attack_23.png" id="29_e5cym"]
+[ext_resource type="Texture2D" uid="uid://bi5alvsfqlkjp" path="res://Assets/Animations/Enemies/60流浪者战士/attack_24.png" id="30_safdt"]
+[ext_resource type="Texture2D" uid="uid://fctw0xa2ab1j" path="res://Assets/Animations/Enemies/60流浪者战士/die_00.png" id="31_0t0i8"]
+[ext_resource type="Texture2D" uid="uid://bdpuob055hks4" path="res://Assets/Animations/Enemies/60流浪者战士/die_01.png" id="32_bcogx"]
+[ext_resource type="Texture2D" uid="uid://c41kk4fy76ruh" path="res://Assets/Animations/Enemies/60流浪者战士/die_02.png" id="33_nrj6r"]
+[ext_resource type="Texture2D" uid="uid://ud63yirs0s21" path="res://Assets/Animations/Enemies/60流浪者战士/die_03.png" id="34_hwtm1"]
+[ext_resource type="Texture2D" uid="uid://c6fyqmjy16klw" path="res://Assets/Animations/Enemies/60流浪者战士/die_04.png" id="35_bag52"]
+[ext_resource type="Texture2D" uid="uid://h4vgki7eltxm" path="res://Assets/Animations/Enemies/60流浪者战士/die_05.png" id="36_fk078"]
+[ext_resource type="Texture2D" uid="uid://b5av4oljorhuv" path="res://Assets/Animations/Enemies/60流浪者战士/die_06.png" id="37_3ngvy"]
+[ext_resource type="Texture2D" uid="uid://3vnvkfwo0ijs" path="res://Assets/Animations/Enemies/60流浪者战士/die_07.png" id="38_5qibx"]
+[ext_resource type="Texture2D" uid="uid://u3dyoasc80fb" path="res://Assets/Animations/Enemies/60流浪者战士/die_08.png" id="39_nej3s"]
+[ext_resource type="Texture2D" uid="uid://c556t1qr6n3lu" path="res://Assets/Animations/Enemies/60流浪者战士/die_09.png" id="40_bbvy0"]
+[ext_resource type="Texture2D" uid="uid://c3fogattro50b" path="res://Assets/Animations/Enemies/60流浪者战士/die_10.png" id="41_4c4di"]
+[ext_resource type="Texture2D" uid="uid://d2aepqtf5kxeq" path="res://Assets/Animations/Enemies/60流浪者战士/die_11.png" id="42_abhlv"]
+[ext_resource type="Texture2D" uid="uid://cabsnmvmlr7hw" path="res://Assets/Animations/Enemies/60流浪者战士/die_12.png" id="43_h0orp"]
+[ext_resource type="Texture2D" uid="uid://b6wbj3xfdxxc3" path="res://Assets/Animations/Enemies/60流浪者战士/move_back_00.png" id="44_sn05k"]
+[ext_resource type="Texture2D" uid="uid://cjfmu41u5sbnj" path="res://Assets/Animations/Enemies/60流浪者战士/move_back_01.png" id="45_8gcjh"]
+[ext_resource type="Texture2D" uid="uid://bafbhxqwosdyc" path="res://Assets/Animations/Enemies/60流浪者战士/move_back_02.png" id="46_eb7n4"]
+[ext_resource type="Texture2D" uid="uid://daoaqt7vrq21n" path="res://Assets/Animations/Enemies/60流浪者战士/move_back_03.png" id="47_hu4jg"]
+[ext_resource type="Texture2D" uid="uid://dcep15erw2t7x" path="res://Assets/Animations/Enemies/60流浪者战士/move_back_04.png" id="48_vaejc"]
+[ext_resource type="Texture2D" uid="uid://c4kusv61ghwt3" path="res://Assets/Animations/Enemies/60流浪者战士/move_back_05.png" id="49_dokt4"]
+[ext_resource type="Texture2D" uid="uid://deyb60a8bho4j" path="res://Assets/Animations/Enemies/60流浪者战士/move_back_06.png" id="50_a4mpr"]
+[ext_resource type="Texture2D" uid="uid://b5eooi84pcjlc" path="res://Assets/Animations/Enemies/60流浪者战士/move_back_07.png" id="51_bu4qn"]
+[ext_resource type="Texture2D" uid="uid://bxvtegksa76f8" path="res://Assets/Animations/Enemies/60流浪者战士/move_back_08.png" id="52_p8okl"]
+[ext_resource type="Texture2D" uid="uid://c8d5wr0vyuewj" path="res://Assets/Animations/Enemies/60流浪者战士/move_back_09.png" id="53_vr805"]
+[ext_resource type="Texture2D" uid="uid://7f5aidukd5yl" path="res://Assets/Animations/Enemies/60流浪者战士/move_back_10.png" id="54_vwb5i"]
+[ext_resource type="Texture2D" uid="uid://brsesmxriosvp" path="res://Assets/Animations/Enemies/60流浪者战士/move_back_11.png" id="55_i28ed"]
+[ext_resource type="Texture2D" uid="uid://gfbdgq833ejd" path="res://Assets/Animations/Enemies/60流浪者战士/move_back_12.png" id="56_tmafu"]
+[ext_resource type="Texture2D" uid="uid://kvxd7mdyq4oe" path="res://Assets/Animations/Enemies/60流浪者战士/move_back_13.png" id="57_tupr4"]
+[ext_resource type="Texture2D" uid="uid://dlonv8g3ompuo" path="res://Assets/Animations/Enemies/60流浪者战士/move_back_14.png" id="58_exvvx"]
+[ext_resource type="Texture2D" uid="uid://26x4b63316uh" path="res://Assets/Animations/Enemies/60流浪者战士/move_back_15.png" id="59_y5om0"]
+[ext_resource type="Texture2D" uid="uid://tawwnhe6vn3a" path="res://Assets/Animations/Enemies/60流浪者战士/move_back_16.png" id="60_rbl72"]
+[ext_resource type="Texture2D" uid="uid://cvcggwd5c6vlt" path="res://Assets/Animations/Enemies/60流浪者战士/move_back_17.png" id="61_xa17d"]
+[ext_resource type="Texture2D" uid="uid://hvcsgdbng4v" path="res://Assets/Animations/Enemies/60流浪者战士/move_back_18.png" id="62_8bp2t"]
+[ext_resource type="Texture2D" uid="uid://dedhmr661is8r" path="res://Assets/Animations/Enemies/60流浪者战士/move_back_19.png" id="63_roqoq"]
+[ext_resource type="Texture2D" uid="uid://dritkhkm2o8pi" path="res://Assets/Animations/Enemies/60流浪者战士/move_back_20.png" id="64_esvm8"]
+[ext_resource type="Texture2D" uid="uid://gtpg02x82s0g" path="res://Assets/Animations/Enemies/60流浪者战士/move_back_21.png" id="65_qn6n0"]
+[ext_resource type="Texture2D" uid="uid://c0vphers883a6" path="res://Assets/Animations/Enemies/60流浪者战士/move_back_22.png" id="66_6bpeq"]
+[ext_resource type="Texture2D" uid="uid://cxmx4kovxlya2" path="res://Assets/Animations/Enemies/60流浪者战士/move_back_23.png" id="67_bkull"]
+[ext_resource type="Texture2D" uid="uid://cx5bw0kff3v24" path="res://Assets/Animations/Enemies/60流浪者战士/move_front_00.png" id="68_644be"]
+[ext_resource type="Texture2D" uid="uid://c112v82o5j8r6" path="res://Assets/Animations/Enemies/60流浪者战士/move_front_01.png" id="69_ukpwm"]
+[ext_resource type="Texture2D" uid="uid://c6k8g7pdhvox" path="res://Assets/Animations/Enemies/60流浪者战士/move_front_02.png" id="70_gfooi"]
+[ext_resource type="Texture2D" uid="uid://bpdret045ehrg" path="res://Assets/Animations/Enemies/60流浪者战士/move_front_03.png" id="71_c4qn1"]
+[ext_resource type="Texture2D" uid="uid://be7vfp5s8owty" path="res://Assets/Animations/Enemies/60流浪者战士/move_front_04.png" id="72_txgyp"]
+[ext_resource type="Texture2D" uid="uid://cqeghort43yw1" path="res://Assets/Animations/Enemies/60流浪者战士/move_front_05.png" id="73_onuq5"]
+[ext_resource type="Texture2D" uid="uid://b1mvm5wnhs2xp" path="res://Assets/Animations/Enemies/60流浪者战士/move_front_06.png" id="74_pulb2"]
+[ext_resource type="Texture2D" uid="uid://0vgpjw0xj667" path="res://Assets/Animations/Enemies/60流浪者战士/move_front_07.png" id="75_x3ya5"]
+[ext_resource type="Texture2D" uid="uid://vr7xhgfjqrv0" path="res://Assets/Animations/Enemies/60流浪者战士/move_front_08.png" id="76_8xl0q"]
+[ext_resource type="Texture2D" uid="uid://4qmqyeg6iojo" path="res://Assets/Animations/Enemies/60流浪者战士/move_front_09.png" id="77_c88vc"]
+[ext_resource type="Texture2D" uid="uid://cgkua8daqb6q3" path="res://Assets/Animations/Enemies/60流浪者战士/move_front_10.png" id="78_r22lu"]
+[ext_resource type="Texture2D" uid="uid://devlh50rwdyjp" path="res://Assets/Animations/Enemies/60流浪者战士/move_front_11.png" id="79_4wxpq"]
+[ext_resource type="Texture2D" uid="uid://64up06kpo4nu" path="res://Assets/Animations/Enemies/60流浪者战士/move_front_12.png" id="80_y7cbq"]
+[ext_resource type="Texture2D" uid="uid://f1aylkxsebjb" path="res://Assets/Animations/Enemies/60流浪者战士/move_front_13.png" id="81_gyr6a"]
+[ext_resource type="Texture2D" uid="uid://btvpcgrfpce3m" path="res://Assets/Animations/Enemies/60流浪者战士/move_front_14.png" id="82_6u3cw"]
+[ext_resource type="Texture2D" uid="uid://bre71q850lhlm" path="res://Assets/Animations/Enemies/60流浪者战士/move_front_15.png" id="83_0c7p2"]
+[ext_resource type="Texture2D" uid="uid://d11g5ywrylsvf" path="res://Assets/Animations/Enemies/60流浪者战士/move_front_16.png" id="84_pquha"]
+[ext_resource type="Texture2D" uid="uid://nh28qypeusmp" path="res://Assets/Animations/Enemies/60流浪者战士/move_front_17.png" id="85_ejx1a"]
+[ext_resource type="Texture2D" uid="uid://b46bpe7lu6npy" path="res://Assets/Animations/Enemies/60流浪者战士/move_front_18.png" id="86_dtc73"]
+[ext_resource type="Texture2D" uid="uid://rw235mpd4twa" path="res://Assets/Animations/Enemies/60流浪者战士/move_front_19.png" id="87_cbt6q"]
+[ext_resource type="Texture2D" uid="uid://1jevegqx4thb" path="res://Assets/Animations/Enemies/60流浪者战士/move_front_20.png" id="88_4iu1b"]
+[ext_resource type="Texture2D" uid="uid://cpka20t8stwa6" path="res://Assets/Animations/Enemies/60流浪者战士/move_front_21.png" id="89_8tulg"]
+[ext_resource type="Texture2D" uid="uid://cng2xkexab3vr" path="res://Assets/Animations/Enemies/60流浪者战士/move_front_22.png" id="90_mbet5"]
+[ext_resource type="Texture2D" uid="uid://bonay680d0xg3" path="res://Assets/Animations/Enemies/60流浪者战士/move_front_23.png" id="91_amqdy"]
+[ext_resource type="Texture2D" uid="uid://b5hsxyda6igq5" path="res://Assets/Animations/Enemies/60流浪者战士/move_normal_00.png" id="92_dtpsq"]
+[ext_resource type="Texture2D" uid="uid://btl2xh6v2xsbx" path="res://Assets/Animations/Enemies/60流浪者战士/move_normal_01.png" id="93_lfykg"]
+[ext_resource type="Texture2D" uid="uid://7rqncqrclwi5" path="res://Assets/Animations/Enemies/60流浪者战士/move_normal_02.png" id="94_82b6f"]
+[ext_resource type="Texture2D" uid="uid://dgpo406vtyg0d" path="res://Assets/Animations/Enemies/60流浪者战士/move_normal_03.png" id="95_0ncte"]
+[ext_resource type="Texture2D" uid="uid://vq8jp3vri583" path="res://Assets/Animations/Enemies/60流浪者战士/move_normal_04.png" id="96_tuo47"]
+[ext_resource type="Texture2D" uid="uid://djf42l5j5wr47" path="res://Assets/Animations/Enemies/60流浪者战士/move_normal_05.png" id="97_veh5x"]
+[ext_resource type="Texture2D" uid="uid://biifoiw5dsjvg" path="res://Assets/Animations/Enemies/60流浪者战士/move_normal_06.png" id="98_ynhbg"]
+[ext_resource type="Texture2D" uid="uid://c7i7wb174w7by" path="res://Assets/Animations/Enemies/60流浪者战士/move_normal_07.png" id="99_jiykf"]
+[ext_resource type="Texture2D" uid="uid://d17cf6pbx1dsd" path="res://Assets/Animations/Enemies/60流浪者战士/move_normal_08.png" id="100_cy7ua"]
+[ext_resource type="Texture2D" uid="uid://cofidbwwhnmpj" path="res://Assets/Animations/Enemies/60流浪者战士/move_normal_09.png" id="101_ed1t1"]
+[ext_resource type="Texture2D" uid="uid://ck3u4wjmkqk8e" path="res://Assets/Animations/Enemies/60流浪者战士/move_normal_10.png" id="102_1bdqt"]
+[ext_resource type="Texture2D" uid="uid://bk02drcta7e0q" path="res://Assets/Animations/Enemies/60流浪者战士/move_normal_11.png" id="103_rupl6"]
+[ext_resource type="Texture2D" uid="uid://3vwwto3yp7dn" path="res://Assets/Animations/Enemies/60流浪者战士/move_normal_12.png" id="104_r4xtp"]
+[ext_resource type="Texture2D" uid="uid://ckpniej1fi4r7" path="res://Assets/Animations/Enemies/60流浪者战士/move_normal_13.png" id="105_55c3l"]
+[ext_resource type="Texture2D" uid="uid://b8l22msqmdby" path="res://Assets/Animations/Enemies/60流浪者战士/move_normal_14.png" id="106_2cdk5"]
+[ext_resource type="Texture2D" uid="uid://ddpcuu3putdre" path="res://Assets/Animations/Enemies/60流浪者战士/move_normal_15.png" id="107_y3kfr"]
+[ext_resource type="Texture2D" uid="uid://bcvgf0ogfo8ua" path="res://Assets/Animations/Enemies/60流浪者战士/move_normal_16.png" id="108_f0gwg"]
+[ext_resource type="Texture2D" uid="uid://bpyctad1lj7dn" path="res://Assets/Animations/Enemies/60流浪者战士/move_normal_17.png" id="109_3d18h"]
+[ext_resource type="Texture2D" uid="uid://cq5sj3kgsd5aj" path="res://Assets/Animations/Enemies/60流浪者战士/move_normal_18.png" id="110_vt7dw"]
+[ext_resource type="Texture2D" uid="uid://cp65fa8uodysq" path="res://Assets/Animations/Enemies/60流浪者战士/move_normal_19.png" id="111_pdeqs"]
+[ext_resource type="Texture2D" uid="uid://cd2u8lk3lxmdr" path="res://Assets/Animations/Enemies/60流浪者战士/move_normal_20.png" id="112_dqgro"]
+[ext_resource type="Texture2D" uid="uid://doqyc3t25idko" path="res://Assets/Animations/Enemies/60流浪者战士/move_normal_21.png" id="113_jnfjf"]
+[ext_resource type="Texture2D" uid="uid://d4hkb0y4yloo3" path="res://Assets/Animations/Enemies/60流浪者战士/move_normal_22.png" id="114_2mrv0"]
+[ext_resource type="Texture2D" uid="uid://dq6l45gomlf42" path="res://Assets/Animations/Enemies/60流浪者战士/move_normal_23.png" id="115_0fdcn"]
+[ext_resource type="AudioStream" uid="uid://cy21paby5onde" path="res://Assets/Sounds/FXs/Enemies/骷髅死亡.wav" id="119_5ad34"]
+[ext_resource type="PackedScene" uid="uid://dcjuved17hj6j" path="res://Scenes/Enemies/EnemyComponents/appear_audio_component.tscn" id="120_oi43m"]
+[ext_resource type="AudioStream" uid="uid://dwcwh2x1en1j6" path="res://Assets/Sounds/FXs/Enemies/流浪者/流浪者入场1.ogg" id="121_qnwes"]
+[ext_resource type="AudioStream" uid="uid://b7j52nfhcream" path="res://Assets/Sounds/FXs/Enemies/流浪者/流浪者入场2.ogg" id="122_llyy6"]
+[ext_resource type="AudioStream" uid="uid://hhwaydydgwmj" path="res://Assets/Sounds/FXs/Enemies/流浪者/流浪者入场3.ogg" id="123_gf6wb"]
+[ext_resource type="AudioStream" uid="uid://dsl6butsc0glw" path="res://Assets/Sounds/FXs/Enemies/流浪者/流浪者入场4.ogg" id="124_plq1k"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5pk1x"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_yhkrs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_hc02q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_7swaq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_jhbkh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_la3ii")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_mlk4y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_ydhyw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_ck063")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_sxdx7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_ttqeb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_3gght")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_jebst")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_0p2nu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_7s0ny")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_y6jmk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_ii1ey")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_qwg3d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_hfqsw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_40rfj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_cm1px")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_navno")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_v32h4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_i8v33")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_e5cym")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_safdt")
+}],
+"loop": false,
+"name": &"attack",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("31_0t0i8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_bcogx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_nrj6r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_hwtm1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_bag52")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_fk078")
+}, {
+"duration": 1.0,
+"texture": ExtResource("37_3ngvy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("38_5qibx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("39_nej3s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_bbvy0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("41_4c4di")
+}, {
+"duration": 1.0,
+"texture": ExtResource("42_abhlv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("43_h0orp")
+}],
+"loop": false,
+"name": &"die",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_yhkrs")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("44_sn05k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("45_8gcjh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("46_eb7n4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("47_hu4jg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("48_vaejc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("49_dokt4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("50_a4mpr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("51_bu4qn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("52_p8okl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("53_vr805")
+}, {
+"duration": 1.0,
+"texture": ExtResource("54_vwb5i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("55_i28ed")
+}, {
+"duration": 1.0,
+"texture": ExtResource("56_tmafu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("57_tupr4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("58_exvvx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("59_y5om0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("60_rbl72")
+}, {
+"duration": 1.0,
+"texture": ExtResource("61_xa17d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("62_8bp2t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("63_roqoq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("64_esvm8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("65_qn6n0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("66_6bpeq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("67_bkull")
+}],
+"loop": true,
+"name": &"move_back",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("68_644be")
+}, {
+"duration": 1.0,
+"texture": ExtResource("69_ukpwm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("70_gfooi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("71_c4qn1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("72_txgyp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("73_onuq5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("74_pulb2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("75_x3ya5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("76_8xl0q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("77_c88vc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("78_r22lu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("79_4wxpq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("80_y7cbq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("81_gyr6a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("82_6u3cw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("83_0c7p2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("84_pquha")
+}, {
+"duration": 1.0,
+"texture": ExtResource("85_ejx1a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("86_dtc73")
+}, {
+"duration": 1.0,
+"texture": ExtResource("87_cbt6q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("88_4iu1b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("89_8tulg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("90_mbet5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("91_amqdy")
+}],
+"loop": true,
+"name": &"move_front",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("92_dtpsq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("93_lfykg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("94_82b6f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("95_0ncte")
+}, {
+"duration": 1.0,
+"texture": ExtResource("96_tuo47")
+}, {
+"duration": 1.0,
+"texture": ExtResource("97_veh5x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("98_ynhbg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("99_jiykf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("100_cy7ua")
+}, {
+"duration": 1.0,
+"texture": ExtResource("101_ed1t1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("102_1bdqt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("103_rupl6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("104_r4xtp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("105_55c3l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("106_2cdk5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("107_y3kfr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("108_f0gwg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("109_3d18h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("110_vt7dw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("111_pdeqs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("112_dqgro")
+}, {
+"duration": 1.0,
+"texture": ExtResource("113_jnfjf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("114_2mrv0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("115_0fdcn")
+}],
+"loop": true,
+"name": &"move_normal",
+"speed": 30.0
+}]
+
+[node name="Enemy60" groups=["snow"] instance=ExtResource("1_au85n")]
+script = ExtResource("2_5o7bq")
+freeze_dot_buff_scene = ExtResource("3_rp6n8")
+enemy_name = "流浪者战士"
+enemy_id = 60
+enemy_texture = ExtResource("2_fjosq")
+start_data = ExtResource("4_btvwx")
+bounty = 4
+die_audio_stream_list = Array[AudioStream]([ExtResource("6_ublmg"), ExtResource("7_e4wcy")])
+die_blood_scene = null
+die_explosion_effect_scene = ExtResource("4_jqaq4")
+
+[node name="EnemySprite" parent="UnitBody" index="0"]
+position = Vector2(5, -95)
+sprite_frames = SubResource("SpriteFrames_5pk1x")
+animation = &"attack"
+autoplay = "idle"
+
+[node name="SkeletonExplosionAudio" type="AudioStreamPlayer" parent="." index="7"]
+stream = ExtResource("119_5ad34")
+volume_db = -8.0
+bus = &"Sound"
+
+[node name="AppearAudioComponent" parent="." index="8" instance=ExtResource("120_oi43m")]
+appear_audio_list = Array[AudioStream]([ExtResource("121_qnwes"), ExtResource("122_llyy6"), ExtResource("123_gf6wb"), ExtResource("124_plq1k")])

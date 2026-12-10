@@ -1,0 +1,921 @@
+[gd_scene load_steps=214 format=3 uid="uid://dhhgbbpdrxc6r"]
+
+[ext_resource type="PackedScene" uid="uid://c3a06iwf4hcp1" path="res://Scenes/Classes/enemy_class.tscn" id="1_p4jn0"]
+[ext_resource type="Script" path="res://Scripts/Enemies/enemy_64.gd" id="2_xaw6t"]
+[ext_resource type="PackedScene" uid="uid://tfvvpjconegs" path="res://Scenes/Buffs/Enemies/freeze_dot_buff.tscn" id="3_afqgx"]
+[ext_resource type="Texture2D" uid="uid://cd1mptbr73d6r" path="res://Assets/Images/UI/InformationBar/Enemies/EnemyChapter7/流浪者巨魔.png" id="3_g23af"]
+[ext_resource type="Resource" uid="uid://csw1l4x1sjexk" path="res://Library/Enemies/EnemyDatas/enemy_64.tres" id="4_5xovh"]
+[ext_resource type="AudioStream" uid="uid://dw404i27oeonp" path="res://Assets/Sounds/FXs/Enemies/流浪者/流浪者死亡1.ogg" id="5_gxlc6"]
+[ext_resource type="PackedScene" uid="uid://b8jjkpa7fqai6" path="res://Scenes/Effects/skeleton_dead_body_explosion.tscn" id="5_lu72o"]
+[ext_resource type="Texture2D" uid="uid://b88p4lehrhfpq" path="res://Assets/Animations/Enemies/64流浪者巨魔/attack_00.png" id="6_mac12"]
+[ext_resource type="AudioStream" uid="uid://bcf0wjwtm4roh" path="res://Assets/Sounds/FXs/Enemies/流浪者/流浪者死亡2.ogg" id="6_qljgj"]
+[ext_resource type="Texture2D" uid="uid://bqdjq6hedhbmx" path="res://Assets/Animations/Enemies/64流浪者巨魔/attack_01.png" id="7_c2o8c"]
+[ext_resource type="Texture2D" uid="uid://c7q8x6xjr8j28" path="res://Assets/Animations/Enemies/64流浪者巨魔/attack_02.png" id="8_gep2g"]
+[ext_resource type="Texture2D" uid="uid://ds1latge1kexc" path="res://Assets/Animations/Enemies/64流浪者巨魔/attack_03.png" id="9_v5387"]
+[ext_resource type="Texture2D" uid="uid://c8gg80rt4y33d" path="res://Assets/Animations/Enemies/64流浪者巨魔/attack_04.png" id="10_q7ke4"]
+[ext_resource type="Texture2D" uid="uid://bxaarml1apdqf" path="res://Assets/Animations/Enemies/64流浪者巨魔/attack_05.png" id="11_lsx8l"]
+[ext_resource type="Texture2D" uid="uid://w1tu7fwiqave" path="res://Assets/Animations/Enemies/64流浪者巨魔/attack_06.png" id="12_31d2i"]
+[ext_resource type="Texture2D" uid="uid://d3m4ks5mifqy7" path="res://Assets/Animations/Enemies/64流浪者巨魔/attack_07.png" id="13_lb2q4"]
+[ext_resource type="Texture2D" uid="uid://b1xjqxuuxq76e" path="res://Assets/Animations/Enemies/64流浪者巨魔/attack_08.png" id="14_ii3m2"]
+[ext_resource type="Texture2D" uid="uid://dms8i7hhwyrmx" path="res://Assets/Animations/Enemies/64流浪者巨魔/attack_09.png" id="15_8t4pr"]
+[ext_resource type="Texture2D" uid="uid://nfg3uorouy5i" path="res://Assets/Animations/Enemies/64流浪者巨魔/attack_10.png" id="16_ajct4"]
+[ext_resource type="Texture2D" uid="uid://cdny1l54ywpw8" path="res://Assets/Animations/Enemies/64流浪者巨魔/attack_11.png" id="17_6xcdq"]
+[ext_resource type="Texture2D" uid="uid://c555sn32hatrm" path="res://Assets/Animations/Enemies/64流浪者巨魔/attack_12.png" id="18_bntln"]
+[ext_resource type="Texture2D" uid="uid://ccf26xr4cp0qr" path="res://Assets/Animations/Enemies/64流浪者巨魔/attack_13.png" id="19_vsxyl"]
+[ext_resource type="Texture2D" uid="uid://cmw7a85p0af1a" path="res://Assets/Animations/Enemies/64流浪者巨魔/attack_14.png" id="20_3r8tp"]
+[ext_resource type="Texture2D" uid="uid://dib4285glrldi" path="res://Assets/Animations/Enemies/64流浪者巨魔/attack_15.png" id="21_iw4ge"]
+[ext_resource type="Texture2D" uid="uid://bq3en38mu3hom" path="res://Assets/Animations/Enemies/64流浪者巨魔/attack_16.png" id="22_g517a"]
+[ext_resource type="Texture2D" uid="uid://dpqbu3uq6qc3s" path="res://Assets/Animations/Enemies/64流浪者巨魔/attack_17.png" id="23_hfr7s"]
+[ext_resource type="Texture2D" uid="uid://dnu07uhulnwl6" path="res://Assets/Animations/Enemies/64流浪者巨魔/attack_18.png" id="24_0n56f"]
+[ext_resource type="Texture2D" uid="uid://cgsw88dqgjbxr" path="res://Assets/Animations/Enemies/64流浪者巨魔/attack_19.png" id="25_p1h6e"]
+[ext_resource type="Texture2D" uid="uid://ddisgx4yf6gnm" path="res://Assets/Animations/Enemies/64流浪者巨魔/attack_20.png" id="26_ef1ug"]
+[ext_resource type="Texture2D" uid="uid://dm4q4qkxegyte" path="res://Assets/Animations/Enemies/64流浪者巨魔/attack_21.png" id="27_g640l"]
+[ext_resource type="Texture2D" uid="uid://bi28wdee2mosb" path="res://Assets/Animations/Enemies/64流浪者巨魔/attack_22.png" id="28_32ijc"]
+[ext_resource type="Texture2D" uid="uid://52qh43dtp4a" path="res://Assets/Animations/Enemies/64流浪者巨魔/attack_23.png" id="29_yqgw7"]
+[ext_resource type="Texture2D" uid="uid://u4ggabnklppe" path="res://Assets/Animations/Enemies/64流浪者巨魔/attack_24.png" id="30_to7ey"]
+[ext_resource type="Texture2D" uid="uid://bgk7gpbqdyk2o" path="res://Assets/Animations/Enemies/64流浪者巨魔/attack_25.png" id="31_dsru0"]
+[ext_resource type="Texture2D" uid="uid://ek6eucmg20ql" path="res://Assets/Animations/Enemies/64流浪者巨魔/attack_26.png" id="32_xtk37"]
+[ext_resource type="Texture2D" uid="uid://do6n7ajcv8wuu" path="res://Assets/Animations/Enemies/64流浪者巨魔/attack_27.png" id="33_jxceo"]
+[ext_resource type="Texture2D" uid="uid://q002bb1g7ygw" path="res://Assets/Animations/Enemies/64流浪者巨魔/attack_28.png" id="34_m4wex"]
+[ext_resource type="Texture2D" uid="uid://bijqy3cib4i8f" path="res://Assets/Animations/Enemies/64流浪者巨魔/attack_29.png" id="35_bgpyf"]
+[ext_resource type="Texture2D" uid="uid://bry7ng5l8qiao" path="res://Assets/Animations/Enemies/64流浪者巨魔/attack_30.png" id="36_y32e2"]
+[ext_resource type="Texture2D" uid="uid://p3uksey5gmy7" path="res://Assets/Animations/Enemies/64流浪者巨魔/die_00.png" id="37_gp248"]
+[ext_resource type="Texture2D" uid="uid://codoaxo56hso8" path="res://Assets/Animations/Enemies/64流浪者巨魔/die_01.png" id="38_hccqj"]
+[ext_resource type="Texture2D" uid="uid://dn5tyme77ccwr" path="res://Assets/Animations/Enemies/64流浪者巨魔/die_02.png" id="39_7n0av"]
+[ext_resource type="Texture2D" uid="uid://damut2kt03j0u" path="res://Assets/Animations/Enemies/64流浪者巨魔/die_03.png" id="40_wj3j1"]
+[ext_resource type="Texture2D" uid="uid://0klvcndqj20t" path="res://Assets/Animations/Enemies/64流浪者巨魔/die_04.png" id="41_45h36"]
+[ext_resource type="Texture2D" uid="uid://o343cn4kq6na" path="res://Assets/Animations/Enemies/64流浪者巨魔/die_05.png" id="42_6rlp1"]
+[ext_resource type="Texture2D" uid="uid://h2vrsoygg01a" path="res://Assets/Animations/Enemies/64流浪者巨魔/die_06.png" id="43_obilg"]
+[ext_resource type="Texture2D" uid="uid://coms2bqpgqafh" path="res://Assets/Animations/Enemies/64流浪者巨魔/die_07.png" id="44_cu21b"]
+[ext_resource type="Texture2D" uid="uid://dtkome26ek48x" path="res://Assets/Animations/Enemies/64流浪者巨魔/die_08.png" id="45_3hobb"]
+[ext_resource type="Texture2D" uid="uid://dnmjbstffqlgq" path="res://Assets/Animations/Enemies/64流浪者巨魔/die_09.png" id="46_d8tb4"]
+[ext_resource type="Texture2D" uid="uid://cvcc1berq7gvl" path="res://Assets/Animations/Enemies/64流浪者巨魔/die_10.png" id="47_k1ws8"]
+[ext_resource type="Texture2D" uid="uid://dq1rsqdo6etcf" path="res://Assets/Animations/Enemies/64流浪者巨魔/die_11.png" id="48_qp2m6"]
+[ext_resource type="Texture2D" uid="uid://uun5w4j5g7fw" path="res://Assets/Animations/Enemies/64流浪者巨魔/die_12.png" id="49_qthfn"]
+[ext_resource type="Texture2D" uid="uid://3ykomugf3olj" path="res://Assets/Animations/Enemies/64流浪者巨魔/die_13.png" id="50_6m3gy"]
+[ext_resource type="Texture2D" uid="uid://cfkmpdtnycgr3" path="res://Assets/Animations/Enemies/64流浪者巨魔/die_14.png" id="51_05xw4"]
+[ext_resource type="Texture2D" uid="uid://c561bxu132oh7" path="res://Assets/Animations/Enemies/64流浪者巨魔/die_15.png" id="52_40n7t"]
+[ext_resource type="Texture2D" uid="uid://jjq7x8rgg4vb" path="res://Assets/Animations/Enemies/64流浪者巨魔/die_16.png" id="53_prwr3"]
+[ext_resource type="Texture2D" uid="uid://b8u3bbwohifof" path="res://Assets/Animations/Enemies/64流浪者巨魔/die_17.png" id="54_0iqgp"]
+[ext_resource type="Texture2D" uid="uid://cycpt4rjbi8cc" path="res://Assets/Animations/Enemies/64流浪者巨魔/die_18.png" id="55_3mrsf"]
+[ext_resource type="Texture2D" uid="uid://c6t0bd278roun" path="res://Assets/Animations/Enemies/64流浪者巨魔/die_19.png" id="56_52co3"]
+[ext_resource type="Texture2D" uid="uid://cq7q6nr662cak" path="res://Assets/Animations/Enemies/64流浪者巨魔/die_20.png" id="57_u0fg3"]
+[ext_resource type="Texture2D" uid="uid://cteic888bneg2" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_back_00.png" id="58_j2kjo"]
+[ext_resource type="Texture2D" uid="uid://d2syqoywq5k1q" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_back_01.png" id="59_xpgpx"]
+[ext_resource type="Texture2D" uid="uid://c7sfwa5tgx8ri" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_back_02.png" id="60_83yq7"]
+[ext_resource type="Texture2D" uid="uid://b10u2kpv3x8wx" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_back_03.png" id="61_wj7kv"]
+[ext_resource type="Texture2D" uid="uid://c44h4gyambbhm" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_back_04.png" id="62_mpc7a"]
+[ext_resource type="Texture2D" uid="uid://c2nmqvhq8oj2u" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_back_05.png" id="63_f3dx2"]
+[ext_resource type="Texture2D" uid="uid://seb23qpfeq8q" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_back_06.png" id="64_iu88j"]
+[ext_resource type="Texture2D" uid="uid://b4syo8mktpwy2" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_back_07.png" id="65_ykr4u"]
+[ext_resource type="Texture2D" uid="uid://cemk6fcavfluw" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_back_08.png" id="66_4pix2"]
+[ext_resource type="Texture2D" uid="uid://btc1i3yas2vgk" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_back_09.png" id="67_ta5rx"]
+[ext_resource type="Texture2D" uid="uid://bhyldjyihoyea" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_back_10.png" id="68_be5kb"]
+[ext_resource type="Texture2D" uid="uid://0hsof7pw8kf5" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_back_11.png" id="69_ot8k8"]
+[ext_resource type="Texture2D" uid="uid://dm14arlpppci7" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_back_12.png" id="70_d28a0"]
+[ext_resource type="Texture2D" uid="uid://caxhpydpcwstv" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_back_13.png" id="71_b08qc"]
+[ext_resource type="Texture2D" uid="uid://bqfuwq8cgfcod" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_back_14.png" id="72_q2q5q"]
+[ext_resource type="Texture2D" uid="uid://5jwfrdyxnnty" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_back_15.png" id="73_tl6hm"]
+[ext_resource type="Texture2D" uid="uid://bwu1ed1bo018h" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_back_16.png" id="74_j1dqg"]
+[ext_resource type="Texture2D" uid="uid://8qbsgo6jb5i0" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_back_17.png" id="75_2iyi1"]
+[ext_resource type="Texture2D" uid="uid://0oqpayinsx64" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_back_18.png" id="76_5hwx0"]
+[ext_resource type="Texture2D" uid="uid://dxvvpas2a42j3" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_back_19.png" id="77_8is0f"]
+[ext_resource type="Texture2D" uid="uid://dcjjth1g7358n" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_back_20.png" id="78_gxoou"]
+[ext_resource type="Texture2D" uid="uid://cqp0byjoi83wk" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_back_21.png" id="79_rjwqk"]
+[ext_resource type="Texture2D" uid="uid://jn50j3e4kgr2" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_back_22.png" id="80_7ik56"]
+[ext_resource type="Texture2D" uid="uid://50ga0v1ekfg6" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_back_23.png" id="81_7467j"]
+[ext_resource type="Texture2D" uid="uid://ceu3f26y0q38n" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_back_24.png" id="82_1oar8"]
+[ext_resource type="Texture2D" uid="uid://bptxrtj1hjifr" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_back_25.png" id="83_tqsxo"]
+[ext_resource type="Texture2D" uid="uid://bftxmjriaj08n" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_back_26.png" id="84_dv6y5"]
+[ext_resource type="Texture2D" uid="uid://clmlpg43vpla6" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_back_27.png" id="85_glsnf"]
+[ext_resource type="Texture2D" uid="uid://b4tkqbc76ncae" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_back_28.png" id="86_fv5xe"]
+[ext_resource type="Texture2D" uid="uid://ddhssqco4oreb" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_back_29.png" id="87_jsfpa"]
+[ext_resource type="Texture2D" uid="uid://duy0jy4xdx0we" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_back_30.png" id="88_hv5hy"]
+[ext_resource type="Texture2D" uid="uid://cy70frblq8a33" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_back_31.png" id="89_jebc0"]
+[ext_resource type="Texture2D" uid="uid://c4irc45knmdew" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_back_32.png" id="90_pj2ld"]
+[ext_resource type="Texture2D" uid="uid://hso1qmah7ajy" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_back_33.png" id="91_rc13e"]
+[ext_resource type="Texture2D" uid="uid://bm2n3lk10c68c" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_back_34.png" id="92_y1ak3"]
+[ext_resource type="Texture2D" uid="uid://d2iq7jregwh6u" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_back_35.png" id="93_tyldn"]
+[ext_resource type="Texture2D" uid="uid://dphqrxdqg3wvh" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_back_36.png" id="94_w0lyq"]
+[ext_resource type="Texture2D" uid="uid://dlsx5tpmc4tc8" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_back_37.png" id="95_njnav"]
+[ext_resource type="Texture2D" uid="uid://dvkxg28ofiwnm" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_back_38.png" id="96_xjt66"]
+[ext_resource type="Texture2D" uid="uid://d1aphirf3gk8h" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_back_39.png" id="97_nb8je"]
+[ext_resource type="Texture2D" uid="uid://c6gqq5447q577" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_back_40.png" id="98_xqa5q"]
+[ext_resource type="Texture2D" uid="uid://dgk543orfiirt" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_back_41.png" id="99_bi8rd"]
+[ext_resource type="Texture2D" uid="uid://c5o8w0gdi3lbh" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_back_42.png" id="100_lmtb2"]
+[ext_resource type="Texture2D" uid="uid://s63sd2ttdf17" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_back_43.png" id="101_sycu7"]
+[ext_resource type="Texture2D" uid="uid://bxh65erl4bxnm" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_back_44.png" id="102_qnpon"]
+[ext_resource type="Texture2D" uid="uid://dwvuehfu5quiy" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_back_45.png" id="103_6tndm"]
+[ext_resource type="Texture2D" uid="uid://bhixfxvpi5xbq" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_back_46.png" id="104_jb8bn"]
+[ext_resource type="Texture2D" uid="uid://clqj6qk70baa3" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_back_47.png" id="105_6sfxy"]
+[ext_resource type="Texture2D" uid="uid://b54f2id8wwk5" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_front_00.png" id="106_wfja6"]
+[ext_resource type="Texture2D" uid="uid://behxmy1nvxkxj" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_front_01.png" id="107_yx0kv"]
+[ext_resource type="Texture2D" uid="uid://d36b6rbul3x6x" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_front_02.png" id="108_pk8ts"]
+[ext_resource type="Texture2D" uid="uid://bd6tmple8ds3c" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_front_03.png" id="109_frsv8"]
+[ext_resource type="Texture2D" uid="uid://vj6hdarh6urm" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_front_04.png" id="110_6d7p4"]
+[ext_resource type="Texture2D" uid="uid://bo2d8x3dtbtbg" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_front_05.png" id="111_75vcg"]
+[ext_resource type="Texture2D" uid="uid://b5tplvoyvgber" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_front_06.png" id="112_24qk8"]
+[ext_resource type="Texture2D" uid="uid://c10q7enjnbvko" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_front_07.png" id="113_l1xmf"]
+[ext_resource type="Texture2D" uid="uid://cd2j7crcyadru" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_front_08.png" id="114_a4ogk"]
+[ext_resource type="Texture2D" uid="uid://b15i4xnwmmgxp" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_front_09.png" id="115_mwwh0"]
+[ext_resource type="Texture2D" uid="uid://clxgxdog8v3dr" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_front_10.png" id="116_tf6f0"]
+[ext_resource type="Texture2D" uid="uid://bveokd7kdr8y" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_front_11.png" id="117_2t5pw"]
+[ext_resource type="Texture2D" uid="uid://cspf2v4flmyio" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_front_12.png" id="118_rx8m1"]
+[ext_resource type="Texture2D" uid="uid://dtg6xtfd2h8v2" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_front_13.png" id="119_sssh3"]
+[ext_resource type="Texture2D" uid="uid://bjtdet30s1eal" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_front_14.png" id="120_myha6"]
+[ext_resource type="Texture2D" uid="uid://blcg63j1brvn" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_front_15.png" id="121_n4vd8"]
+[ext_resource type="Texture2D" uid="uid://dcpm0xstsljk2" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_front_16.png" id="122_srot8"]
+[ext_resource type="Texture2D" uid="uid://rfy5f1j2dsee" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_front_17.png" id="123_v3vo0"]
+[ext_resource type="Texture2D" uid="uid://miksc4rlhbx2" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_front_18.png" id="124_hhyxm"]
+[ext_resource type="Texture2D" uid="uid://d4mi3ye5ey5cb" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_front_19.png" id="125_dm7mq"]
+[ext_resource type="Texture2D" uid="uid://b6icbujmbywdj" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_front_20.png" id="126_jlv3v"]
+[ext_resource type="Texture2D" uid="uid://wovr7h8c8k5w" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_front_21.png" id="127_qyo12"]
+[ext_resource type="Texture2D" uid="uid://ca036kwu3iydd" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_front_22.png" id="128_h8rx7"]
+[ext_resource type="Texture2D" uid="uid://phy6bl2cx47g" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_front_23.png" id="129_nskck"]
+[ext_resource type="Texture2D" uid="uid://bhmghkqhhvys3" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_front_24.png" id="130_oua3f"]
+[ext_resource type="Texture2D" uid="uid://c6dqw7crh3wky" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_front_25.png" id="131_1in33"]
+[ext_resource type="Texture2D" uid="uid://c7d5f0xqbcta2" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_front_26.png" id="132_iaa86"]
+[ext_resource type="Texture2D" uid="uid://cnejpf2th6iym" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_front_27.png" id="133_fqw1a"]
+[ext_resource type="Texture2D" uid="uid://dsrji03chkpas" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_front_28.png" id="134_jvuja"]
+[ext_resource type="Texture2D" uid="uid://bvcabfexw8jjx" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_front_29.png" id="135_rnea0"]
+[ext_resource type="Texture2D" uid="uid://4ltumnekx2dg" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_front_30.png" id="136_u38sj"]
+[ext_resource type="Texture2D" uid="uid://7v73l2dugix3" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_front_31.png" id="137_x4kx8"]
+[ext_resource type="Texture2D" uid="uid://cyasqvbhfmu6v" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_front_32.png" id="138_oqctc"]
+[ext_resource type="Texture2D" uid="uid://cy8lic0l1hod3" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_front_33.png" id="139_n4r7v"]
+[ext_resource type="Texture2D" uid="uid://dydq3nb20wm5s" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_front_34.png" id="140_ncf0t"]
+[ext_resource type="Texture2D" uid="uid://l8renlgr43ec" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_front_35.png" id="141_y3sv6"]
+[ext_resource type="Texture2D" uid="uid://dhhnlvqcf0e7p" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_front_36.png" id="142_4xfwb"]
+[ext_resource type="Texture2D" uid="uid://c5p8ymtrbeuvm" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_front_37.png" id="143_xm8cp"]
+[ext_resource type="Texture2D" uid="uid://dhgd5tgqkhhxn" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_front_38.png" id="144_y3cyo"]
+[ext_resource type="Texture2D" uid="uid://dq5o7w6wgjp8y" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_front_39.png" id="145_bfuo4"]
+[ext_resource type="Texture2D" uid="uid://dwxlho48pmdk4" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_front_40.png" id="146_iw2pj"]
+[ext_resource type="Texture2D" uid="uid://ckqyeu00xn0hn" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_front_41.png" id="147_m6pcf"]
+[ext_resource type="Texture2D" uid="uid://dj1gvwgyfxfw1" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_front_42.png" id="148_delkf"]
+[ext_resource type="Texture2D" uid="uid://c36hx87jhma5l" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_front_43.png" id="149_mvcd4"]
+[ext_resource type="Texture2D" uid="uid://dhsp2uevfgfkg" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_front_44.png" id="150_478na"]
+[ext_resource type="Texture2D" uid="uid://ducg2eoa1seum" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_front_45.png" id="151_2gpdq"]
+[ext_resource type="Texture2D" uid="uid://kw87cvn6eh10" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_front_46.png" id="152_dydaa"]
+[ext_resource type="Texture2D" uid="uid://dp4jqw5nqhru" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_front_47.png" id="153_14y01"]
+[ext_resource type="Texture2D" uid="uid://cr7tbltm08tja" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_normal_00.png" id="154_5ysnx"]
+[ext_resource type="Texture2D" uid="uid://dfm61ikyacgan" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_normal_01.png" id="155_cggcj"]
+[ext_resource type="Texture2D" uid="uid://dk6myrdralgd4" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_normal_02.png" id="156_vexrl"]
+[ext_resource type="Texture2D" uid="uid://b2jpk5ceyu0oe" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_normal_03.png" id="157_pq4ew"]
+[ext_resource type="Texture2D" uid="uid://0qe8i22r8cpt" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_normal_04.png" id="158_k4865"]
+[ext_resource type="Texture2D" uid="uid://bskipl6oltw7t" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_normal_05.png" id="159_v5owk"]
+[ext_resource type="Texture2D" uid="uid://bgxeb1hqro3io" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_normal_06.png" id="160_1x38m"]
+[ext_resource type="Texture2D" uid="uid://0mj2wwptjc4u" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_normal_07.png" id="161_l1bas"]
+[ext_resource type="Texture2D" uid="uid://dwpnijcbsekej" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_normal_08.png" id="162_roe1x"]
+[ext_resource type="Texture2D" uid="uid://bgesvdntekw62" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_normal_09.png" id="163_hcnc6"]
+[ext_resource type="Texture2D" uid="uid://6t7lcpc0oiym" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_normal_10.png" id="164_w3d1i"]
+[ext_resource type="Texture2D" uid="uid://dld5dncobvk8g" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_normal_11.png" id="165_noqtv"]
+[ext_resource type="Texture2D" uid="uid://ba1sndk3pcjsq" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_normal_12.png" id="166_qw6w0"]
+[ext_resource type="Texture2D" uid="uid://84qfvpfp0j6x" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_normal_13.png" id="167_spdx6"]
+[ext_resource type="Texture2D" uid="uid://vqgq467nkpnl" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_normal_14.png" id="168_8yskk"]
+[ext_resource type="Texture2D" uid="uid://d4d7660v61c7k" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_normal_15.png" id="169_3j8me"]
+[ext_resource type="Texture2D" uid="uid://jkbet4w2o8g3" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_normal_16.png" id="170_f86xh"]
+[ext_resource type="Texture2D" uid="uid://dytggj8q8qd5d" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_normal_17.png" id="171_v6njx"]
+[ext_resource type="Texture2D" uid="uid://bi5s6mmla37js" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_normal_18.png" id="172_qid57"]
+[ext_resource type="Texture2D" uid="uid://ckmprf8fbm6yo" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_normal_19.png" id="173_ox5di"]
+[ext_resource type="Texture2D" uid="uid://cgli5q2dqyt5m" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_normal_20.png" id="174_c43ey"]
+[ext_resource type="Texture2D" uid="uid://sbe4q4gpf2fn" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_normal_21.png" id="175_id4dd"]
+[ext_resource type="Texture2D" uid="uid://cpu7r5echon30" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_normal_22.png" id="176_lt142"]
+[ext_resource type="Texture2D" uid="uid://fqjyn3l172mj" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_normal_23.png" id="177_xgu8w"]
+[ext_resource type="Texture2D" uid="uid://bos88b21fe1qb" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_normal_24.png" id="178_dcu1d"]
+[ext_resource type="Texture2D" uid="uid://b82viw7o5ckaf" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_normal_25.png" id="179_1bgy1"]
+[ext_resource type="Texture2D" uid="uid://bxp4af6j34476" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_normal_26.png" id="180_hper4"]
+[ext_resource type="Texture2D" uid="uid://c2khypwjgot7a" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_normal_27.png" id="181_nuoya"]
+[ext_resource type="Texture2D" uid="uid://bkqbpfdnx365i" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_normal_28.png" id="182_b7o5p"]
+[ext_resource type="Texture2D" uid="uid://cegof857qakgy" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_normal_29.png" id="183_0agb3"]
+[ext_resource type="Texture2D" uid="uid://bjui4ixrrbkaj" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_normal_30.png" id="184_b73ua"]
+[ext_resource type="Texture2D" uid="uid://cus28il1ny7ow" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_normal_31.png" id="185_1xiel"]
+[ext_resource type="Texture2D" uid="uid://dh67oi10vkrja" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_normal_32.png" id="186_1velp"]
+[ext_resource type="Texture2D" uid="uid://dcocyea7ij8p3" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_normal_33.png" id="187_kw1it"]
+[ext_resource type="Texture2D" uid="uid://dmmac4atd3wro" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_normal_34.png" id="188_wimnd"]
+[ext_resource type="Texture2D" uid="uid://daforp7tlqrfo" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_normal_35.png" id="189_e62pw"]
+[ext_resource type="Texture2D" uid="uid://biprbji40m74j" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_normal_36.png" id="190_4xj16"]
+[ext_resource type="Texture2D" uid="uid://d4jmpt4in1v7b" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_normal_37.png" id="191_ltmm5"]
+[ext_resource type="Texture2D" uid="uid://cak87fjby1jkl" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_normal_38.png" id="192_4bsna"]
+[ext_resource type="Texture2D" uid="uid://c7lwl14srrpw6" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_normal_39.png" id="193_vg37b"]
+[ext_resource type="Texture2D" uid="uid://bbc0o7gq3ywp6" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_normal_40.png" id="194_a211b"]
+[ext_resource type="Texture2D" uid="uid://uhgjotct2a3k" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_normal_41.png" id="195_15di3"]
+[ext_resource type="Texture2D" uid="uid://c0vspxtjcs1ce" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_normal_42.png" id="196_k25bl"]
+[ext_resource type="Texture2D" uid="uid://bkv4a0m3b48pt" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_normal_43.png" id="197_v0xva"]
+[ext_resource type="Texture2D" uid="uid://5r1b45oom5yl" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_normal_44.png" id="198_cam7s"]
+[ext_resource type="Texture2D" uid="uid://cu4b352i6l4jo" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_normal_45.png" id="199_nbk4w"]
+[ext_resource type="Texture2D" uid="uid://d10r0pkf31bsn" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_normal_46.png" id="200_prg65"]
+[ext_resource type="Texture2D" uid="uid://dn16jy52wrjub" path="res://Assets/Animations/Enemies/64流浪者巨魔/move_normal_47.png" id="201_cmuix"]
+[ext_resource type="PackedScene" uid="uid://dcjuved17hj6j" path="res://Scenes/Enemies/EnemyComponents/appear_audio_component.tscn" id="204_dpscl"]
+[ext_resource type="AudioStream" uid="uid://dwcwh2x1en1j6" path="res://Assets/Sounds/FXs/Enemies/流浪者/流浪者入场1.ogg" id="205_je0ha"]
+[ext_resource type="AudioStream" uid="uid://b7j52nfhcream" path="res://Assets/Sounds/FXs/Enemies/流浪者/流浪者入场2.ogg" id="206_moogn"]
+[ext_resource type="AudioStream" uid="uid://hhwaydydgwmj" path="res://Assets/Sounds/FXs/Enemies/流浪者/流浪者入场3.ogg" id="207_r0ase"]
+[ext_resource type="AudioStream" uid="uid://dsl6butsc0glw" path="res://Assets/Sounds/FXs/Enemies/流浪者/流浪者入场4.ogg" id="208_mcvjw"]
+[ext_resource type="AudioStream" uid="uid://b1qce1o4ia1m1" path="res://Assets/Sounds/FXs/Battles/aoe_hit.wav" id="209_k24fb"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6b5lg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_mac12")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_c2o8c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_gep2g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_v5387")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_q7ke4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_lsx8l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_31d2i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_lb2q4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_ii3m2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_8t4pr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_ajct4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_6xcdq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_bntln")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_vsxyl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_3r8tp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_iw4ge")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_g517a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_hfr7s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_0n56f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_p1h6e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_ef1ug")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_g640l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_32ijc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_yqgw7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_to7ey")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_dsru0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_xtk37")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_jxceo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_m4wex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_bgpyf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_y32e2")
+}],
+"loop": false,
+"name": &"attack",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("37_gp248")
+}, {
+"duration": 1.0,
+"texture": ExtResource("38_hccqj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("39_7n0av")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_wj3j1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("41_45h36")
+}, {
+"duration": 1.0,
+"texture": ExtResource("42_6rlp1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("43_obilg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("44_cu21b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("45_3hobb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("46_d8tb4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("47_k1ws8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("48_qp2m6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("49_qthfn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("50_6m3gy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("51_05xw4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("52_40n7t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("53_prwr3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("54_0iqgp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("55_3mrsf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("56_52co3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("57_u0fg3")
+}],
+"loop": false,
+"name": &"die",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_mac12")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("58_j2kjo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("59_xpgpx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("60_83yq7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("61_wj7kv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("62_mpc7a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("63_f3dx2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("64_iu88j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("65_ykr4u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("66_4pix2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("67_ta5rx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("68_be5kb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("69_ot8k8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("70_d28a0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("71_b08qc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("72_q2q5q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("73_tl6hm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("74_j1dqg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("75_2iyi1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("76_5hwx0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("77_8is0f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("78_gxoou")
+}, {
+"duration": 1.0,
+"texture": ExtResource("79_rjwqk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("80_7ik56")
+}, {
+"duration": 1.0,
+"texture": ExtResource("81_7467j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("82_1oar8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("83_tqsxo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("84_dv6y5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("85_glsnf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("86_fv5xe")
+}, {
+"duration": 1.0,
+"texture": ExtResource("87_jsfpa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("88_hv5hy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("89_jebc0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("90_pj2ld")
+}, {
+"duration": 1.0,
+"texture": ExtResource("91_rc13e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("92_y1ak3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("93_tyldn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("94_w0lyq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("95_njnav")
+}, {
+"duration": 1.0,
+"texture": ExtResource("96_xjt66")
+}, {
+"duration": 1.0,
+"texture": ExtResource("97_nb8je")
+}, {
+"duration": 1.0,
+"texture": ExtResource("98_xqa5q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("99_bi8rd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("100_lmtb2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("101_sycu7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("102_qnpon")
+}, {
+"duration": 1.0,
+"texture": ExtResource("103_6tndm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("104_jb8bn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("105_6sfxy")
+}],
+"loop": true,
+"name": &"move_back",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("106_wfja6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("107_yx0kv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("108_pk8ts")
+}, {
+"duration": 1.0,
+"texture": ExtResource("109_frsv8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("110_6d7p4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("111_75vcg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("112_24qk8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("113_l1xmf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("114_a4ogk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("115_mwwh0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("116_tf6f0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("117_2t5pw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("118_rx8m1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("119_sssh3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("120_myha6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("121_n4vd8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("122_srot8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("123_v3vo0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("124_hhyxm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("125_dm7mq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("126_jlv3v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("127_qyo12")
+}, {
+"duration": 1.0,
+"texture": ExtResource("128_h8rx7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("129_nskck")
+}, {
+"duration": 1.0,
+"texture": ExtResource("130_oua3f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("131_1in33")
+}, {
+"duration": 1.0,
+"texture": ExtResource("132_iaa86")
+}, {
+"duration": 1.0,
+"texture": ExtResource("133_fqw1a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("134_jvuja")
+}, {
+"duration": 1.0,
+"texture": ExtResource("135_rnea0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("136_u38sj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("137_x4kx8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("138_oqctc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("139_n4r7v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("140_ncf0t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("141_y3sv6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("142_4xfwb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("143_xm8cp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("144_y3cyo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("145_bfuo4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("146_iw2pj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("147_m6pcf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("148_delkf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("149_mvcd4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("150_478na")
+}, {
+"duration": 1.0,
+"texture": ExtResource("151_2gpdq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("152_dydaa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("153_14y01")
+}],
+"loop": true,
+"name": &"move_front",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("154_5ysnx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("155_cggcj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("156_vexrl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("157_pq4ew")
+}, {
+"duration": 1.0,
+"texture": ExtResource("158_k4865")
+}, {
+"duration": 1.0,
+"texture": ExtResource("159_v5owk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("160_1x38m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("161_l1bas")
+}, {
+"duration": 1.0,
+"texture": ExtResource("162_roe1x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("163_hcnc6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("164_w3d1i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("165_noqtv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("166_qw6w0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("167_spdx6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("168_8yskk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("169_3j8me")
+}, {
+"duration": 1.0,
+"texture": ExtResource("170_f86xh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("171_v6njx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("172_qid57")
+}, {
+"duration": 1.0,
+"texture": ExtResource("173_ox5di")
+}, {
+"duration": 1.0,
+"texture": ExtResource("174_c43ey")
+}, {
+"duration": 1.0,
+"texture": ExtResource("175_id4dd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("176_lt142")
+}, {
+"duration": 1.0,
+"texture": ExtResource("177_xgu8w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("178_dcu1d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("179_1bgy1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("180_hper4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("181_nuoya")
+}, {
+"duration": 1.0,
+"texture": ExtResource("182_b7o5p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("183_0agb3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("184_b73ua")
+}, {
+"duration": 1.0,
+"texture": ExtResource("185_1xiel")
+}, {
+"duration": 1.0,
+"texture": ExtResource("186_1velp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("187_kw1it")
+}, {
+"duration": 1.0,
+"texture": ExtResource("188_wimnd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("189_e62pw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("190_4xj16")
+}, {
+"duration": 1.0,
+"texture": ExtResource("191_ltmm5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("192_4bsna")
+}, {
+"duration": 1.0,
+"texture": ExtResource("193_vg37b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("194_a211b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("195_15di3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("196_k25bl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("197_v0xva")
+}, {
+"duration": 1.0,
+"texture": ExtResource("198_cam7s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("199_nbk4w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("200_prg65")
+}, {
+"duration": 1.0,
+"texture": ExtResource("201_cmuix")
+}],
+"loop": true,
+"name": &"move_normal",
+"speed": 30.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xbyk7"]
+size = Vector2(230, 115)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7mxxu"]
+radius = 73.9444
+
+[node name="Enemy64" groups=["boss", "snow"] instance=ExtResource("1_p4jn0")]
+script = ExtResource("2_xaw6t")
+freeze_dot_buff_scene = ExtResource("3_afqgx")
+heal_data_per_count = 8
+enemy_name = "流浪者巨魔"
+enemy_id = 64
+enemy_texture = ExtResource("3_g23af")
+enemy_type = 4
+start_data = ExtResource("4_5xovh")
+lives_taken = 5
+bounty = 140
+die_audio_stream_list = Array[AudioStream]([ExtResource("5_gxlc6"), ExtResource("6_qljgj")])
+die_blood_scene = null
+die_explosion_effect_scene = ExtResource("5_lu72o")
+
+[node name="EnemySprite" parent="UnitBody" index="0"]
+position = Vector2(20, -205)
+sprite_frames = SubResource("SpriteFrames_6b5lg")
+animation = &"attack"
+autoplay = "idle"
+
+[node name="BodyCollision" parent="UnitBody" index="1"]
+position = Vector2(0, -37.5)
+scale = Vector2(1, 1)
+shape = SubResource("RectangleShape2D_xbyk7")
+
+[node name="HurtBox" parent="UnitBody" index="2"]
+position = Vector2(0, -225)
+scale = Vector2(9.91801, 9.91801)
+
+[node name="SelectSprite" parent="UnitBody" index="3"]
+scale = Vector2(8.40994, 8.40994)
+
+[node name="EnemyButton" parent="UnitBody" index="4"]
+offset_left = -120.0
+offset_top = -455.0
+offset_right = 130.0
+
+[node name="HealthBar" parent="UnitBody" index="5"]
+offset_left = -115.0
+offset_top = -500.0
+offset_right = 185.0
+offset_bottom = -491.0
+scale = Vector2(0.756311, 1.88085)
+
+[node name="AttackArea" type="Area2D" parent="UnitBody" index="8"]
+scale = Vector2(0.8, 0.8)
+collision_layer = 0
+collision_mask = 16392
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UnitBody/AttackArea" index="0"]
+scale = Vector2(5, 3.5)
+shape = SubResource("CircleShape2D_7mxxu")
+debug_color = Color(1, 1, 1, 0)
+
+[node name="DieAudio" parent="." index="3"]
+stream = ExtResource("5_gxlc6")
+pitch_scale = 0.6
+
+[node name="AppearAudioComponent" parent="." index="7" instance=ExtResource("204_dpscl")]
+appear_audio_list = Array[AudioStream]([ExtResource("205_je0ha"), ExtResource("206_moogn"), ExtResource("207_r0ase"), ExtResource("208_mcvjw")])
+
+[node name="AppearAudioPlayer" parent="AppearAudioComponent" index="0"]
+stream = ExtResource("205_je0ha")
+pitch_scale = 0.6
+
+[node name="AttackAudio" type="AudioStreamPlayer" parent="." index="8"]
+stream = ExtResource("209_k24fb")
+volume_db = -8.0
+bus = &"Sound"
+
+[node name="HealTimer" type="Timer" parent="." index="9"]
+wait_time = 0.5
+autostart = true
+
+[connection signal="timeout" from="HealTimer" to="." method="_on_heal_timer_timeout"]
+
+[editable path="AppearAudioComponent"]
