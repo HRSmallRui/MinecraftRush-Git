@@ -1,3 +1,106 @@
-[gd_scene format=3 uid="uid://nyp0pt6n8r7t"]
+[gd_scene load_steps=6 format=3 uid="uid://nyp0pt6n8r7t"]
+
+[ext_resource type="Texture2D" uid="uid://cf1l02gihcik1" path="res://Assets/Images/Stages/Stage10/sandstorm.png" id="1_ltucy"]
+[ext_resource type="Script" path="res://Scripts/StageComponents/storm_system.gd" id="1_ukdc6"]
+
+[sub_resource type="Animation" id="Animation_5spqt"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SnowGroup:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.15, 0, 0.15, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_ko6m2"]
+resource_name = "loop"
+length = 0.3
+loop_mode = 1
+step = 0.1
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SnowGroup:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(1, 1),
+"points": PackedFloat32Array(0, 0, 0, 0, 0, -1920, 0, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.3)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_bw101"]
+_data = {
+"RESET": SubResource("Animation_5spqt"),
+"loop": SubResource("Animation_ko6m2")
+}
 
 [node name="StormSystem" type="Node2D"]
+script = ExtResource("1_ukdc6")
+
+[node name="StormLayer" type="CanvasLayer" parent="."]
+
+[node name="SnowGroup" type="Node2D" parent="StormLayer"]
+modulate = Color(1, 1, 1, 0)
+
+[node name="Group" type="Node2D" parent="StormLayer/SnowGroup"]
+modulate = Color(0.894118, 0.894118, 0.894118, 0.87451)
+
+[node name="Sprite2D" type="Sprite2D" parent="StormLayer/SnowGroup/Group"]
+texture_repeat = 2
+position = Vector2(1920, 540)
+texture = ExtResource("1_ltucy")
+region_enabled = true
+region_rect = Rect2(0, 0, 3840, 1080)
+region_filter_clip_enabled = true
+
+[node name="Sprite2D2" type="Sprite2D" parent="StormLayer/SnowGroup/Group"]
+texture_repeat = 2
+position = Vector2(1920, 215)
+texture = ExtResource("1_ltucy")
+region_enabled = true
+region_rect = Rect2(0, 0, 3840, 1900)
+region_filter_clip_enabled = true
+
+[node name="Sprite2D3" type="Sprite2D" parent="StormLayer/SnowGroup/Group"]
+texture_repeat = 2
+position = Vector2(1920, 892)
+texture = ExtResource("1_ltucy")
+region_enabled = true
+region_rect = Rect2(0, 0, 3840, 1900)
+region_filter_clip_enabled = true
+
+[node name="Sprite2D4" type="Sprite2D" parent="StormLayer/SnowGroup/Group"]
+texture_repeat = 2
+position = Vector2(1944, 589)
+texture = ExtResource("1_ltucy")
+region_enabled = true
+region_rect = Rect2(0, 0, 3840, 1900)
+region_filter_clip_enabled = true
+
+[node name="Sprite2D5" type="Sprite2D" parent="StormLayer/SnowGroup/Group"]
+texture_repeat = 2
+position = Vector2(1920, 851)
+texture = ExtResource("1_ltucy")
+region_enabled = true
+region_rect = Rect2(0, 0, 3840, 1900)
+region_filter_clip_enabled = true
+
+[node name="Sprite2D6" type="Sprite2D" parent="StormLayer/SnowGroup/Group"]
+texture_repeat = 2
+position = Vector2(1844, 798)
+texture = ExtResource("1_ltucy")
+region_enabled = true
+region_rect = Rect2(0, 0, 4400, 1900)
+region_filter_clip_enabled = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="StormLayer"]
+libraries = {
+"": SubResource("AnimationLibrary_bw101")
+}
+autoplay = "loop"
