@@ -1,7 +1,8 @@
-[gd_scene load_steps=6 format=3 uid="uid://nyp0pt6n8r7t"]
+[gd_scene load_steps=7 format=3 uid="uid://nyp0pt6n8r7t"]
 
 [ext_resource type="Texture2D" uid="uid://cf1l02gihcik1" path="res://Assets/Images/Stages/Stage10/sandstorm.png" id="1_ltucy"]
 [ext_resource type="Script" path="res://Scripts/StageComponents/storm_system.gd" id="1_ukdc6"]
+[ext_resource type="AudioStream" uid="uid://dbikem7afghcm" path="res://Assets/Sounds/FXs/Stages/SnowChapter/snow_storm.ogg" id="3_qxm6d"]
 
 [sub_resource type="Animation" id="Animation_5spqt"]
 length = 0.001
@@ -104,3 +105,8 @@ libraries = {
 "": SubResource("AnimationLibrary_bw101")
 }
 autoplay = "loop"
+
+[node name="StormAudio" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_qxm6d")
+volume_db = -6.0
+bus = &"Sound"

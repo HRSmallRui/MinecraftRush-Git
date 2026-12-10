@@ -10,6 +10,7 @@ extends Node2D
 
 @onready var animation_player: AnimationPlayer = $StormLayer/AnimationPlayer
 @onready var snow_group: Node2D = $StormLayer/SnowGroup
+@onready var storm_audio: AudioStreamPlayer = $StormAudio
 
 
 func _ready() -> void:
@@ -21,6 +22,7 @@ func _ready() -> void:
 func on_wave_summon(wave_count: int):
 	if(appear_list[wave_count-1]):
 		await get_tree().create_timer(waiting_time,false).timeout
+		storm_audio.play(1)
 		create_tween().tween_property(snow_group,"modulate:a",1,0.4)
 		await get_tree().create_timer(duration_time,false).timeout
 		create_tween().tween_property(snow_group,"modulate:a",0,0.4)
