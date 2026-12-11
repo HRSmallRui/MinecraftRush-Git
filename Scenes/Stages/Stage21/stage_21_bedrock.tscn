@@ -1,4 +1,4 @@
-[gd_scene load_steps=45 format=3 uid="uid://dt0ylwr13cket"]
+[gd_scene load_steps=47 format=3 uid="uid://dt0ylwr13cket"]
 
 [ext_resource type="PackedScene" uid="uid://05u6aueicvo4" path="res://Scenes/Classes/stage_class.tscn" id="1_7goc6"]
 [ext_resource type="Texture2D" uid="uid://h6lgiw4psdt1" path="res://Assets/Images/Stages/Stage21/stage21-2.png" id="2_icv5l"]
@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://c1afg2hx3m4yi" path="res://Assets/Images/Stages/Stage21/tree_mask4.png" id="9_o7c4j"]
 [ext_resource type="Texture2D" uid="uid://cii36q0x6hbmy" path="res://Assets/Images/Stages/Stage21/snow_house.png" id="10_46bua"]
 [ext_resource type="Texture2D" uid="uid://c00siad3w6yla" path="res://Assets/Images/Stages/Stage21/snow_tress_mask1.png" id="11_d143r"]
+[ext_resource type="PackedScene" uid="uid://bxkgitexckkti" path="res://Scenes/StageComponents/snow_weather_system.tscn" id="12_8sacq"]
 [ext_resource type="Texture2D" uid="uid://b8aiv0hna8yv3" path="res://Assets/Images/Stages/Stage21/snow_tree_mask2.png" id="12_86tun"]
 [ext_resource type="Script" path="res://Scripts/Classes/enemy_path.gd" id="13_1vg46"]
 [ext_resource type="Resource" uid="uid://bw42hbqmcm4ri" path="res://Library/SummonConfigs/Stage21/Bedrock/path1.res" id="13_lk2xe"]
@@ -33,6 +34,9 @@
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bri0s"]
 size = Vector2(2000, 1100)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_teo2v"]
+size = Vector2(2035, 1126)
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_migps"]
 vertices = PackedVector2Array(-7.0625, 1103.02, -13.9297, -4.96094, 1513.43, -0.0234375, 1530.09, 106.781, 1746.13, 805.453, 1737.28, 1107.97, 1685.62, 153.023, 2014.95, 561.602, 2011.09, 148.148)
@@ -164,6 +168,21 @@ offset = Vector2(37, -411)
 position = Vector2(1827, 983)
 texture = ExtResource("12_86tun")
 offset = Vector2(-77, -365)
+
+[node name="SnowWeatherSystem" parent="Background" index="10" node_paths=PackedStringArray("linked_area") instance=ExtResource("12_8sacq")]
+start_step = 2
+linked_area = NodePath("MonitorArea")
+snow_step_list = Array[int]([2, 4])
+bedrock_waiting_time = 35.0
+
+[node name="MonitorArea" type="Area2D" parent="Background/SnowWeatherSystem" index="2"]
+collision_layer = 0
+collision_mask = 61464
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Background/SnowWeatherSystem/MonitorArea" index="0"]
+position = Vector2(1007.5, 553)
+shape = SubResource("RectangleShape2D_teo2v")
+debug_color = Color(0, 0.6, 0.701961, 0)
 
 [node name="StageNavigationRegion" parent="." index="8"]
 navigation_polygon = SubResource("NavigationPolygon_migps")

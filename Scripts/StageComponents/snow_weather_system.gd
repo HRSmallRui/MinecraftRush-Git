@@ -22,6 +22,7 @@ enum SnowStep
 @export var snow_damage_list: Array[int]
 @export var snow_tower_buff_scene_list: Array[PackedScene]
 @export var snow_step_list: Array[SnowStep]
+@export var bedrock_waiting_time: float = 30
 
 @onready var small_particle: GPUParticles2D = $CanvasLayer/ParticleGroup/SmallParticle
 @onready var medium_particle: GPUParticles2D = $CanvasLayer/ParticleGroup/MediumParticle
@@ -52,6 +53,7 @@ func _ready() -> void:
 	weather_label.modulate.a = 0
 	weather_initialize()
 	Stage.instance.wave_summon.connect(on_new_wave_comming)
+	Stage.instance.on_wining.connect(on_win)
 	pass
 
 
@@ -83,6 +85,8 @@ func show_weather_tip():
 
 
 func on_new_wave_comming(wave_count: int):
+	if Stage.instance.stage_mode == Stage.StageMode.Bedrock and wave_count == 1:
+		on_bedrock_latter_set()
 	var new_step: SnowStep = snow_step_list[wave_count-1]
 	create_tween().tween_property(view,"scale",Vector2.ONE * view_scale_list[new_step],2)
 	create_tween().tween_property(dark_light,"energy",dark_energy_list[new_step],0.6)
@@ -111,3 +115,23 @@ func _on_timer_timeout() -> void:
 			var buff: TowerBuff = tower_buff_scene.instantiate()
 			tower.tower_buffs.add_child(buff)
 	pass # Replace with function body.
+
+
+func on_bedrock_latter_set():
+	await get_tree().create_timer(bedrock_waiting_time,false).timeout
+	on_new_wave_comming(2)
+	pass
+
+
+func on_win():
+	var new_step: SnowStep = SnowStep.None
+	create_tween().tween_property(view,"scale",Vector2.ONE * view_scale_list[new_step],2)
+	create_tween().tween_property(dark_light,"energy",dark_energy_list[new_step],0.6)
+	Stage.instance.is_dark_time = new_step > SnowStep.Small
+	if current_step != new_step:
+		current_step = new_step
+
+		show_weather_tip()
+	current_step = new_step
+	update_particle_emitting()
+	pass
