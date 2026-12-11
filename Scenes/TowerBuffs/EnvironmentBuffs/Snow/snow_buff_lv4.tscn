@@ -1,0 +1,28 @@
+[gd_scene load_steps=6 format=3 uid="uid://62ea134sgy3d"]
+
+[ext_resource type="PackedScene" uid="uid://bu12mu4ubv04k" path="res://Scenes/Classes/tower_buff.tscn" id="1_2a11c"]
+[ext_resource type="Script" path="res://Scripts/TowerBuffs/tower_property_buff_block.gd" id="2_1l1m0"]
+[ext_resource type="PackedScene" uid="uid://ca7ninxah68sp" path="res://Scenes/TowerBuffs/BuffComponents/tower_buff_color_component.tscn" id="3_gc7op"]
+
+[sub_resource type="Resource" id="Resource_ob6gv"]
+script = ExtResource("2_1l1m0")
+tower_property_type = 2
+operation_type = 1
+operation_data = 2.0
+
+[sub_resource type="Resource" id="Resource_xdhwv"]
+script = ExtResource("2_1l1m0")
+tower_property_type = 1
+operation_type = 1
+operation_data = 0.76
+
+[node name="SnowBuffLV3" instance=ExtResource("1_2a11c")]
+buff_blocks = Array[ExtResource("2_1l1m0")]([SubResource("Resource_ob6gv"), SubResource("Resource_xdhwv")])
+duration = 1.0
+buff_level = 4
+immune_groups = Array[StringName]([&"red_stone"])
+buff_tag = "snow_buff"
+
+[node name="TowerBuffColorComponent" parent="." index="1" node_paths=PackedStringArray("linked_buff") instance=ExtResource("3_gc7op")]
+linked_buff = NodePath("")
+tower_color_modulate = Color(0.521569, 1, 1, 1)
