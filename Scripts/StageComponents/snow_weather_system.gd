@@ -13,10 +13,14 @@ enum SnowStep
 }
 
 @export var start_step: SnowStep
+@export var linked_area: Area2D
 #@export var gradient_offset_list: Array[float]
 @export var view_scale_list: Array[float]
 @export var dark_energy_list: Array[float]
 @export var snow_step_name_list: Array[String]
+@export var snow_unit_buff_scene_list: Array[PackedScene]
+@export var snow_damage_list: Array[int]
+@export var snow_tower_buff_scene_list: Array[PackedScene]
 @export var snow_step_list: Array[SnowStep]
 
 @onready var small_particle: GPUParticles2D = $CanvasLayer/ParticleGroup/SmallParticle
@@ -56,7 +60,7 @@ func weather_initialize():
 	#linked_gradient.offsets[0] = gradient_offset_list[current_step]
 	view.scale = Vector2.ONE * view_scale_list[current_step]
 	dark_light.energy = dark_energy_list[current_step]
-	Stage.instance.is_dark_time = current_step > SnowStep.None
+	Stage.instance.is_dark_time = current_step > SnowStep.Small
 	if current_step > SnowStep.None:
 		show_weather_tip()
 	pass
@@ -82,7 +86,7 @@ func on_new_wave_comming(wave_count: int):
 	var new_step: SnowStep = snow_step_list[wave_count-1]
 	create_tween().tween_property(view,"scale",Vector2.ONE * view_scale_list[new_step],2)
 	create_tween().tween_property(dark_light,"energy",dark_energy_list[new_step],0.6)
-	Stage.instance.is_dark_time = new_step > SnowStep.None
+	Stage.instance.is_dark_time = new_step > SnowStep.Small
 	if current_step != new_step:
 		current_step = new_step
 
@@ -90,3 +94,16 @@ func on_new_wave_comming(wave_count: int):
 	current_step = new_step
 	update_particle_emitting()
 	pass
+
+
+func _on_timer_timeout() -> void:
+	if current_step > SnowStep.None:
+		var buff_scene: PackedScene = snow_unit_buff_scene_list[current_step-1]
+		var unit_damage: int = snow_damage_list[current_step-1]
+		for body in linked_area.get_overlapping_bodies():
+			var ally: Ally = body.owner
+			var freeze_buff: PropertyBuff = buff_scene.instantiate()
+			ally.buffs.add_child(freeze_buff)
+			if !freeze_buff.buff_condition():
+				ally.take_damage(unit_damage,DataProcess.DamageType.TrueDamage,0,false,null,false,false,false)
+	pass # Replace with function body.

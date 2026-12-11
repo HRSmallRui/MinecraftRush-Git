@@ -1,4 +1,4 @@
-[gd_scene load_steps=106 format=3 uid="uid://bo8ryt42x2cio"]
+[gd_scene load_steps=109 format=3 uid="uid://bo8ryt42x2cio"]
 
 [ext_resource type="PackedScene" uid="uid://05u6aueicvo4" path="res://Scenes/Classes/stage_class.tscn" id="1_vg4nj"]
 [ext_resource type="Texture2D" uid="uid://df3w2mo1stp1p" path="res://Assets/Images/Stages/Stage21/stage21.png" id="2_fpn6g"]
@@ -12,7 +12,9 @@
 [ext_resource type="Texture2D" uid="uid://dwfkdmrvgyyal" path="res://Assets/Images/Stages/Stage21/stage21-based2.png" id="7_p8wro"]
 [ext_resource type="Texture2D" uid="uid://be7ey5njqh1q6" path="res://Assets/Images/Stages/Stage21/normal_tree_mask1.png" id="8_cv7f4"]
 [ext_resource type="Texture2D" uid="uid://bqwaj8r6x4mi0" path="res://Assets/Images/Stages/Stage21/normal_tree_mask2.png" id="9_xvhuf"]
+[ext_resource type="Texture2D" uid="uid://pe1sf035jhvg" path="res://Assets/Animations/StageComponents/保护点.png" id="10_78ste"]
 [ext_resource type="Texture2D" uid="uid://b63q2ekc7acyg" path="res://Assets/Images/Stages/Stage21/normal_house.png" id="10_f2kqy"]
+[ext_resource type="Script" path="res://Scripts/Stages/protection_point.gd" id="11_1cyg6"]
 [ext_resource type="Texture2D" uid="uid://cieq51m06uenr" path="res://Assets/Images/Stages/Stage21/tree_mask3.png" id="11_cfac5"]
 [ext_resource type="Texture2D" uid="uid://cii36q0x6hbmy" path="res://Assets/Images/Stages/Stage21/snow_house.png" id="12_8qqa5"]
 [ext_resource type="PackedScene" path="res://Scenes/StageComponents/wood_goat.tscn" id="12_uyw8l"]
@@ -55,6 +57,9 @@ hero_skill_cooling_fast = Array[float]([12.0, 14.0, 15.0, 16.0, 18.0, 20.0, 21.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bri0s"]
 size = Vector2(2000, 1100)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_axr07"]
+size = Vector2(2035, 1126)
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_migps"]
 vertices = PackedVector2Array(-7.0625, 1103.02, -13.9297, -4.96094, 1513.43, -0.0234375, 1530.09, 106.781, 1746.13, 805.453, 1737.28, 1107.97, 1685.62, 153.023, 2014.95, 561.602, 2011.09, 148.148)
@@ -362,6 +367,11 @@ y_sort_enabled = true
 texture = ExtResource("7_p8wro")
 centered = false
 
+[node name="ProtectionPoint" type="Sprite2D" parent="Background/BasedSprite2" index="0"]
+position = Vector2(953, 991)
+texture = ExtResource("10_78ste")
+script = ExtResource("11_1cyg6")
+
 [node name="Flag" parent="Background" index="3"]
 position = Vector2(874, 1005)
 
@@ -426,9 +436,19 @@ position = Vector2(1716, 159)
 [node name="StormSystem" parent="Background" index="16" instance=ExtResource("20_a38ff")]
 appear_list = Array[bool]([true, false, false, false, true, false, false, false, false, false, false, false, false, false, false])
 
-[node name="SnowWeatherSystem" parent="Background" index="17" instance=ExtResource("22_gx532")]
+[node name="SnowWeatherSystem" parent="Background" index="17" node_paths=PackedStringArray("linked_area") instance=ExtResource("22_gx532")]
 start_step = 1
-snow_step_list = Array[int]([2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
+linked_area = NodePath("MonitorArea")
+snow_step_list = Array[int]([4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
+
+[node name="MonitorArea" type="Area2D" parent="Background/SnowWeatherSystem" index="2"]
+collision_layer = 0
+collision_mask = 61464
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Background/SnowWeatherSystem/MonitorArea" index="0"]
+position = Vector2(1007.5, 553)
+shape = SubResource("RectangleShape2D_axr07")
+debug_color = Color(0, 0.6, 0.701961, 0)
 
 [node name="StageNavigationRegion" parent="." index="8"]
 navigation_polygon = SubResource("NavigationPolygon_migps")
