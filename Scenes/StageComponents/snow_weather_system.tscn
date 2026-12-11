@@ -1,7 +1,7 @@
 [gd_scene load_steps=10 format=3 uid="uid://bxkgitexckkti"]
 
 [ext_resource type="Script" path="res://Scripts/StageComponents/snow_weather_system.gd" id="1_1dsbw"]
-[ext_resource type="Script" path="res://Scripts/StageComponents/SnowWeatherSystem/particle_manager.gd" id="2_iagyj"]
+[ext_resource type="FontFile" uid="uid://b0ev28ueo51cu" path="res://Assets/Fonts/5_Minecraft AE(支持中文).ttf" id="3_xs00b"]
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_4oeum"]
 particle_flag_disable_z = true
@@ -28,6 +28,7 @@ fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.5, 0)
 
 [sub_resource type="Gradient" id="Gradient_68wyd"]
+offsets = PackedFloat32Array(0.356537, 1)
 colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_7ispl"]
@@ -46,52 +47,69 @@ gradient = SubResource("Gradient_wip8l")
 
 [node name="SnowWeatherSystem" type="Node2D"]
 script = ExtResource("1_1dsbw")
-gradient_offset_list = Array[float]([1.0, 0.9, 0.7, 0.6, 0.5])
+view_scale_list = Array[float]([3.0, 2.25, 1.5, 1.25, 1.0])
 dark_energy_list = Array[float]([0.0, 0.05, 0.1, 0.2, 0.3])
-
-[node name="ParticleManager" type="Node" parent="."]
-process_mode = 3
-script = ExtResource("2_iagyj")
-particle_speed_list = Array[float]([0.9, 1.0, 2.0, 4.0])
+snow_step_name_list = Array[String](["晴天", "小雪", "中雪", "大雪", "暴风雪"])
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
-[node name="SmallParticle" type="GPUParticles2D" parent="CanvasLayer"]
+[node name="ParticleGroup" type="Node2D" parent="CanvasLayer"]
+
+[node name="SmallParticle" type="GPUParticles2D" parent="CanvasLayer/ParticleGroup"]
 position = Vector2(960, -42)
 amount = 200
 process_material = SubResource("ParticleProcessMaterial_4oeum")
 texture = SubResource("GradientTexture2D_nkbk6")
-lifetime = 9.0
-visibility_rect = Rect2(-960, 0, 1920, 1200)
+lifetime = 7.0
+local_coords = true
 
-[node name="MediumParticle" type="GPUParticles2D" parent="CanvasLayer"]
+[node name="MediumParticle" type="GPUParticles2D" parent="CanvasLayer/ParticleGroup"]
+z_index = 1
 position = Vector2(960, -42)
 amount = 500
 process_material = SubResource("ParticleProcessMaterial_4oeum")
 texture = SubResource("GradientTexture2D_nkbk6")
-lifetime = 9.0
-visibility_rect = Rect2(-960, 0, 1920, 1200)
+lifetime = 7.0
+local_coords = true
 
-[node name="BigParticle" type="GPUParticles2D" parent="CanvasLayer"]
+[node name="BigParticle" type="GPUParticles2D" parent="CanvasLayer/ParticleGroup"]
+z_index = 2
 position = Vector2(960, -42)
 amount = 800
 process_material = SubResource("ParticleProcessMaterial_4oeum")
 texture = SubResource("GradientTexture2D_nkbk6")
-lifetime = 9.0
-visibility_rect = Rect2(-960, 0, 1920, 1200)
+lifetime = 7.0
+local_coords = true
 
-[node name="SuperParticle" type="GPUParticles2D" parent="CanvasLayer"]
+[node name="SuperParticle" type="GPUParticles2D" parent="CanvasLayer/ParticleGroup"]
+z_index = 3
 position = Vector2(960, -42)
 amount = 1000
 process_material = SubResource("ParticleProcessMaterial_4oeum")
 texture = SubResource("GradientTexture2D_nkbk6")
-lifetime = 9.0
+lifetime = 7.0
 speed_scale = 4.0
-visibility_rect = Rect2(-960, 0, 1920, 1200)
+local_coords = true
 
 [node name="View" type="Sprite2D" parent="CanvasLayer"]
 position = Vector2(960, 540)
+scale = Vector2(3, 3)
 texture = SubResource("GradientTexture2D_7ispl")
+
+[node name="WeatherLabel" type="Label" parent="CanvasLayer"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -285.0
+offset_top = 123.0
+offset_bottom = 247.0
+grow_horizontal = 0
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("3_xs00b")
+theme_override_font_sizes/font_size = 64
+text = "晴天"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="DarkLight" type="PointLight2D" parent="."]
 position = Vector2(2734.22, 1308.72)

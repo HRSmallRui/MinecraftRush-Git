@@ -1,34 +1,32 @@
-[gd_resource type="Resource" script_class="DigitalFightingSaver" load_steps=25 format=3 uid="uid://dxxc5vqfucxq0"]
+[gd_resource type="Resource" script_class="DigitalFightingSaver" load_steps=24 format=3 uid="uid://dxxc5vqfucxq0"]
 
 [ext_resource type="Script" path="res://Savs/DigitalFightingSaver/digital_fighting_saver.gd" id="1_rboao"]
 [ext_resource type="Script" path="res://Library/EnemySummon/wave_block.gd" id="2_8s4yr"]
 [ext_resource type="Script" path="res://Library/EnemySummon/summon_block.gd" id="3_wqhse"]
 [ext_resource type="Script" path="res://Savs/DigitalFightingSaver/digital_fighting_tower_sav_block.gd" id="4_kr3ma"]
+[ext_resource type="Script" path="res://Library/EnemySummon/enemy_summon_digital_fighting.gd" id="4_mkfwl"]
 [ext_resource type="Script" path="res://Savs/CheckPointSaver/tower_sav_block.gd" id="5_wsknv"]
 
-[sub_resource type="Resource" id="Resource_x187a"]
-script = ExtResource("3_wqhse")
+[sub_resource type="Resource" id="Resource_k3hg3"]
+script = ExtResource("4_mkfwl")
+enemy_id = 54
+summon_count = 1
+time_interval = 0.0
 
 [sub_resource type="Resource" id="Resource_fh5fp"]
 script = ExtResource("2_8s4yr")
 calculate_time = false
-summon_list = Array[ExtResource("3_wqhse")]([SubResource("Resource_x187a")])
-
-[sub_resource type="Resource" id="Resource_xw5fs"]
-script = ExtResource("3_wqhse")
+summon_list = Array[ExtResource("3_wqhse")]([SubResource("Resource_k3hg3")])
 
 [sub_resource type="Resource" id="Resource_6dpej"]
 script = ExtResource("2_8s4yr")
 calculate_time = false
-summon_list = Array[ExtResource("3_wqhse")]([SubResource("Resource_xw5fs")])
-
-[sub_resource type="Resource" id="Resource_37mmn"]
-script = ExtResource("3_wqhse")
+summon_list = Array[ExtResource("3_wqhse")]([])
 
 [sub_resource type="Resource" id="Resource_k4vio"]
 script = ExtResource("2_8s4yr")
 calculate_time = false
-summon_list = Array[ExtResource("3_wqhse")]([SubResource("Resource_37mmn")])
+summon_list = Array[ExtResource("3_wqhse")]([])
 
 [sub_resource type="Resource" id="Resource_eeaqg"]
 script = ExtResource("5_wsknv")
@@ -124,7 +122,7 @@ script = ExtResource("1_rboao")
 hero_id = 0
 tech_level_list = Array[int]([5, 5, 5, 5, 5, 5])
 summon_block_list = Array[ExtResource("2_8s4yr")]([SubResource("Resource_fh5fp"), SubResource("Resource_6dpej"), SubResource("Resource_k4vio")])
-ban_hero = false
+ban_hero = true
 select_map_id = 0
 difficulty = 1
 tower_group_saver_list = Array[ExtResource("4_kr3ma")]([SubResource("Resource_7mjju")])
