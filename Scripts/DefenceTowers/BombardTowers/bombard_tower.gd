@@ -92,7 +92,7 @@ func update_tower_damage():
 
 
 func update_tower_attack_speed():
-	current_data.attack_speed = current_data.attack_speed
+	current_data.attack_speed = start_data.attack_speed
 	for property_block in tower_attack_speed_buffs:
 		if property_block.operation_type == TowerBuff.OperationType.Add:
 			current_data.attack_speed += property_block.operation_data
@@ -104,4 +104,11 @@ func update_tower_attack_speed():
 func ready_to_save():
 	super()
 	start_data = origin_tower_data
+	pass
+
+
+func update_tower_color_modulate():
+	super()
+	if bombard_tower_sprite != null:
+		bombard_tower_sprite.modulate = get_tower_color_modulate()
 	pass
