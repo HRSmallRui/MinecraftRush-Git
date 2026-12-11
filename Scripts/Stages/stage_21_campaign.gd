@@ -1,6 +1,7 @@
 extends Stage
 
 @export var stage_map_image_step2: Texture2D
+@export var snow_tip_button_scene: PackedScene
 
 @onready var based_sprite_2: Sprite2D = $Background/BasedSprite2
 @onready var based_sprite: Sprite2D = $Background/BasedSprite
@@ -15,6 +16,8 @@ extends Stage
 func wave_tip(wave_count: int):
 	match wave_count:
 		5:
+			var snow_tip_button: TipButton = snow_tip_button_scene.instantiate()
+			tips_container.add_child(snow_tip_button)
 			await get_tree().create_timer(6,false).timeout
 			change_scene_view()
 	pass
