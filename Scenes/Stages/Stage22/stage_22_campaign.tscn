@@ -588,8 +588,9 @@ monitor_area = NodePath("../FreezeMonitorArea")
 position = Vector2(560, 650)
 
 [node name="SnowWeatherSystem" parent="Background" index="17" node_paths=PackedStringArray("linked_area") instance=ExtResource("18_dtdro")]
+start_step = 1
 linked_area = NodePath("Area2D")
-snow_step_list = Array[int]([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
+snow_step_list = Array[int]([1, 0, 1, 2, 3, 4, 3, 2, 3, 4, 4, 3, 2, 3, 4])
 
 [node name="Area2D" type="Area2D" parent="Background/SnowWeatherSystem" index="3"]
 collision_layer = 0
@@ -601,7 +602,9 @@ shape = SubResource("RectangleShape2D_2hvbr")
 debug_color = Color(0, 0.6, 0.701961, 0)
 
 [node name="StormSystem" parent="Background" index="18" instance=ExtResource("19_fim3m")]
-appear_list = Array[bool]([false, false, false, false, false, false, false, false, false, false, false, false, false, false, false])
+duration_time = 6.0
+freeze_duration = 10.0
+appear_list = Array[bool]([false, false, false, false, true, true, false, false, false, true, true, false, false, false, true])
 
 [node name="StageNavigationRegion" parent="." index="8"]
 navigation_polygon = SubResource("NavigationPolygon_xrpy5")
