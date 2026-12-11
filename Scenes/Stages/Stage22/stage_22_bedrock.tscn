@@ -1,4 +1,4 @@
-[gd_scene load_steps=68 format=3 uid="uid://dx645gnlj4ox1"]
+[gd_scene load_steps=76 format=3 uid="uid://dx645gnlj4ox1"]
 
 [ext_resource type="PackedScene" uid="uid://05u6aueicvo4" path="res://Scenes/Classes/stage_class.tscn" id="1_dawts"]
 [ext_resource type="Texture2D" uid="uid://c47blhf43fyqe" path="res://Assets/Images/Stages/Stage22/stage22-3.png" id="2_3jn5y"]
@@ -9,13 +9,15 @@
 [ext_resource type="Script" path="res://Scripts/Stages/protection_point.gd" id="8_l83ji"]
 [ext_resource type="Texture2D" uid="uid://cb7n0rp6m5v2t" path="res://Assets/Images/Stages/Flag.png" id="9_40jlx"]
 [ext_resource type="Texture2D" uid="uid://bixses8fdjc5a" path="res://Assets/Images/Stages/Stage22/tree_snow.png" id="10_jh7ms"]
-[ext_resource type="PackedScene" uid="uid://chu1lebj7lbtl" path="res://Scenes/StageComponents/snow_baby.tscn" id="10_oikey"]
+[ext_resource type="PackedScene" path="res://Scenes/StageComponents/snow_baby.tscn" id="10_oikey"]
 [ext_resource type="Resource" uid="uid://bqscomf1bpvbn" path="res://Library/SummonConfigs/Stage22/Bedrock/path1.res" id="11_ar1vo"]
 [ext_resource type="Script" path="res://Scripts/Classes/enemy_path.gd" id="11_nym5f"]
-[ext_resource type="PackedScene" uid="uid://b57pukyfnvpqf" path="res://Scenes/StageComponents/ice_meshroom.tscn" id="11_yem2n"]
+[ext_resource type="PackedScene" path="res://Scenes/StageComponents/ice_meshroom.tscn" id="11_yem2n"]
 [ext_resource type="Resource" uid="uid://pmfwtmqkb0ln" path="res://Library/SummonConfigs/Stage22/Bedrock/path2.res" id="12_4uqew"]
 [ext_resource type="PackedScene" uid="uid://cyibq6fj1a0mf" path="res://Scenes/StageComponents/genshin_fish.tscn" id="12_fmq44"]
 [ext_resource type="Resource" uid="uid://dyc7xe6snec5x" path="res://Library/SummonConfigs/Stage22/Bedrock/path3.res" id="13_a5d6v"]
+[ext_resource type="PackedScene" uid="uid://bxkgitexckkti" path="res://Scenes/StageComponents/snow_weather_system.tscn" id="13_ahftw"]
+[ext_resource type="PackedScene" uid="uid://nyp0pt6n8r7t" path="res://Scenes/StageComponents/storm_system.tscn" id="14_63mx5"]
 [ext_resource type="Resource" uid="uid://gbiffdu3diyw" path="res://Library/SummonConfigs/Stage22/Bedrock/path4.res" id="14_wipob"]
 [ext_resource type="Resource" uid="uid://b0cidmsecjkar" path="res://Library/SummonConfigs/Stage22/Bedrock/path5.res" id="15_qa6ut"]
 [ext_resource type="Resource" uid="uid://bdygqjmvvwvd0" path="res://Library/SummonConfigs/Stage22/Bedrock/path6.res" id="16_e6dty"]
@@ -47,6 +49,9 @@ size = Vector2(2000, 1450)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_oj2tn"]
 size = Vector2(2085, 1534)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p3uqa"]
+size = Vector2(2028, 1478)
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_xrpy5"]
 vertices = PackedVector2Array(2022.01, 1469.92, -25.8438, 1454.07, -4.14063, 9.96094, 2023.98, 2.03125)
@@ -179,7 +184,27 @@ point_count = 16
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6rgud"]
 size = Vector2(2037, 1491)
 
-[sub_resource type="Resource" id="Resource_lf5ha"]
+[sub_resource type="Resource" id="Resource_8f27y"]
+script = ExtResource("32_dfsrq")
+wave_summon_text_list = Array[ExtResource("33_dvotk")]([])
+
+[sub_resource type="Resource" id="Resource_k5vb0"]
+script = ExtResource("32_dfsrq")
+wave_summon_text_list = Array[ExtResource("33_dvotk")]([])
+
+[sub_resource type="Resource" id="Resource_tpqsu"]
+script = ExtResource("32_dfsrq")
+wave_summon_text_list = Array[ExtResource("33_dvotk")]([])
+
+[sub_resource type="Resource" id="Resource_8fs5f"]
+script = ExtResource("32_dfsrq")
+wave_summon_text_list = Array[ExtResource("33_dvotk")]([])
+
+[sub_resource type="Resource" id="Resource_m12w5"]
+script = ExtResource("32_dfsrq")
+wave_summon_text_list = Array[ExtResource("33_dvotk")]([])
+
+[sub_resource type="Resource" id="Resource_pi5oh"]
 script = ExtResource("32_dfsrq")
 wave_summon_text_list = Array[ExtResource("33_dvotk")]([])
 
@@ -187,7 +212,7 @@ wave_summon_text_list = Array[ExtResource("33_dvotk")]([])
 stage_count = 22
 stage_mode = 2
 current_health = 1
-current_money = 1100
+current_money = 2600
 total_waves = 1
 unlocked_tower_list = [false, true, false, true]
 stage_map_start_image = ExtResource("2_3jn5y")
@@ -331,6 +356,27 @@ position = Vector2(1346, 200)
 
 [node name="GenshinFish" parent="Background" index="11" instance=ExtResource("12_fmq44")]
 position = Vector2(1080, 645)
+
+[node name="SnowWeatherSystem" parent="Background" index="12" node_paths=PackedStringArray("linked_area") instance=ExtResource("13_ahftw")]
+start_step = 2
+linked_area = NodePath("Area2D")
+snow_step_list = Array[int]([2, 4])
+bedrock_waiting_time = 40.0
+
+[node name="Area2D" type="Area2D" parent="Background/SnowWeatherSystem" index="3"]
+collision_layer = 0
+collision_mask = 61464
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Background/SnowWeatherSystem/Area2D" index="0"]
+position = Vector2(1004, 729)
+shape = SubResource("RectangleShape2D_p3uqa")
+debug_color = Color(0, 0.6, 0.701961, 0)
+
+[node name="StormSystem" parent="Background" index="13" instance=ExtResource("14_63mx5")]
+waiting_time = 32.0
+duration_time = 6.0
+freeze_duration = 10.0
+appear_list = Array[bool]([true])
 
 [node name="StageNavigationRegion" parent="." index="8"]
 navigation_polygon = SubResource("NavigationPolygon_xrpy5")
@@ -567,7 +613,7 @@ offset_right = 474.0
 offset_bottom = 68.0
 linked_wave_panel = NodePath("../WavePanel")
 linked_enemy_path = NodePath("../../Enemies/EnemyPath")
-summon_text_list = Array[ExtResource("32_dfsrq")]([SubResource("Resource_lf5ha")])
+summon_text_list = Array[ExtResource("32_dfsrq")]([SubResource("Resource_8f27y")])
 summon_style_list = Array[int]([4])
 
 [node name="Direction" type="Sprite2D" parent="WaveButtons/WaveButton" index="4"]
@@ -583,7 +629,7 @@ offset_right = 534.0
 offset_bottom = 68.0
 linked_wave_panel = NodePath("../WavePanel2")
 linked_enemy_path = NodePath("../../Enemies/EnemyPath4")
-summon_text_list = Array[ExtResource("32_dfsrq")]([SubResource("Resource_lf5ha")])
+summon_text_list = Array[ExtResource("32_dfsrq")]([SubResource("Resource_k5vb0")])
 summon_style_list = Array[int]([4])
 
 [node name="Direction" type="Sprite2D" parent="WaveButtons/WaveButton2" index="4"]
@@ -599,7 +645,7 @@ offset_right = 1772.0
 offset_bottom = 129.0
 linked_wave_panel = NodePath("../WavePanel3")
 linked_enemy_path = NodePath("../../Enemies/EnemyPath7")
-summon_text_list = Array[ExtResource("32_dfsrq")]([SubResource("Resource_lf5ha")])
+summon_text_list = Array[ExtResource("32_dfsrq")]([SubResource("Resource_tpqsu")])
 summon_style_list = Array[int]([4])
 
 [node name="Direction" type="Sprite2D" parent="WaveButtons/WaveButton3" index="4"]
@@ -615,7 +661,7 @@ offset_right = 1795.0
 offset_bottom = 189.0
 linked_wave_panel = NodePath("../WavePanel4")
 linked_enemy_path = NodePath("../../Enemies/EnemyPath10")
-summon_text_list = Array[ExtResource("32_dfsrq")]([SubResource("Resource_lf5ha")])
+summon_text_list = Array[ExtResource("32_dfsrq")]([SubResource("Resource_8fs5f")])
 summon_style_list = Array[int]([4])
 
 [node name="Direction" type="Sprite2D" parent="WaveButtons/WaveButton4" index="4"]
@@ -631,7 +677,7 @@ offset_right = 57.0
 offset_bottom = 424.0
 linked_wave_panel = NodePath("../WavePanel5")
 linked_enemy_path = NodePath("../../Enemies/EnemyPath13")
-summon_text_list = Array[ExtResource("32_dfsrq")]([SubResource("Resource_lf5ha")])
+summon_text_list = Array[ExtResource("32_dfsrq")]([SubResource("Resource_m12w5")])
 summon_style_list = Array[int]([4])
 
 [node name="Direction" type="Sprite2D" parent="WaveButtons/WaveButton5" index="4"]
@@ -647,7 +693,7 @@ offset_right = 1919.0
 offset_bottom = 793.0
 linked_wave_panel = NodePath("../WavePanel6")
 linked_enemy_path = NodePath("../../Enemies/EnemyPath16")
-summon_text_list = Array[ExtResource("32_dfsrq")]([SubResource("Resource_lf5ha")])
+summon_text_list = Array[ExtResource("32_dfsrq")]([SubResource("Resource_pi5oh")])
 summon_style_list = Array[int]([4])
 
 [node name="Direction" type="Sprite2D" parent="WaveButtons/WaveButton6" index="4"]
