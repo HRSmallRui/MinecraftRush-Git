@@ -46,6 +46,8 @@ gradient = SubResource("Gradient_wip8l")
 
 [node name="SnowWeatherSystem" type="Node2D"]
 script = ExtResource("1_1dsbw")
+gradient_offset_list = Array[float]([1.0, 0.9, 0.7, 0.6, 0.5])
+dark_energy_list = Array[float]([0.0, 0.05, 0.1, 0.2, 0.3])
 
 [node name="ParticleManager" type="Node" parent="."]
 process_mode = 3
@@ -55,7 +57,6 @@ particle_speed_list = Array[float]([0.9, 1.0, 2.0, 4.0])
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
 [node name="SmallParticle" type="GPUParticles2D" parent="CanvasLayer"]
-visible = false
 position = Vector2(960, -42)
 amount = 200
 process_material = SubResource("ParticleProcessMaterial_4oeum")
@@ -64,7 +65,6 @@ lifetime = 9.0
 visibility_rect = Rect2(-960, 0, 1920, 1200)
 
 [node name="MediumParticle" type="GPUParticles2D" parent="CanvasLayer"]
-visible = false
 position = Vector2(960, -42)
 amount = 500
 process_material = SubResource("ParticleProcessMaterial_4oeum")
@@ -73,7 +73,6 @@ lifetime = 9.0
 visibility_rect = Rect2(-960, 0, 1920, 1200)
 
 [node name="BigParticle" type="GPUParticles2D" parent="CanvasLayer"]
-visible = false
 position = Vector2(960, -42)
 amount = 800
 process_material = SubResource("ParticleProcessMaterial_4oeum")
