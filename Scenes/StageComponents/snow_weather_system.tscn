@@ -1,0 +1,104 @@
+[gd_scene load_steps=10 format=3 uid="uid://bxkgitexckkti"]
+
+[ext_resource type="Script" path="res://Scripts/StageComponents/snow_weather_system.gd" id="1_1dsbw"]
+[ext_resource type="Script" path="res://Scripts/StageComponents/SnowWeatherSystem/particle_manager.gd" id="2_iagyj"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_4oeum"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(980, 20, 1)
+angle_min = -50.0
+angle_max = 50.0
+direction = Vector3(0.5, 1, 0)
+initial_velocity_min = 60.0
+initial_velocity_max = 120.0
+gravity = Vector3(0, 30, 0)
+scale_min = 0.02
+scale_max = 0.1
+
+[sub_resource type="Gradient" id="Gradient_bqftx"]
+offsets = PackedFloat32Array(0.840407, 0.852292, 0.88455)
+colors = PackedColorArray(0.886262, 0.886261, 0.886262, 1, 0.376471, 0.376471, 0.376471, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_nkbk6"]
+gradient = SubResource("Gradient_bqftx")
+width = 48
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="Gradient" id="Gradient_68wyd"]
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_7ispl"]
+gradient = SubResource("Gradient_68wyd")
+width = 1920
+height = 1080
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_wip8l"]
+offsets = PackedFloat32Array(1)
+colors = PackedColorArray(1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_4ev48"]
+gradient = SubResource("Gradient_wip8l")
+
+[node name="SnowWeatherSystem" type="Node2D"]
+script = ExtResource("1_1dsbw")
+
+[node name="ParticleManager" type="Node" parent="."]
+process_mode = 3
+script = ExtResource("2_iagyj")
+particle_speed_list = Array[float]([0.9, 1.0, 2.0, 4.0])
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="SmallParticle" type="GPUParticles2D" parent="CanvasLayer"]
+visible = false
+position = Vector2(960, -42)
+amount = 200
+process_material = SubResource("ParticleProcessMaterial_4oeum")
+texture = SubResource("GradientTexture2D_nkbk6")
+lifetime = 9.0
+visibility_rect = Rect2(-960, 0, 1920, 1200)
+
+[node name="MediumParticle" type="GPUParticles2D" parent="CanvasLayer"]
+visible = false
+position = Vector2(960, -42)
+amount = 500
+process_material = SubResource("ParticleProcessMaterial_4oeum")
+texture = SubResource("GradientTexture2D_nkbk6")
+lifetime = 9.0
+visibility_rect = Rect2(-960, 0, 1920, 1200)
+
+[node name="BigParticle" type="GPUParticles2D" parent="CanvasLayer"]
+visible = false
+position = Vector2(960, -42)
+amount = 800
+process_material = SubResource("ParticleProcessMaterial_4oeum")
+texture = SubResource("GradientTexture2D_nkbk6")
+lifetime = 9.0
+visibility_rect = Rect2(-960, 0, 1920, 1200)
+
+[node name="SuperParticle" type="GPUParticles2D" parent="CanvasLayer"]
+position = Vector2(960, -42)
+amount = 1000
+process_material = SubResource("ParticleProcessMaterial_4oeum")
+texture = SubResource("GradientTexture2D_nkbk6")
+lifetime = 9.0
+speed_scale = 4.0
+visibility_rect = Rect2(-960, 0, 1920, 1200)
+
+[node name="View" type="Sprite2D" parent="CanvasLayer"]
+position = Vector2(960, 540)
+texture = SubResource("GradientTexture2D_7ispl")
+
+[node name="DarkLight" type="PointLight2D" parent="."]
+position = Vector2(2734.22, 1308.72)
+scale = Vector2(7.00218, 3.42224)
+energy = 0.2
+blend_mode = 1
+range_z_max = 5
+texture = SubResource("GradientTexture2D_4ev48")
+texture_scale = 12.33

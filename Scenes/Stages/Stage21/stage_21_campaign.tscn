@@ -1,4 +1,4 @@
-[gd_scene load_steps=105 format=3 uid="uid://bo8ryt42x2cio"]
+[gd_scene load_steps=106 format=3 uid="uid://bo8ryt42x2cio"]
 
 [ext_resource type="PackedScene" uid="uid://05u6aueicvo4" path="res://Scenes/Classes/stage_class.tscn" id="1_vg4nj"]
 [ext_resource type="Texture2D" uid="uid://df3w2mo1stp1p" path="res://Assets/Images/Stages/Stage21/stage21.png" id="2_fpn6g"]
@@ -37,6 +37,7 @@
 [ext_resource type="Resource" uid="uid://g4xpy236dcce" path="res://Library/SummonConfigs/Stage21/Campaign/path7.res" id="21_0thmc"]
 [ext_resource type="Script" path="res://Scripts/path_config_save.gd" id="21_swu7r"]
 [ext_resource type="Script" path="res://Library/EnemySummon/path_summon_block.gd" id="22_1yj5l"]
+[ext_resource type="PackedScene" uid="uid://bxkgitexckkti" path="res://Scenes/StageComponents/snow_weather_system.tscn" id="22_gx532"]
 [ext_resource type="Resource" uid="uid://cmu4dorwqa08w" path="res://Library/SummonConfigs/Stage21/Campaign/path8.res" id="22_ivcs2"]
 [ext_resource type="Script" path="res://Library/EnemySummon/wave_block.gd" id="23_3new5"]
 [ext_resource type="Resource" uid="uid://bsl14bbltpv6g" path="res://Library/SummonConfigs/Stage21/Campaign/path9.res" id="23_6f46i"]
@@ -424,6 +425,8 @@ position = Vector2(1716, 159)
 
 [node name="StormSystem" parent="Background" index="16" instance=ExtResource("20_a38ff")]
 appear_list = Array[bool]([true, false, false, false, true, false, false, false, false, false, false, false, false, false, false])
+
+[node name="SnowWeatherSystem" parent="Background" index="17" instance=ExtResource("22_gx532")]
 
 [node name="StageNavigationRegion" parent="." index="8"]
 navigation_polygon = SubResource("NavigationPolygon_migps")
