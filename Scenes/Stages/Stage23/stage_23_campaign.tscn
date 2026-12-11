@@ -1,4 +1,4 @@
-[gd_scene load_steps=105 format=3 uid="uid://cf71n577ipiqq"]
+[gd_scene load_steps=107 format=3 uid="uid://cf71n577ipiqq"]
 
 [ext_resource type="PackedScene" uid="uid://05u6aueicvo4" path="res://Scenes/Classes/stage_class.tscn" id="1_jncis"]
 [ext_resource type="Texture2D" uid="uid://c271i7ehsqnyx" path="res://Assets/Images/Stages/Stage23/stage23.png" id="2_f4xbx"]
@@ -31,6 +31,7 @@
 [ext_resource type="Script" path="res://Scripts/summon_count_porcess.gd" id="21_o68ne"]
 [ext_resource type="PackedScene" uid="uid://nyp0pt6n8r7t" path="res://Scenes/StageComponents/storm_system.tscn" id="22_jl5cj"]
 [ext_resource type="Resource" uid="uid://be67w3cvv1314" path="res://Library/SummonConfigs/Stage23/Campaign/path4.res" id="22_m01l8"]
+[ext_resource type="PackedScene" uid="uid://bxkgitexckkti" path="res://Scenes/StageComponents/snow_weather_system.tscn" id="23_k373e"]
 [ext_resource type="Resource" uid="uid://dboh4kuvafwis" path="res://Library/SummonConfigs/Stage23/Campaign/path5.res" id="23_x31x5"]
 [ext_resource type="Resource" uid="uid://cbyoayro7jdwk" path="res://Library/SummonConfigs/Stage23/Campaign/path6.res" id="24_tmy4q"]
 [ext_resource type="Resource" uid="uid://dwqudxc4ul1vr" path="res://Library/SummonConfigs/Stage23/Campaign/path7.res" id="25_cbhv3"]
@@ -57,6 +58,9 @@ hero_skill_cooling_fast = Array[float]([20.0, 21.0, 24.0, 26.0, 28.0, 30.0, 32.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3wp8e"]
 size = Vector2(2200, 1400)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n8pny"]
+size = Vector2(2265, 1438)
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_en4yx"]
 vertices = PackedVector2Array(1360.06, 17.5, 2230.15, -38.3438, 2250.85, 1370.95, 1253.92, 478.156, -0.0703125, 1360.04, 896.203, 470.859, -10.9063, -9.64063, 712.156, 15.7578)
@@ -482,7 +486,21 @@ scale = Vector2(0.336249, 0.336249)
 [node name="Weiss" parent="Background" index="19" instance=ExtResource("20_g1lqc")]
 position = Vector2(2118, 865)
 
-[node name="StormSystem" parent="Background" index="20" instance=ExtResource("22_jl5cj")]
+[node name="SnowWeatherSystem" parent="Background" index="20" node_paths=PackedStringArray("linked_area") instance=ExtResource("23_k373e")]
+start_step = 1
+linked_area = NodePath("Area2D")
+snow_step_list = Array[int]([4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
+
+[node name="Area2D" type="Area2D" parent="Background/SnowWeatherSystem" index="3"]
+collision_layer = 0
+collision_mask = 61464
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Background/SnowWeatherSystem/Area2D" index="0"]
+position = Vector2(1096.5, 696)
+shape = SubResource("RectangleShape2D_n8pny")
+debug_color = Color(0, 0.6, 0.701961, 0)
+
+[node name="StormSystem" parent="Background" index="21" instance=ExtResource("22_jl5cj")]
 duration_time = 6.0
 freeze_duration = 12.0
 appear_list = Array[bool]([true, false, false, false, false, false, false, false, false, false, false, false, false, false, false])
