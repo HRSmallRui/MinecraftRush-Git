@@ -1,4 +1,4 @@
-[gd_scene load_steps=58 format=3 uid="uid://21qrcmjupn6t"]
+[gd_scene load_steps=63 format=3 uid="uid://21qrcmjupn6t"]
 
 [ext_resource type="PackedScene" uid="uid://05u6aueicvo4" path="res://Scenes/Classes/stage_class.tscn" id="1_l5ety"]
 [ext_resource type="Texture2D" uid="uid://c271i7ehsqnyx" path="res://Assets/Images/Stages/Stage23/stage23.png" id="2_xtkp1"]
@@ -17,6 +17,7 @@
 [ext_resource type="Texture2D" uid="uid://by5qjduaxfbe5" path="res://Assets/Images/Stages/Stage23/pillar4.png" id="16_5581k"]
 [ext_resource type="PackedScene" uid="uid://cyhfcd0affvau" path="res://Scenes/StageComponents/weiss.tscn" id="17_6pf0o"]
 [ext_resource type="Texture2D" uid="uid://qs4b7n3a1ubr" path="res://Assets/Images/Stages/Stage23/cristal.png" id="17_8kynn"]
+[ext_resource type="PackedScene" uid="uid://bxkgitexckkti" path="res://Scenes/StageComponents/snow_weather_system.tscn" id="18_43x5h"]
 [ext_resource type="Resource" uid="uid://cul5hr3bxrim" path="res://Library/SummonConfigs/Stage23/Bedrock/path1.res" id="18_nvdpd"]
 [ext_resource type="Script" path="res://Scripts/Classes/enemy_path.gd" id="18_q6ra8"]
 [ext_resource type="Resource" uid="uid://dpkgypl53wus5" path="res://Library/SummonConfigs/Stage23/Bedrock/path2.res" id="19_g6yto"]
@@ -43,6 +44,9 @@
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3wp8e"]
 size = Vector2(2200, 1400)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p3xld"]
+size = Vector2(2265, 1438)
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_en4yx"]
 vertices = PackedVector2Array(1360.06, 17.5, 2230.15, -38.3438, 2250.85, 1370.95, 1253.92, 478.156, -0.0703125, 1360.04, 896.203, 470.859, -10.9063, -9.64063, 712.156, 15.7578)
@@ -129,7 +133,19 @@ point_count = 22
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lpihr"]
 size = Vector2(2233, 1428)
 
-[sub_resource type="Resource" id="Resource_jao4i"]
+[sub_resource type="Resource" id="Resource_036va"]
+script = ExtResource("33_e4wng")
+wave_summon_text_list = Array[ExtResource("34_5l8wn")]([])
+
+[sub_resource type="Resource" id="Resource_0qa2h"]
+script = ExtResource("33_e4wng")
+wave_summon_text_list = Array[ExtResource("34_5l8wn")]([])
+
+[sub_resource type="Resource" id="Resource_yba5d"]
+script = ExtResource("33_e4wng")
+wave_summon_text_list = Array[ExtResource("34_5l8wn")]([])
+
+[sub_resource type="Resource" id="Resource_177e4"]
 script = ExtResource("33_e4wng")
 wave_summon_text_list = Array[ExtResource("34_5l8wn")]([])
 
@@ -137,7 +153,7 @@ wave_summon_text_list = Array[ExtResource("34_5l8wn")]([])
 stage_count = 23
 stage_mode = 2
 current_health = 1
-current_money = 1400
+current_money = 3000
 total_waves = 1
 unlocked_tower_list = [true, false, true, false]
 stage_map_start_image = ExtResource("2_xtkp1")
@@ -296,6 +312,20 @@ offset = Vector2(0, -35)
 
 [node name="Weiss" parent="Background" index="17" instance=ExtResource("17_6pf0o")]
 position = Vector2(2118, 865)
+
+[node name="SnowWeatherSystem" parent="Background" index="18" node_paths=PackedStringArray("linked_area") instance=ExtResource("18_43x5h")]
+linked_area = NodePath("Area2D")
+snow_step_list = Array[int]([0, 1])
+bedrock_waiting_time = 32.0
+
+[node name="Area2D" type="Area2D" parent="Background/SnowWeatherSystem" index="3"]
+collision_layer = 0
+collision_mask = 61464
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Background/SnowWeatherSystem/Area2D" index="0"]
+position = Vector2(1096.5, 696)
+shape = SubResource("RectangleShape2D_p3xld")
+debug_color = Color(0, 0.6, 0.701961, 0)
 
 [node name="StageNavigationRegion" parent="." index="8"]
 navigation_polygon = SubResource("NavigationPolygon_en4yx")
@@ -467,7 +497,7 @@ offset_right = 208.0
 offset_bottom = 169.0
 linked_wave_panel = NodePath("../WavePanel")
 linked_enemy_path = NodePath("../../Enemies/EnemyPath")
-summon_text_list = Array[ExtResource("33_e4wng")]([SubResource("Resource_jao4i")])
+summon_text_list = Array[ExtResource("33_e4wng")]([SubResource("Resource_036va")])
 summon_style_list = Array[int]([4])
 
 [node name="Direction" type="Sprite2D" parent="WaveButtons/WaveButton" index="4"]
@@ -483,7 +513,7 @@ offset_right = 262.0
 offset_bottom = 168.0
 linked_wave_panel = NodePath("../WavePanel2")
 linked_enemy_path = NodePath("../../Enemies/EnemyPath4")
-summon_text_list = Array[ExtResource("33_e4wng")]([SubResource("Resource_jao4i")])
+summon_text_list = Array[ExtResource("33_e4wng")]([SubResource("Resource_0qa2h")])
 summon_style_list = Array[int]([4])
 
 [node name="Direction" type="Sprite2D" parent="WaveButtons/WaveButton2" index="4"]
@@ -499,7 +529,7 @@ offset_right = 1800.0
 offset_bottom = 134.0
 linked_wave_panel = NodePath("../WavePanel3")
 linked_enemy_path = NodePath("../../Enemies/EnemyPath7")
-summon_text_list = Array[ExtResource("33_e4wng")]([SubResource("Resource_jao4i")])
+summon_text_list = Array[ExtResource("33_e4wng")]([SubResource("Resource_yba5d")])
 summon_style_list = Array[int]([4])
 
 [node name="Direction" type="Sprite2D" parent="WaveButtons/WaveButton3" index="4"]
@@ -515,7 +545,7 @@ offset_right = 1738.0
 offset_bottom = 141.0
 linked_wave_panel = NodePath("../WavePanel4")
 linked_enemy_path = NodePath("../../Enemies/EnemyPath10")
-summon_text_list = Array[ExtResource("33_e4wng")]([SubResource("Resource_jao4i")])
+summon_text_list = Array[ExtResource("33_e4wng")]([SubResource("Resource_177e4")])
 summon_style_list = Array[int]([4])
 
 [node name="Direction" type="Sprite2D" parent="WaveButtons/WaveButton4" index="4"]
