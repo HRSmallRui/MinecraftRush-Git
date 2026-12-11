@@ -30,15 +30,23 @@ func _ready() -> void:
 	if duration > 0:
 		buff_timer.wait_time = duration
 		buff_timer.start()
+	
+	tower = get_parent().get_parent()
+	
+	if tower_is_immune(tower):
+		queue_free()
+		return
+	
 	if !can_be_overlay:
 		for buff: TowerBuff in get_parent().get_children():
 			if buff.buff_tag == buff_tag and buff != self:
 				buff.remove_buff()
 	
-	tower = get_parent().get_parent()
+	
 	if !valid_tower_types[tower.tower_type]:
 		queue_free()
 		return
+	
 	
 	buff_start()
 	pass
@@ -83,3 +91,9 @@ func remove_buff_blocks():
 			tower.tower_attack_speed_buffs.erase(buff_block)
 	tower.update_tower_data()
 	pass
+
+
+func tower_is_immune(tower: Node2D) -> bool:
+	for immune_tag: StringName in immune_groups:
+		if tower.get_groups().has(immune_tag): return true
+	return false

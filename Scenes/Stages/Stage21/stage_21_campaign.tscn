@@ -1,10 +1,11 @@
-[gd_scene load_steps=103 format=3 uid="uid://bo8ryt42x2cio"]
+[gd_scene load_steps=105 format=3 uid="uid://bo8ryt42x2cio"]
 
 [ext_resource type="PackedScene" uid="uid://05u6aueicvo4" path="res://Scenes/Classes/stage_class.tscn" id="1_vg4nj"]
 [ext_resource type="Texture2D" uid="uid://df3w2mo1stp1p" path="res://Assets/Images/Stages/Stage21/stage21.png" id="2_fpn6g"]
 [ext_resource type="Script" path="res://Scripts/Stages/stage_21_campaign.gd" id="2_ln4v3"]
 [ext_resource type="Script" path="res://Library/EnemySummon/stage_summon_config.gd" id="2_v8xyw"]
 [ext_resource type="AudioStream" uid="uid://b40dsvim02cjc" path="res://Assets/Sounds/Music/雪域-准备1.ogg" id="3_7vxgd"]
+[ext_resource type="Texture2D" uid="uid://h6lgiw4psdt1" path="res://Assets/Images/Stages/Stage21/stage21-2.png" id="3_jtymi"]
 [ext_resource type="AudioStream" uid="uid://db38ef475siyi" path="res://Assets/Sounds/Music/雪域-战斗1.mp3" id="4_xi2wq"]
 [ext_resource type="Texture2D" uid="uid://cu8da0omcjwp8" path="res://Assets/Images/Stages/Stage21/stage21-based.png" id="6_yogf7"]
 [ext_resource type="Texture2D" uid="uid://cb7n0rp6m5v2t" path="res://Assets/Images/Stages/Flag.png" id="7_228km"]
@@ -30,6 +31,7 @@
 [ext_resource type="Texture2D" uid="uid://d4h7uga26vrgq" path="res://Assets/Images/UI/WaveButtons/wave-direction.png" id="18_q705m"]
 [ext_resource type="PackedScene" uid="uid://dijjgy2lt1p7w" path="res://Scenes/UI-Components/Stages/wave_panel.tscn" id="19_i3a73"]
 [ext_resource type="Resource" uid="uid://br62wo2g8ao8h" path="res://Library/SummonConfigs/Stage21/Campaign/path5.res" id="19_whk7j"]
+[ext_resource type="PackedScene" uid="uid://nyp0pt6n8r7t" path="res://Scenes/StageComponents/storm_system.tscn" id="20_a38ff"]
 [ext_resource type="Script" path="res://Scripts/path_config_load.gd" id="20_f8lay"]
 [ext_resource type="Resource" uid="uid://bksghv8f5w3la" path="res://Library/SummonConfigs/Stage21/Campaign/path6.res" id="20_jiy81"]
 [ext_resource type="Resource" uid="uid://g4xpy236dcce" path="res://Library/SummonConfigs/Stage21/Campaign/path7.res" id="21_0thmc"]
@@ -329,6 +331,7 @@ wave_summon_list = Array[ExtResource("23_3new5")]([SubResource("Resource_fvwwr")
 
 [node name="Stage21Campaign" instance=ExtResource("1_vg4nj")]
 script = ExtResource("2_ln4v3")
+stage_map_image_step2 = ExtResource("3_jtymi")
 stage_count = 21
 current_money = 960
 total_waves = 15
@@ -390,7 +393,7 @@ texture = ExtResource("12_8qqa5")
 offset = Vector2(19, -206)
 
 [node name="TreeMask1" type="Sprite2D" parent="Background" index="10"]
-position = Vector2(213, 429)
+position = Vector2(209, 429)
 texture = ExtResource("11_cfac5")
 offset = Vector2(71, -170)
 
@@ -418,6 +421,9 @@ goat_tag = "stage21"
 
 [node name="GenshinEye" parent="Background" index="15" instance=ExtResource("18_c1qp8")]
 position = Vector2(1716, 159)
+
+[node name="StormSystem" parent="Background" index="16" instance=ExtResource("20_a38ff")]
+appear_list = Array[bool]([true, false, false, false, true, false, false, false, false, false, false, false, false, false, false])
 
 [node name="StageNavigationRegion" parent="." index="8"]
 navigation_polygon = SubResource("NavigationPolygon_migps")

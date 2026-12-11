@@ -58,6 +58,7 @@ var tower_damage_buffs: Array[TowerPropertyBuffBlock]
 var tower_range_buffs: Array[TowerPropertyBuffBlock]
 var tower_attack_speed_buffs: Array[TowerPropertyBuffBlock]
 var origin_tower_range: int
+var tower_buff_tag_list: Array[String]
 
 
 func _enter_tree() -> void:
@@ -255,4 +256,10 @@ func initialize_tower_skill():
 
 func ready_to_save():
 	start_tower_range = origin_tower_range
+	pass
+
+
+func update_based_skin(new_based_skin: BasedSkin):
+	based_skin = new_based_skin
+	tower_skin_changed.emit(based_skin)
 	pass
