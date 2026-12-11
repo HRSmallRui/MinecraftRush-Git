@@ -14,7 +14,7 @@ extends Stage
 
 func wave_tip(wave_count: int):
 	match wave_count:
-		1:
+		5:
 			await get_tree().create_timer(6,false).timeout
 			change_scene_view()
 	pass
