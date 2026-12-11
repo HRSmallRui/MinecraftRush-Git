@@ -1,4 +1,4 @@
-[gd_scene load_steps=119 format=3 uid="uid://bx4jsj6q7uyrg"]
+[gd_scene load_steps=122 format=3 uid="uid://bx4jsj6q7uyrg"]
 
 [ext_resource type="PackedScene" uid="uid://05u6aueicvo4" path="res://Scenes/Classes/stage_class.tscn" id="1_ak4mg"]
 [ext_resource type="Texture2D" uid="uid://drlcxlsdu6ds6" path="res://Assets/Images/Stages/Stage22/stage22.png" id="2_8l36q"]
@@ -28,6 +28,8 @@
 [ext_resource type="Resource" uid="uid://dnb0ywa18xixy" path="res://Library/SummonConfigs/wave_15_template.res" id="17_i2k1o"]
 [ext_resource type="Resource" uid="uid://d1oqgkd8l38aa" path="res://Library/SummonConfigs/Stage22/Campaign/path5.res" id="18_02lek"]
 [ext_resource type="Script" path="res://Scripts/summon_count_porcess.gd" id="18_bsa0o"]
+[ext_resource type="PackedScene" uid="uid://bxkgitexckkti" path="res://Scenes/StageComponents/snow_weather_system.tscn" id="18_dtdro"]
+[ext_resource type="PackedScene" uid="uid://nyp0pt6n8r7t" path="res://Scenes/StageComponents/storm_system.tscn" id="19_fim3m"]
 [ext_resource type="Resource" uid="uid://dh37qewcxde0u" path="res://Library/SummonConfigs/Stage22/Campaign/path6.res" id="19_geh7s"]
 [ext_resource type="Resource" uid="uid://bjbwx10ldj5qw" path="res://Library/SummonConfigs/Stage22/Campaign/path7.res" id="20_f6qch"]
 [ext_resource type="Resource" uid="uid://bpw1h5xrr6mbt" path="res://Library/SummonConfigs/Stage22/Campaign/path8.res" id="21_ndkkq"]
@@ -61,6 +63,9 @@ size = Vector2(2000, 1450)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fjtce"]
 size = Vector2(2085, 1534)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2hvbr"]
+size = Vector2(2028, 1478)
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_xrpy5"]
 vertices = PackedVector2Array(2022.01, 1469.92, -25.8438, 1454.07, -4.14063, 9.96094, 2023.98, 2.03125)
@@ -581,6 +586,25 @@ monitor_area = NodePath("../FreezeMonitorArea")
 
 [node name="GenshinFish" parent="Background" index="16" instance=ExtResource("16_o0pvx")]
 position = Vector2(560, 650)
+
+[node name="SnowWeatherSystem" parent="Background" index="17" node_paths=PackedStringArray("linked_area") instance=ExtResource("18_dtdro")]
+start_step = 1
+linked_area = NodePath("Area2D")
+snow_step_list = Array[int]([1, 0, 1, 2, 3, 4, 3, 2, 3, 4, 4, 3, 2, 3, 4])
+
+[node name="Area2D" type="Area2D" parent="Background/SnowWeatherSystem" index="3"]
+collision_layer = 0
+collision_mask = 61464
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Background/SnowWeatherSystem/Area2D" index="0"]
+position = Vector2(1004, 729)
+shape = SubResource("RectangleShape2D_2hvbr")
+debug_color = Color(0, 0.6, 0.701961, 0)
+
+[node name="StormSystem" parent="Background" index="18" instance=ExtResource("19_fim3m")]
+duration_time = 6.0
+freeze_duration = 10.0
+appear_list = Array[bool]([false, false, false, false, true, true, false, false, false, true, true, false, false, false, true])
 
 [node name="StageNavigationRegion" parent="." index="8"]
 navigation_polygon = SubResource("NavigationPolygon_xrpy5")

@@ -1,0 +1,18 @@
+[gd_scene load_steps=6 format=3 uid="uid://du5p7oavu5ijq"]
+
+[ext_resource type="PackedScene" uid="uid://d11w8wb6ou4nk" path="res://Scenes/UI-Components/TipButtons/ArmorTipButton.tscn" id="1_d6u1d"]
+[ext_resource type="PackedScene" uid="uid://csoffx0t8w51r" path="res://Scenes/TipUI/snow_tip_ui.tscn" id="2_68ljs"]
+[ext_resource type="Texture2D" uid="uid://bodmviuqwntjy" path="res://Assets/Images/UI/TipIcons/Others/snow_tip.png" id="3_j3v4x"]
+[ext_resource type="Texture2D" uid="uid://bpnqsnr70h23k" path="res://Assets/Images/UI/TipIcons/Others/snow_tip-hover.png" id="4_m85x7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_70vin"]
+atlas = ExtResource("3_j3v4x")
+region = Rect2(10, 9, 106, 108)
+
+[node name="SnowTipButton" instance=ExtResource("1_d6u1d")]
+open_tip_scene = ExtResource("2_68ljs")
+
+[node name="TextureButton" parent="Button" index="0"]
+texture_normal = SubResource("AtlasTexture_70vin")
+texture_pressed = SubResource("AtlasTexture_70vin")
+texture_hover = ExtResource("4_m85x7")

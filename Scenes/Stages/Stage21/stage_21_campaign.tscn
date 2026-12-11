@@ -1,17 +1,20 @@
-[gd_scene load_steps=103 format=3 uid="uid://bo8ryt42x2cio"]
+[gd_scene load_steps=110 format=3 uid="uid://bo8ryt42x2cio"]
 
 [ext_resource type="PackedScene" uid="uid://05u6aueicvo4" path="res://Scenes/Classes/stage_class.tscn" id="1_vg4nj"]
 [ext_resource type="Texture2D" uid="uid://df3w2mo1stp1p" path="res://Assets/Images/Stages/Stage21/stage21.png" id="2_fpn6g"]
 [ext_resource type="Script" path="res://Scripts/Stages/stage_21_campaign.gd" id="2_ln4v3"]
 [ext_resource type="Script" path="res://Library/EnemySummon/stage_summon_config.gd" id="2_v8xyw"]
 [ext_resource type="AudioStream" uid="uid://b40dsvim02cjc" path="res://Assets/Sounds/Music/雪域-准备1.ogg" id="3_7vxgd"]
+[ext_resource type="Texture2D" uid="uid://h6lgiw4psdt1" path="res://Assets/Images/Stages/Stage21/stage21-2.png" id="3_jtymi"]
 [ext_resource type="AudioStream" uid="uid://db38ef475siyi" path="res://Assets/Sounds/Music/雪域-战斗1.mp3" id="4_xi2wq"]
 [ext_resource type="Texture2D" uid="uid://cu8da0omcjwp8" path="res://Assets/Images/Stages/Stage21/stage21-based.png" id="6_yogf7"]
 [ext_resource type="Texture2D" uid="uid://cb7n0rp6m5v2t" path="res://Assets/Images/Stages/Flag.png" id="7_228km"]
 [ext_resource type="Texture2D" uid="uid://dwfkdmrvgyyal" path="res://Assets/Images/Stages/Stage21/stage21-based2.png" id="7_p8wro"]
 [ext_resource type="Texture2D" uid="uid://be7ey5njqh1q6" path="res://Assets/Images/Stages/Stage21/normal_tree_mask1.png" id="8_cv7f4"]
 [ext_resource type="Texture2D" uid="uid://bqwaj8r6x4mi0" path="res://Assets/Images/Stages/Stage21/normal_tree_mask2.png" id="9_xvhuf"]
+[ext_resource type="Texture2D" uid="uid://pe1sf035jhvg" path="res://Assets/Animations/StageComponents/保护点.png" id="10_78ste"]
 [ext_resource type="Texture2D" uid="uid://b63q2ekc7acyg" path="res://Assets/Images/Stages/Stage21/normal_house.png" id="10_f2kqy"]
+[ext_resource type="Script" path="res://Scripts/Stages/protection_point.gd" id="11_1cyg6"]
 [ext_resource type="Texture2D" uid="uid://cieq51m06uenr" path="res://Assets/Images/Stages/Stage21/tree_mask3.png" id="11_cfac5"]
 [ext_resource type="Texture2D" uid="uid://cii36q0x6hbmy" path="res://Assets/Images/Stages/Stage21/snow_house.png" id="12_8qqa5"]
 [ext_resource type="PackedScene" path="res://Scenes/StageComponents/wood_goat.tscn" id="12_uyw8l"]
@@ -30,16 +33,19 @@
 [ext_resource type="Texture2D" uid="uid://d4h7uga26vrgq" path="res://Assets/Images/UI/WaveButtons/wave-direction.png" id="18_q705m"]
 [ext_resource type="PackedScene" uid="uid://dijjgy2lt1p7w" path="res://Scenes/UI-Components/Stages/wave_panel.tscn" id="19_i3a73"]
 [ext_resource type="Resource" uid="uid://br62wo2g8ao8h" path="res://Library/SummonConfigs/Stage21/Campaign/path5.res" id="19_whk7j"]
+[ext_resource type="PackedScene" uid="uid://nyp0pt6n8r7t" path="res://Scenes/StageComponents/storm_system.tscn" id="20_a38ff"]
 [ext_resource type="Script" path="res://Scripts/path_config_load.gd" id="20_f8lay"]
 [ext_resource type="Resource" uid="uid://bksghv8f5w3la" path="res://Library/SummonConfigs/Stage21/Campaign/path6.res" id="20_jiy81"]
 [ext_resource type="Resource" uid="uid://g4xpy236dcce" path="res://Library/SummonConfigs/Stage21/Campaign/path7.res" id="21_0thmc"]
 [ext_resource type="Script" path="res://Scripts/path_config_save.gd" id="21_swu7r"]
 [ext_resource type="Script" path="res://Library/EnemySummon/path_summon_block.gd" id="22_1yj5l"]
+[ext_resource type="PackedScene" uid="uid://bxkgitexckkti" path="res://Scenes/StageComponents/snow_weather_system.tscn" id="22_gx532"]
 [ext_resource type="Resource" uid="uid://cmu4dorwqa08w" path="res://Library/SummonConfigs/Stage21/Campaign/path8.res" id="22_ivcs2"]
 [ext_resource type="Script" path="res://Library/EnemySummon/wave_block.gd" id="23_3new5"]
 [ext_resource type="Resource" uid="uid://bsl14bbltpv6g" path="res://Library/SummonConfigs/Stage21/Campaign/path9.res" id="23_6f46i"]
 [ext_resource type="Script" path="res://Library/EnemySummon/summon_block.gd" id="24_nuxkn"]
 [ext_resource type="Script" path="res://Library/EnemySummon/SummonTextBlock/summon_text_block.gd" id="27_s4jpb"]
+[ext_resource type="PackedScene" uid="uid://du5p7oavu5ijq" path="res://Scenes/UI-Components/TipButtons/snow_tip_button.tscn" id="36_8y1nv"]
 
 [sub_resource type="Resource" id="Resource_akd2d"]
 script = ExtResource("2_v8xyw")
@@ -52,6 +58,9 @@ hero_skill_cooling_fast = Array[float]([12.0, 14.0, 15.0, 16.0, 18.0, 20.0, 21.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bri0s"]
 size = Vector2(2000, 1100)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_axr07"]
+size = Vector2(2035, 1126)
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_migps"]
 vertices = PackedVector2Array(-7.0625, 1103.02, -13.9297, -4.96094, 1513.43, -0.0234375, 1530.09, 106.781, 1746.13, 805.453, 1737.28, 1107.97, 1685.62, 153.023, 2014.95, 561.602, 2011.09, 148.148)
@@ -329,6 +338,8 @@ wave_summon_list = Array[ExtResource("23_3new5")]([SubResource("Resource_fvwwr")
 
 [node name="Stage21Campaign" instance=ExtResource("1_vg4nj")]
 script = ExtResource("2_ln4v3")
+stage_map_image_step2 = ExtResource("3_jtymi")
+snow_tip_button_scene = ExtResource("36_8y1nv")
 stage_count = 21
 current_money = 960
 total_waves = 15
@@ -357,6 +368,11 @@ z_index = -1
 y_sort_enabled = true
 texture = ExtResource("7_p8wro")
 centered = false
+
+[node name="ProtectionPoint" type="Sprite2D" parent="Background/BasedSprite2" index="0"]
+position = Vector2(953, 991)
+texture = ExtResource("10_78ste")
+script = ExtResource("11_1cyg6")
 
 [node name="Flag" parent="Background" index="3"]
 position = Vector2(874, 1005)
@@ -390,7 +406,7 @@ texture = ExtResource("12_8qqa5")
 offset = Vector2(19, -206)
 
 [node name="TreeMask1" type="Sprite2D" parent="Background" index="10"]
-position = Vector2(213, 429)
+position = Vector2(209, 429)
 texture = ExtResource("11_cfac5")
 offset = Vector2(71, -170)
 
@@ -418,6 +434,22 @@ goat_tag = "stage21"
 
 [node name="GenshinEye" parent="Background" index="15" instance=ExtResource("18_c1qp8")]
 position = Vector2(1716, 159)
+
+[node name="StormSystem" parent="Background" index="16" instance=ExtResource("20_a38ff")]
+appear_list = Array[bool]([false, false, false, false, true, false, false, false, false, false, false, false, false, false, false])
+
+[node name="SnowWeatherSystem" parent="Background" index="17" node_paths=PackedStringArray("linked_area") instance=ExtResource("22_gx532")]
+linked_area = NodePath("MonitorArea")
+snow_step_list = Array[int]([0, 0, 0, 0, 4, 3, 2, 1, 0, 0, 0, 0, 1, 2, 3])
+
+[node name="MonitorArea" type="Area2D" parent="Background/SnowWeatherSystem" index="2"]
+collision_layer = 0
+collision_mask = 61464
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Background/SnowWeatherSystem/MonitorArea" index="0"]
+position = Vector2(1007.5, 553)
+shape = SubResource("RectangleShape2D_axr07")
+debug_color = Color(0, 0.6, 0.701961, 0)
 
 [node name="StageNavigationRegion" parent="." index="8"]
 navigation_polygon = SubResource("NavigationPolygon_migps")

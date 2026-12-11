@@ -5,6 +5,7 @@ class_name ArcherTower
 @export var shooter_list: Array[Shooter]
 
 @onready var normal_attack_timer: Timer = $NormalAttackTimer
+@onready var tower_sprite: Sprite2D = $TowerSprite
 
 var current_data: NormalTowerData
 var current_shooter_id: int = 0
@@ -91,7 +92,7 @@ func update_tower_damage():
 
 
 func update_tower_attack_speed():
-	current_data.attack_speed = current_data.attack_speed
+	current_data.attack_speed = start_data.attack_speed
 	for property_block in tower_attack_speed_buffs:
 		if property_block.operation_type == TowerBuff.OperationType.Add:
 			current_data.attack_speed += property_block.operation_data
@@ -103,4 +104,10 @@ func update_tower_attack_speed():
 func ready_to_save():
 	super()
 	start_data = origin_data
+	pass
+
+
+func update_tower_color_modulate():
+	super()
+	tower_sprite.modulate = get_tower_color_modulate()
 	pass

@@ -1,0 +1,40 @@
+[gd_scene load_steps=8 format=3 uid="uid://iyv6u3007v1o"]
+
+[ext_resource type="PackedScene" uid="uid://bjfa3t67tpsbr" path="res://Scenes/Buffs/property_buff.tscn" id="1_8j0iu"]
+[ext_resource type="Script" path="res://Scripts/Buffs/property_buff_block.gd" id="2_ylqra"]
+[ext_resource type="PackedScene" uid="uid://8ekyiq718v3c" path="res://Scenes/Buffs/BuffComponents/color_buff_component.tscn" id="3_82vpm"]
+
+[sub_resource type="Resource" id="Resource_ua2l0"]
+script = ExtResource("2_ylqra")
+property_type = 3
+operation_type = 1
+operation_data = 1.2
+
+[sub_resource type="Resource" id="Resource_byxy2"]
+script = ExtResource("2_ylqra")
+property_type = 9
+operation_type = 1
+operation_data = 0.8
+
+[sub_resource type="Resource" id="Resource_it41w"]
+script = ExtResource("2_ylqra")
+property_type = 4
+operation_type = 1
+operation_data = 1.2
+
+[sub_resource type="Resource" id="Resource_d26kt"]
+script = ExtResource("2_ylqra")
+property_type = 12
+operation_type = 1
+operation_data = 0.92
+
+[node name="SnowUnitBuffLV1" instance=ExtResource("1_8j0iu")]
+buff_blocks = Array[ExtResource("2_ylqra")]([SubResource("Resource_ua2l0"), SubResource("Resource_byxy2"), SubResource("Resource_it41w"), SubResource("Resource_d26kt")])
+buff_type = 1
+duration = 1.0
+buff_tag = "snow_buff"
+immune_groups = Array[String](["no_live", "god", "super_unit", "god", "warming", "snow"])
+
+[node name="ColorBuffComponent" parent="." index="0" node_paths=PackedStringArray("linked_buff") instance=ExtResource("3_82vpm")]
+linked_buff = NodePath("..")
+buff_color = Color(0.862745, 1, 1, 1)

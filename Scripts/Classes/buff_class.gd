@@ -75,4 +75,3 @@ func buff_condition() -> bool:
 		if unit.enemy_state == Enemy.EnemyState.DIE: return true
 	
 	return false
-	pass
