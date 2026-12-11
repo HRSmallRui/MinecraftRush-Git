@@ -1,0 +1,68 @@
+[gd_scene load_steps=9 format=3 uid="uid://cmdx0b64j5jsq"]
+
+[ext_resource type="PackedScene" uid="uid://du4s3nu3di0he" path="res://Scenes/TowerBuffs/tower_lock_buff.tscn" id="1_sg7sp"]
+[ext_resource type="Texture2D" uid="uid://ddqgkjf4hqkwm" path="res://Assets/Animations/StageComponents/Lakes/Pop/1.png" id="2_pdbvy"]
+[ext_resource type="Texture2D" uid="uid://b4pc24p1a2xf7" path="res://Assets/Animations/StageComponents/Lakes/Pop/2.png" id="3_m46kr"]
+[ext_resource type="Texture2D" uid="uid://rbod4mupa2y6" path="res://Assets/Animations/StageComponents/Lakes/Pop/3.png" id="4_txtc0"]
+[ext_resource type="Texture2D" uid="uid://bwl8sfa6ltkub" path="res://Assets/Animations/StageComponents/Lakes/Pop/4.png" id="5_cnnob"]
+[ext_resource type="Texture2D" uid="uid://b4suedr63w8b4" path="res://Assets/Animations/StageComponents/Lakes/Pop/5.png" id="6_4cysv"]
+[ext_resource type="Texture2D" uid="uid://dqdrc2e80mptv" path="res://Assets/Animations/StageComponents/Lakes/Pop/6.png" id="7_4espw"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ck8u8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_pdbvy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_m46kr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_txtc0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_cnnob")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_4cysv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_4espw")
+}],
+"loop": true,
+"name": &"default",
+"speed": 12.0
+}]
+
+[node name="FreezeLockBuff" instance=ExtResource("1_sg7sp")]
+immune_groups = Array[StringName]([&"red_stone", &"warming", &"snow"])
+buff_tag = "freeze_lock"
+
+[node name="LakePop" type="AnimatedSprite2D" parent="." index="1"]
+z_index = 1
+position = Vector2(0, 50)
+scale = Vector2(1.17836, 1.17836)
+sprite_frames = SubResource("SpriteFrames_ck8u8")
+autoplay = "default"
+frame_progress = 0.64501
+speed_scale = 1.4
+offset = Vector2(0, -101.099)
+
+[node name="LakePop2" type="AnimatedSprite2D" parent="." index="2"]
+z_index = 1
+position = Vector2(39, 81)
+scale = Vector2(1.17836, 1.17836)
+sprite_frames = SubResource("SpriteFrames_ck8u8")
+autoplay = "default"
+frame_progress = 0.64501
+offset = Vector2(0, -101.099)
+
+[node name="LakePop3" type="AnimatedSprite2D" parent="." index="3"]
+z_index = 1
+position = Vector2(-27, 87)
+scale = Vector2(1.17836, 1.17836)
+sprite_frames = SubResource("SpriteFrames_ck8u8")
+autoplay = "default"
+frame_progress = 0.64501
+speed_scale = 0.8
+offset = Vector2(0, -101.099)

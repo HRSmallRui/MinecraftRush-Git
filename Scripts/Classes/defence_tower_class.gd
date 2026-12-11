@@ -58,6 +58,7 @@ var tower_damage_buffs: Array[TowerPropertyBuffBlock]
 var tower_range_buffs: Array[TowerPropertyBuffBlock]
 var tower_attack_speed_buffs: Array[TowerPropertyBuffBlock]
 var origin_tower_range: int
+var tower_buff_tag_list: Array[String]
 
 
 func _enter_tree() -> void:

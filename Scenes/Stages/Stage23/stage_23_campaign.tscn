@@ -1,4 +1,4 @@
-[gd_scene load_steps=104 format=3 uid="uid://cf71n577ipiqq"]
+[gd_scene load_steps=105 format=3 uid="uid://cf71n577ipiqq"]
 
 [ext_resource type="PackedScene" uid="uid://05u6aueicvo4" path="res://Scenes/Classes/stage_class.tscn" id="1_jncis"]
 [ext_resource type="Texture2D" uid="uid://c271i7ehsqnyx" path="res://Assets/Images/Stages/Stage23/stage23.png" id="2_f4xbx"]
@@ -29,6 +29,7 @@
 [ext_resource type="Resource" uid="uid://dnb0ywa18xixy" path="res://Library/SummonConfigs/wave_15_template.res" id="20_qs0rm"]
 [ext_resource type="Resource" uid="uid://d304oxagftwdh" path="res://Library/SummonConfigs/Stage23/Campaign/path3.res" id="21_00hsh"]
 [ext_resource type="Script" path="res://Scripts/summon_count_porcess.gd" id="21_o68ne"]
+[ext_resource type="PackedScene" uid="uid://nyp0pt6n8r7t" path="res://Scenes/StageComponents/storm_system.tscn" id="22_jl5cj"]
 [ext_resource type="Resource" uid="uid://be67w3cvv1314" path="res://Library/SummonConfigs/Stage23/Campaign/path4.res" id="22_m01l8"]
 [ext_resource type="Resource" uid="uid://dboh4kuvafwis" path="res://Library/SummonConfigs/Stage23/Campaign/path5.res" id="23_x31x5"]
 [ext_resource type="Resource" uid="uid://cbyoayro7jdwk" path="res://Library/SummonConfigs/Stage23/Campaign/path6.res" id="24_tmy4q"]
@@ -480,6 +481,11 @@ scale = Vector2(0.336249, 0.336249)
 
 [node name="Weiss" parent="Background" index="19" instance=ExtResource("20_g1lqc")]
 position = Vector2(2118, 865)
+
+[node name="StormSystem" parent="Background" index="20" instance=ExtResource("22_jl5cj")]
+duration_time = 6.0
+freeze_duration = 10.0
+appear_list = Array[bool]([false, false, false, false, false, false, false, false, false, false, false, false, false, false, false])
 
 [node name="StageNavigationRegion" parent="." index="8"]
 navigation_polygon = SubResource("NavigationPolygon_en4yx")

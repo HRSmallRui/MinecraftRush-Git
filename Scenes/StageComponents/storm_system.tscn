@@ -1,7 +1,8 @@
-[gd_scene load_steps=7 format=3 uid="uid://nyp0pt6n8r7t"]
+[gd_scene load_steps=8 format=3 uid="uid://nyp0pt6n8r7t"]
 
 [ext_resource type="Texture2D" uid="uid://cf1l02gihcik1" path="res://Assets/Images/Stages/Stage10/sandstorm.png" id="1_ltucy"]
 [ext_resource type="Script" path="res://Scripts/StageComponents/storm_system.gd" id="1_ukdc6"]
+[ext_resource type="PackedScene" uid="uid://cmdx0b64j5jsq" path="res://Scenes/TowerBuffs/freeze_lock_buff.tscn" id="2_kltro"]
 [ext_resource type="AudioStream" uid="uid://dbikem7afghcm" path="res://Assets/Sounds/FXs/Stages/SnowChapter/snow_storm.ogg" id="3_qxm6d"]
 
 [sub_resource type="Animation" id="Animation_5spqt"]
@@ -43,6 +44,10 @@ _data = {
 
 [node name="StormSystem" type="Node2D"]
 script = ExtResource("1_ukdc6")
+tower_lock_buff_scene = ExtResource("2_kltro")
+waiting_time = 5.0
+duration_time = 5.0
+freeze_duration = 8.0
 
 [node name="StormLayer" type="CanvasLayer" parent="."]
 
