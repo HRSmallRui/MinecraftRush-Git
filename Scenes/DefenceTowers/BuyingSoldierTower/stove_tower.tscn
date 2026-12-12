@@ -44,21 +44,10 @@ step = 0.1
 tracks/0/type = "bezier"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("FireLight:scale:x")
+tracks/0/path = NodePath("Fire/FireLight:scale:y")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"handle_modes": PackedInt32Array(0, 0),
-"points": PackedFloat32Array(1, 0, 0, 0, 0, 0.8, 0, 0, 0, 0),
-"times": PackedFloat32Array(0, 0.6)
-}
-tracks/1/type = "bezier"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("FireLight:scale:y")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
 "handle_modes": PackedInt32Array(0, 0),
 "points": PackedFloat32Array(1, 0, 0, 0, 0, 0.8, 0, 0, 0, 0),
 "times": PackedFloat32Array(0, 0.6)
@@ -69,21 +58,10 @@ length = 0.001
 tracks/0/type = "bezier"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("FireLight:scale:x")
+tracks/0/path = NodePath("Fire/FireLight:scale:y")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"handle_modes": PackedInt32Array(0),
-"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0),
-"times": PackedFloat32Array(0)
-}
-tracks/1/type = "bezier"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("FireLight:scale:y")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
 "handle_modes": PackedInt32Array(0),
 "points": PackedFloat32Array(1, -0.25, 0, 0.25, 0),
 "times": PackedFloat32Array(0)
@@ -124,6 +102,8 @@ fill_to = Vector2(0.5, 0)
 script = ExtResource("2_brgsf")
 skill2_range_list = Array[int]([480, 540, 600])
 warming_buff_scene = ExtResource("3_j2vnk")
+fire_particle_amount_list = Array[int]([8, 12, 16, 20])
+fire_scale_list = Array[float]([1.0, 1.3, 1.5, 1.6])
 tower_intro = "添加柴火，火炉可以驱散严寒，也可以扩大解冻范围"
 tower_type = 5
 tower_name = "烈焰火炉"
@@ -209,11 +189,13 @@ texture = ExtResource("11_rdgck")
 position = Vector2(0, -29)
 texture = ExtResource("4_cmas8")
 
-[node name="FireLight" type="Sprite2D" parent="TowerSprite" index="0"]
-position = Vector2(0, 28)
+[node name="Fire" type="Node2D" parent="TowerSprite" index="0"]
+position = Vector2(0, 19)
+
+[node name="FireLight" type="Sprite2D" parent="TowerSprite/Fire" index="0"]
 texture = SubResource("GradientTexture2D_r6esd")
 
-[node name="DarkTimeLight" parent="TowerSprite/FireLight" index="0" instance=ExtResource("13_kyegt")]
+[node name="DarkTimeLight" parent="TowerSprite/Fire/FireLight" index="0" instance=ExtResource("13_kyegt")]
 scale = Vector2(1.39042, 1.39042)
 color = Color(1, 1, 0.572549, 1)
 
