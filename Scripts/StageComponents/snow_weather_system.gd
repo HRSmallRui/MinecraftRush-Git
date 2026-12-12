@@ -102,17 +102,25 @@ func on_new_wave_comming(wave_count: int):
 
 func _on_timer_timeout() -> void:
 	if current_step > SnowStep.None:
-		var buff_scene: PackedScene = snow_unit_buff_scene_list[current_step-1]
-		var tower_buff_scene: PackedScene = snow_tower_buff_scene_list[current_step-1]
 		var unit_damage: int = snow_damage_list[current_step-1]
 		for body in linked_area.get_overlapping_bodies():
 			var ally: Ally = body.owner
-			var freeze_buff: PropertyBuff = buff_scene.instantiate()
+			var delta_level: int = current_step
+			if ally.ally_buff_tags.has("SnowWarming"):
+				delta_level = current_step - ally.ally_buff_tags["SnowWarming"]
+				if delta_level <= 0: continue
+			var freeze_buff_scene: PackedScene = snow_unit_buff_scene_list[delta_level-1]
+			var freeze_buff: PropertyBuff = freeze_buff_scene.instantiate()
 			ally.buffs.add_child(freeze_buff)
 			if !freeze_buff.buff_condition():
 				ally.take_damage(unit_damage,DataProcess.DamageType.TrueDamage,0,false,null,false,false,false)
 		for tower: DefenceTower in Stage.instance.towers.get_children():
-			var buff: TowerBuff = tower_buff_scene.instantiate()
+			var delta_level: int = current_step
+			if tower.tower_buff_tag_level_list.has("SnowWarming"):
+				delta_level = current_step - tower.tower_buff_tag_level_list["SnowWarming"]
+				if delta_level <= 0: continue
+			var buff_scene: PackedScene = snow_tower_buff_scene_list[delta_level-1]
+			var buff: TowerBuff = buff_scene.instantiate()
 			tower.tower_buffs.add_child(buff)
 	pass # Replace with function body.
 
