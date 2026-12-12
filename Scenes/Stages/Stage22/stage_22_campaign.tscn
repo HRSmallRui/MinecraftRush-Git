@@ -1,15 +1,20 @@
-[gd_scene load_steps=122 format=3 uid="uid://bx4jsj6q7uyrg"]
+[gd_scene load_steps=128 format=3 uid="uid://bx4jsj6q7uyrg"]
 
 [ext_resource type="PackedScene" uid="uid://05u6aueicvo4" path="res://Scenes/Classes/stage_class.tscn" id="1_ak4mg"]
 [ext_resource type="Texture2D" uid="uid://drlcxlsdu6ds6" path="res://Assets/Images/Stages/Stage22/stage22.png" id="2_8l36q"]
 [ext_resource type="Script" path="res://Scripts/Stages/stage_22_campaign.gd" id="2_fdh50"]
+[ext_resource type="Texture2D" uid="uid://2q2mynu0kvy1" path="res://Assets/Images/Stages/Stage22/stage22-2.png" id="3_5a08c"]
 [ext_resource type="Script" path="res://Library/EnemySummon/stage_summon_config.gd" id="3_snpt8"]
 [ext_resource type="AudioStream" uid="uid://b40dsvim02cjc" path="res://Assets/Sounds/Music/雪域-准备1.ogg" id="4_7im6h"]
+[ext_resource type="Texture2D" uid="uid://c47blhf43fyqe" path="res://Assets/Images/Stages/Stage22/stage22-3.png" id="4_het8g"]
 [ext_resource type="Texture2D" uid="uid://bwj8tnj6b34vp" path="res://Assets/Images/Stages/Stage22/stage22-based.png" id="4_hwb3x"]
 [ext_resource type="Texture2D" uid="uid://pe1sf035jhvg" path="res://Assets/Animations/StageComponents/保护点.png" id="5_a7f31"]
+[ext_resource type="Shader" path="res://Assets/Shaders/hue_color.gdshader" id="5_c1nk4"]
 [ext_resource type="AudioStream" uid="uid://db38ef475siyi" path="res://Assets/Sounds/Music/雪域-战斗1.mp3" id="5_x3hny"]
 [ext_resource type="Script" path="res://Scripts/Stages/protection_point.gd" id="6_7jbym"]
+[ext_resource type="Texture2D" uid="uid://cdsje18xm8t37" path="res://Assets/Images/Effects/光矛.png" id="6_leej5"]
 [ext_resource type="Texture2D" uid="uid://cb7n0rp6m5v2t" path="res://Assets/Images/Stages/Flag.png" id="7_0nkn8"]
+[ext_resource type="AudioStream" uid="uid://bt0dr8e2jdhri" path="res://Assets/Sounds/FXs/Heroes/Mike/迈克风刃.wav" id="7_38gsf"]
 [ext_resource type="Texture2D" uid="uid://ccvx6tustg32g" path="res://Assets/Images/Stages/Stage22/path_mask1.png" id="9_rm7ul"]
 [ext_resource type="Texture2D" uid="uid://byjj8c0bnbi1v" path="res://Assets/Images/Stages/Stage22/path_mask2.png" id="10_4km27"]
 [ext_resource type="Texture2D" uid="uid://bixses8fdjc5a" path="res://Assets/Images/Stages/Stage22/tree_snow.png" id="11_y7vd4"]
@@ -48,6 +53,10 @@
 [ext_resource type="Texture2D" uid="uid://d4h7uga26vrgq" path="res://Assets/Images/UI/WaveButtons/wave-direction.png" id="34_dearu"]
 [ext_resource type="Script" path="res://Library/EnemySummon/SummonTextBlock/summon_text_block.gd" id="35_em81x"]
 [ext_resource type="PackedScene" uid="uid://dijjgy2lt1p7w" path="res://Scenes/UI-Components/Stages/wave_panel.tscn" id="37_7w26y"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_b0jom"]
+shader = ExtResource("5_c1nk4")
+shader_parameter/hue_shift = 0.35
 
 [sub_resource type="Resource" id="Resource_a4v4k"]
 script = ExtResource("3_snpt8")
@@ -382,8 +391,26 @@ wave_summon_text_list = Array[ExtResource("35_em81x")]([])
 script = ExtResource("34_5l7b8")
 wave_summon_text_list = Array[ExtResource("35_em81x")]([])
 
-[node name="Stage22Campaign" instance=ExtResource("1_ak4mg")]
+[node name="Stage22Campaign" node_paths=PackedStringArray("left_tree_mask_group", "left_path_mask", "left_linked_enemy_path_group", "left_path_collision_shape", "left_linked_firerain_random_region", "left_slash_marker_group", "left_hide_tower_group", "right_tree_mask_group", "right_path_mask", "right_linked_enemy_path_group", "right_path_collision_shape", "right_linked_firerain_random_region", "right_slash_marker_group", "right_hide_tower_group") instance=ExtResource("1_ak4mg")]
 script = ExtResource("2_fdh50")
+stage_image_step2 = ExtResource("3_5a08c")
+stage_image_step3 = ExtResource("4_het8g")
+slash_shader_material = SubResource("ShaderMaterial_b0jom")
+slash_texture = ExtResource("6_leej5")
+left_tree_mask_group = [NodePath("Background/HideTreeGroup1/TreeSnow3"), NodePath("Background/HideTreeGroup1/TreeSnow2"), NodePath("Background/HideTreeGroup1/TreeSnow")]
+left_path_mask = NodePath("Background/BasedSprite/PathMask1")
+left_linked_enemy_path_group = [NodePath("Enemies/EnemyPath13"), NodePath("Enemies/EnemyPath14"), NodePath("Enemies/EnemyPath15")]
+left_path_collision_shape = NodePath("PathArea/CollisionPolygon2D2")
+left_linked_firerain_random_region = NodePath("FirerainRandomRegions/FirerainRandomRegion2")
+left_slash_marker_group = NodePath("Background/LeftMarkerGroup")
+left_hide_tower_group = [NodePath("Towers/DefenceTowerBasedHide1"), NodePath("Towers/DefenceTowerBasedHide2")]
+right_tree_mask_group = [NodePath("Background/HideTreeGroup2/TreeSnow2"), NodePath("Background/HideTreeGroup2/TreeSnow")]
+right_path_mask = NodePath("Background/BasedSprite/PathMask2")
+right_linked_enemy_path_group = [NodePath("Enemies/EnemyPath16"), NodePath("Enemies/EnemyPath17"), NodePath("Enemies/EnemyPath18")]
+right_path_collision_shape = NodePath("PathArea/CollisionPolygon2D3")
+right_linked_firerain_random_region = NodePath("FirerainRandomRegions/FirerainRandomRegion3")
+right_slash_marker_group = NodePath("Background/RightMarkerGroup")
+right_hide_tower_group = [NodePath("Towers/DefenceTowerBasedHide3"), NodePath("Towers/DefenceTowerBasedHide4"), NodePath("Towers/DefenceTowerBasedHide5")]
 stage_count = 22
 current_money = 1100
 total_waves = 15
@@ -393,6 +420,12 @@ stage_summon_config = SubResource("Resource_a4v4k")
 [node name="CollisionShape2D" parent="StageCamera" index="0"]
 position = Vector2(1000, 725)
 shape = SubResource("RectangleShape2D_t6g6p")
+
+[node name="SlashAudio" type="AudioStreamPlayer" parent="AudioManager" index="21"]
+stream = ExtResource("7_38gsf")
+volume_db = -8.0
+max_polyphony = 20
+bus = &"Sound"
 
 [node name="PreparationMusic" parent="Musics" index="0"]
 stream = ExtResource("4_7im6h")
@@ -573,7 +606,7 @@ shape = SubResource("RectangleShape2D_fjtce")
 debug_color = Color(0, 0.6, 0.701961, 0)
 
 [node name="IceMeshroom" parent="Background" index="13" node_paths=PackedStringArray("monitor_area") instance=ExtResource("15_6xyk1")]
-position = Vector2(281, 746)
+position = Vector2(254, 858)
 monitor_area = NodePath("../FreezeMonitorArea")
 
 [node name="IceMeshroom2" parent="Background" index="14" node_paths=PackedStringArray("monitor_area") instance=ExtResource("15_6xyk1")]
@@ -605,6 +638,46 @@ debug_color = Color(0, 0.6, 0.701961, 0)
 duration_time = 6.0
 freeze_duration = 10.0
 appear_list = Array[bool]([false, false, false, false, true, true, false, false, false, true, true, false, false, false, true])
+
+[node name="LeftMarkerGroup" type="Node2D" parent="Background" index="19"]
+
+[node name="Marker2D" type="Marker2D" parent="Background/LeftMarkerGroup" index="0"]
+position = Vector2(40, 370)
+
+[node name="Marker2D2" type="Marker2D" parent="Background/LeftMarkerGroup" index="1"]
+position = Vector2(127, 482)
+
+[node name="Marker2D3" type="Marker2D" parent="Background/LeftMarkerGroup" index="2"]
+position = Vector2(211, 576)
+
+[node name="Marker2D4" type="Marker2D" parent="Background/LeftMarkerGroup" index="3"]
+position = Vector2(361, 690)
+
+[node name="Marker2D5" type="Marker2D" parent="Background/LeftMarkerGroup" index="4"]
+position = Vector2(476, 781)
+
+[node name="Marker2D6" type="Marker2D" parent="Background/LeftMarkerGroup" index="5"]
+position = Vector2(551, 871)
+
+[node name="RightMarkerGroup" type="Node2D" parent="Background" index="20"]
+
+[node name="Marker2D" type="Marker2D" parent="Background/RightMarkerGroup" index="0"]
+position = Vector2(1959, 809)
+
+[node name="Marker2D2" type="Marker2D" parent="Background/RightMarkerGroup" index="1"]
+position = Vector2(1821, 706)
+
+[node name="Marker2D3" type="Marker2D" parent="Background/RightMarkerGroup" index="2"]
+position = Vector2(1672, 777)
+
+[node name="Marker2D4" type="Marker2D" parent="Background/RightMarkerGroup" index="3"]
+position = Vector2(1572, 896)
+
+[node name="Marker2D5" type="Marker2D" parent="Background/RightMarkerGroup" index="4"]
+position = Vector2(1472, 1001)
+
+[node name="Marker2D6" type="Marker2D" parent="Background/RightMarkerGroup" index="5"]
+position = Vector2(1399, 1036)
 
 [node name="StageNavigationRegion" parent="." index="8"]
 navigation_polygon = SubResource("NavigationPolygon_xrpy5")
@@ -751,11 +824,11 @@ position = Vector2(882, 801)
 based_skin = 6
 
 [node name="DefenceTowerBased5" parent="Towers" index="3" instance=ExtResource("14_frg35")]
-position = Vector2(682, 709)
+position = Vector2(665, 689)
 based_skin = 6
 
 [node name="DefenceTowerBased6" parent="Towers" index="4" instance=ExtResource("14_frg35")]
-position = Vector2(1188, 749)
+position = Vector2(1171, 739)
 based_skin = 6
 
 [node name="DefenceTowerBased7" parent="Towers" index="5" instance=ExtResource("14_frg35")]
@@ -986,12 +1059,10 @@ offset_bottom = 1010.0
 polygon = PackedVector2Array(459, 0, 455, 73, 447, 152, 451, 209, 470, 319, 502, 419, 545, 506, 588, 573, 650, 624, 775, 703, 894, 744, 967, 790, 937, 836, 850, 866, 729, 887, 577, 909, 486, 928, 410, 983, 350, 1071, 306, 1185, 289, 1300, 328, 1397, 346, 1452, 473, 1457, 439, 1374, 400, 1264, 412, 1198, 453, 1114, 512, 1059, 583, 1019, 669, 1002, 753, 991, 849, 983, 936, 956, 1000, 920, 1078, 851, 1125, 877, 1178, 943, 1248, 1027, 1288, 1115, 1336, 1217, 1348, 1309, 1327, 1453, 1450, 1454, 1455, 1345, 1433, 1217, 1407, 1117, 1353, 978, 1270, 867, 1191, 805, 1032, 702, 855, 606, 791, 580, 821, 552, 904, 516, 1068, 493, 1226, 497, 1333, 497, 1427, 487, 1519, 455, 1612, 403, 1690, 327, 1746, 263, 1800, 233, 1866, 195, 1947, 155, 2005, 147, 2002, 49, 1908, 62, 1790, 109, 1702, 158, 1602, 264, 1529, 337, 1432, 364, 1309, 384, 1138, 381, 969, 392, 861, 411, 766, 461, 699, 526, 653, 493, 599, 373, 566, 232, 560, 131, 555, -1)
 
 [node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="PathArea" index="1"]
-visible = false
 polygon = PackedVector2Array(-7, 346, 20, 364, 102, 387, 162, 416, 216, 474, 258, 560, 314, 641, 407, 663, 480, 684, 537, 713, 568, 751, 601, 808, 602, 865, 600, 901, 615, 919, 421, 978, 441, 944, 486, 888, 490, 836, 469, 800, 343, 765, 261, 733, 203, 682, 144, 589, 97, 519, 39, 476, -7, 447)
 disabled = true
 
 [node name="CollisionPolygon2D3" type="CollisionPolygon2D" parent="PathArea" index="2"]
-visible = false
 polygon = PackedVector2Array(2009, 829, 1967, 774, 1898, 707, 1811, 681, 1723, 683, 1637, 718, 1561, 796, 1524, 862, 1461, 936, 1358, 1006, 1402, 1128, 1432, 1095, 1520, 1033, 1603, 950, 1667, 846, 1702, 803, 1779, 786, 1834, 796, 1866, 829, 1919, 843, 1933, 881, 1966, 910, 2003, 935)
 disabled = true
 
