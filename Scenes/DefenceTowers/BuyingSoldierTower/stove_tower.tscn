@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=3 uid="uid://ce73cb4m405yu"]
+[gd_scene load_steps=26 format=3 uid="uid://ce73cb4m405yu"]
 
 [ext_resource type="PackedScene" uid="uid://bt1fb5p0tpyur" path="res://Scenes/DefenceTowers/BuyingSoldierTower/buying_soldier_tower.tscn" id="1_opd26"]
 [ext_resource type="Script" path="res://Scripts/DefenceTowers/BuyingSoldierTower/stove_tower.gd" id="2_brgsf"]
@@ -6,7 +6,6 @@
 [ext_resource type="PackedScene" uid="uid://bjvhx8rtevsmt" path="res://Scenes/Buffs/TowerBuffs/warming_buff.tscn" id="3_j2vnk"]
 [ext_resource type="Texture2D" uid="uid://co20pwq3cnqqu" path="res://Assets/Images/DefenceTowers/Specials/BuyingButtons/Stove/Stove.png" id="4_cmas8"]
 [ext_resource type="PackedScene" uid="uid://cjpn07gcbekr1" path="res://Scenes/DefenceTowers/tower_skill_button.tscn" id="4_hdsi5"]
-[ext_resource type="Texture2D" uid="uid://blcnf6cull4f1" path="res://Assets/Images/DefenceTowers/Specials/BuyingButtons/Stove/FireLight.png" id="5_282kg"]
 [ext_resource type="Texture2D" uid="uid://bp1bdd88wmyvo" path="res://Assets/Images/DefenceTowers/Specials/UIs/Stove/添柴.png" id="5_xbg0b"]
 [ext_resource type="Texture2D" uid="uid://cltmmvwbpxkwb" path="res://Assets/Images/DefenceTowers/Specials/UIs/Stove/添柴select.png" id="6_xa88m"]
 [ext_resource type="Texture2D" uid="uid://hveelheqf32s" path="res://Assets/Images/DefenceTowers/Specials/UIs/Stove/添柴disabled.png" id="7_tmgb3"]
@@ -26,6 +25,16 @@ region = Rect2(6, 6, 85, 85)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_n3ykp"]
 radius = 73.9444
+
+[sub_resource type="Gradient" id="Gradient_f1gx8"]
+offsets = PackedFloat32Array(0.672326, 1)
+colors = PackedColorArray(1, 1, 0, 0.501961, 1, 1, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_r6esd"]
+gradient = SubResource("Gradient_f1gx8")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
 
 [sub_resource type="Animation" id="Animation_n5dxv"]
 resource_name = "loop"
@@ -85,6 +94,31 @@ _data = {
 "RESET": SubResource("Animation_uifxv"),
 "loop": SubResource("Animation_n5dxv")
 }
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_8wj41"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(40, 2, 1)
+angle_min = -60.0
+angle_max = 60.0
+initial_velocity_min = -20.0
+initial_velocity_max = 20.0
+gravity = Vector3(0, -40, 0)
+linear_accel_min = -10.0
+linear_accel_max = 30.0
+scale_min = 0.05
+scale_max = 0.1
+
+[sub_resource type="Gradient" id="Gradient_rwcpe"]
+offsets = PackedFloat32Array(0.441426, 1)
+colors = PackedColorArray(1, 1, 0.368627, 1, 1, 0.588235, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_tx2ai"]
+gradient = SubResource("Gradient_rwcpe")
+width = 56
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
 
 [node name="StoveTower" instance=ExtResource("1_opd26")]
 script = ExtResource("2_brgsf")
@@ -177,7 +211,7 @@ texture = ExtResource("4_cmas8")
 
 [node name="FireLight" type="Sprite2D" parent="TowerSprite" index="0"]
 position = Vector2(0, 28)
-texture = ExtResource("5_282kg")
+texture = SubResource("GradientTexture2D_r6esd")
 
 [node name="DarkTimeLight" parent="TowerSprite/FireLight" index="0" instance=ExtResource("13_kyegt")]
 scale = Vector2(1.39042, 1.39042)
@@ -188,6 +222,13 @@ libraries = {
 "": SubResource("AnimationLibrary_x6a11")
 }
 autoplay = "loop"
+
+[node name="FireParticle" type="GPUParticles2D" parent="TowerSprite" index="2"]
+light_mask = 2
+position = Vector2(0, 18)
+process_material = SubResource("ParticleProcessMaterial_8wj41")
+texture = SubResource("GradientTexture2D_tx2ai")
+lifetime = 1.5
 
 [node name="ShotTimer" type="Timer" parent="." index="12"]
 wait_time = 0.2
