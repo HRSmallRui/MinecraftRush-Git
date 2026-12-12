@@ -24,12 +24,6 @@ func tower_skill_level_up(skill_id: int, skill_level: int):
 	pass
 
 
-func update_tower_range():
-	super()
-	tower_buff_area.scale = tower_buff_area.scale
-	pass
-
-
 func _on_shot_timer_timeout() -> void:
 	for area in tower_buff_area.get_overlapping_areas():
 		var tower: DefenceTower = area.owner
@@ -40,3 +34,9 @@ func _on_shot_timer_timeout() -> void:
 		warming_buff.buff_level = current_warming_level
 		ally.buffs.add_child(warming_buff)
 	pass # Replace with function body.
+
+
+func _process(delta: float) -> void:
+	super(delta)
+	tower_buff_area.scale = tower_area.scale
+	pass
