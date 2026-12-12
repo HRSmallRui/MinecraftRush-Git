@@ -1,0 +1,26 @@
+[gd_scene load_steps=3 format=3 uid="uid://ce73cb4m405yu"]
+
+[ext_resource type="PackedScene" uid="uid://bt1fb5p0tpyur" path="res://Scenes/DefenceTowers/BuyingSoldierTower/buying_soldier_tower.tscn" id="1_opd26"]
+[ext_resource type="Script" path="res://Scripts/DefenceTowers/BuyingSoldierTower/stove_tower.gd" id="2_brgsf"]
+
+[node name="StoveTower" instance=ExtResource("1_opd26")]
+script = ExtResource("2_brgsf")
+tower_intro = "添加柴火，火炉可以驱散严寒，也可以扩大解冻范围"
+tower_type = 5
+tower_name = "烈焰火炉"
+start_tower_range = 360
+
+[node name="Sprite2D" parent="TowerUI/TowerRange" index="0"]
+visible = true
+
+[node name="RangeSprite" parent="TowerUI/UpgradeRange" index="0"]
+visible = true
+
+[node name="FlagButton" parent="TowerUI/Circle" index="1"]
+visible = false
+
+[node name="TowerArea" parent="." index="6"]
+scale = Vector2(3.6, 3.6)
+
+[node name="Sprite2D" parent="TowerArea" index="1"]
+visible = false
