@@ -1,14 +1,106 @@
-[gd_scene load_steps=3 format=3 uid="uid://ce73cb4m405yu"]
+[gd_scene load_steps=22 format=3 uid="uid://ce73cb4m405yu"]
 
 [ext_resource type="PackedScene" uid="uid://bt1fb5p0tpyur" path="res://Scenes/DefenceTowers/BuyingSoldierTower/buying_soldier_tower.tscn" id="1_opd26"]
 [ext_resource type="Script" path="res://Scripts/DefenceTowers/BuyingSoldierTower/stove_tower.gd" id="2_brgsf"]
+[ext_resource type="Texture2D" uid="uid://b1h5ql1rw3v3n" path="res://Assets/Images/UI/InformationBar/Towers/Others/熔炉.png" id="3_66a8p"]
+[ext_resource type="PackedScene" uid="uid://bjvhx8rtevsmt" path="res://Scenes/Buffs/TowerBuffs/warming_buff.tscn" id="3_j2vnk"]
+[ext_resource type="Texture2D" uid="uid://co20pwq3cnqqu" path="res://Assets/Images/DefenceTowers/Specials/BuyingButtons/Stove/Stove.png" id="4_cmas8"]
+[ext_resource type="PackedScene" uid="uid://cjpn07gcbekr1" path="res://Scenes/DefenceTowers/tower_skill_button.tscn" id="4_hdsi5"]
+[ext_resource type="Texture2D" uid="uid://blcnf6cull4f1" path="res://Assets/Images/DefenceTowers/Specials/BuyingButtons/Stove/FireLight.png" id="5_282kg"]
+[ext_resource type="Texture2D" uid="uid://bp1bdd88wmyvo" path="res://Assets/Images/DefenceTowers/Specials/UIs/Stove/添柴.png" id="5_xbg0b"]
+[ext_resource type="Texture2D" uid="uid://cltmmvwbpxkwb" path="res://Assets/Images/DefenceTowers/Specials/UIs/Stove/添柴select.png" id="6_xa88m"]
+[ext_resource type="Texture2D" uid="uid://hveelheqf32s" path="res://Assets/Images/DefenceTowers/Specials/UIs/Stove/添柴disabled.png" id="7_tmgb3"]
+[ext_resource type="Texture2D" uid="uid://yhlnkxpk6j53" path="res://Assets/Images/DefenceTowers/Specials/UIs/Stove/暖源扩散.png" id="8_pu0pb"]
+[ext_resource type="Texture2D" uid="uid://b4u746l8dxvtj" path="res://Assets/Images/DefenceTowers/Specials/UIs/Stove/暖源扩散select.png" id="9_16ruu"]
+[ext_resource type="Texture2D" uid="uid://db8wnei1mjw62" path="res://Assets/Images/DefenceTowers/Specials/UIs/Stove/暖源扩散disabled.png" id="10_qy3h4"]
+[ext_resource type="Texture2D" uid="uid://fg1y0i3ubnh4" path="res://Assets/Images/DefenceTowers/UI/集结范围.png" id="11_rdgck"]
+[ext_resource type="PackedScene" uid="uid://bncdwxly6r5v1" path="res://Scenes/StageComponents/dark_time_light.tscn" id="13_kyegt"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_shxcg"]
+atlas = ExtResource("5_xbg0b")
+region = Rect2(6, 6, 85, 85)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c0fn4"]
+atlas = ExtResource("8_pu0pb")
+region = Rect2(6, 6, 85, 85)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_n3ykp"]
+radius = 73.9444
+
+[sub_resource type="Animation" id="Animation_n5dxv"]
+resource_name = "loop"
+length = 0.6
+loop_mode = 2
+step = 0.1
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FireLight:scale:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(1, 0, 0, 0, 0, 0.8, 0, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.6)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("FireLight:scale:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(1, 0, 0, 0, 0, 0.8, 0, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.6)
+}
+
+[sub_resource type="Animation" id="Animation_uifxv"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FireLight:scale:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("FireLight:scale:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_x6a11"]
+_data = {
+"RESET": SubResource("Animation_uifxv"),
+"loop": SubResource("Animation_n5dxv")
+}
 
 [node name="StoveTower" instance=ExtResource("1_opd26")]
 script = ExtResource("2_brgsf")
+skill2_range_list = Array[int]([480, 540, 600])
+warming_buff_scene = ExtResource("3_j2vnk")
 tower_intro = "添加柴火，火炉可以驱散严寒，也可以扩大解冻范围"
 tower_type = 5
 tower_name = "烈焰火炉"
+tower_texture = ExtResource("3_66a8p")
+tower_id = 2
+tower_level = 4
 start_tower_range = 360
+tower_skill_levels = Array[int]([0, 0])
+
+[node name="TowerButton" parent="." index="2"]
+offset_top = -70.0
 
 [node name="Sprite2D" parent="TowerUI/TowerRange" index="0"]
 visible = true
@@ -16,11 +108,89 @@ visible = true
 [node name="RangeSprite" parent="TowerUI/UpgradeRange" index="0"]
 visible = true
 
+[node name="Circle" parent="TowerUI" index="4"]
+position = Vector2(0, -26)
+
 [node name="FlagButton" parent="TowerUI/Circle" index="1"]
 visible = false
 
+[node name="TowerSkillButton" parent="TowerUI/Circle" index="2" node_paths=PackedStringArray("linked_tower") instance=ExtResource("4_hdsi5")]
+offset_top = -142.499
+offset_bottom = -57.4994
+texture_normal = SubResource("AtlasTexture_shxcg")
+texture_pressed = SubResource("AtlasTexture_shxcg")
+texture_hover = ExtResource("6_xa88m")
+texture_disabled = ExtResource("7_tmgb3")
+linked_tower = NodePath("../../..")
+skill_name = "添柴"
+skill_prices = Array[int]([100, 100, 120])
+skill_intro = PackedStringArray("火炉可以抵御 2 级雪天效果。", "火炉可以抵御 3 级雪天效果。", "火炉可以抵御 4 级雪天效果。")
+skill_words = "星星之火，可以燎原"
+
+[node name="TowerSkillButton2" parent="TowerUI/Circle" index="3" node_paths=PackedStringArray("linked_tower") instance=ExtResource("4_hdsi5")]
+offset_left = 54.9994
+offset_top = -142.5
+offset_right = 139.999
+offset_bottom = -57.5002
+texture_normal = SubResource("AtlasTexture_c0fn4")
+texture_pressed = SubResource("AtlasTexture_c0fn4")
+texture_hover = ExtResource("9_16ruu")
+texture_disabled = ExtResource("10_qy3h4")
+linked_tower = NodePath("../../..")
+skill_name = "暖源扩散"
+skill_id = 1
+skill_prices = Array[int]([150, 80, 80])
+skill_intro = PackedStringArray("额外提高烈焰火炉的作用范围。", "额外提高烈焰火炉的作用范围。", "大幅提高烈焰火炉的作用范围到最大化。")
+skill_words = "进来暖暖身体吧"
+show_upgrade_range = true
+upgrade_range_list = Array[int]([480, 540, 600])
+
 [node name="TowerArea" parent="." index="6"]
 scale = Vector2(3.6, 3.6)
+collision_layer = 0
+collision_mask = 61464
+input_pickable = false
 
 [node name="Sprite2D" parent="TowerArea" index="1"]
 visible = false
+
+[node name="TowerBuffArea" type="Area2D" parent="." index="7"]
+z_index = 100
+scale = Vector2(3.6, 3.6)
+collision_layer = 0
+collision_mask = 1024
+input_pickable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TowerBuffArea" index="0"]
+scale = Vector2(1, 0.7)
+shape = SubResource("CircleShape2D_n3ykp")
+debug_color = Color(0, 0.6, 0.701961, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="TowerBuffArea" index="1"]
+visible = false
+scale = Vector2(0.383358, 0.268351)
+texture = ExtResource("11_rdgck")
+
+[node name="TowerSprite" type="Sprite2D" parent="." index="11"]
+position = Vector2(0, -29)
+texture = ExtResource("4_cmas8")
+
+[node name="FireLight" type="Sprite2D" parent="TowerSprite" index="0"]
+position = Vector2(0, 28)
+texture = ExtResource("5_282kg")
+
+[node name="DarkTimeLight" parent="TowerSprite/FireLight" index="0" instance=ExtResource("13_kyegt")]
+scale = Vector2(1.39042, 1.39042)
+color = Color(1, 1, 0.572549, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="TowerSprite" index="1"]
+libraries = {
+"": SubResource("AnimationLibrary_x6a11")
+}
+autoplay = "loop"
+
+[node name="ShotTimer" type="Timer" parent="." index="12"]
+wait_time = 0.2
+autostart = true
+
+[connection signal="timeout" from="ShotTimer" to="." method="_on_shot_timer_timeout"]
