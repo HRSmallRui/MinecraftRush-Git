@@ -6,6 +6,10 @@ extends Shooter
 @onready var power_shoot_audio: AudioStreamPlayer = $PowerShootAudio
 @onready var smoke_particle: GPUParticles2D = $SmokeParticle
 @onready var fire_particle: GPUParticles2D = $FireParticle
+@onready var tower_ignore_area: Area2D = $"../../TowerIgnoreArea"
+
+var locked_enemy: Enemy
+var locked_position: Vector2
 
 
 func anim_offset():
@@ -23,15 +27,16 @@ func shoot_audio_play():
 
 
 func frame_condition():
-	super()
 	if animation == "shoot_back" or animation == "shoot_front":
 		if frame == 39:
 			reloading_audio.play()
-		if frame == summon_frame+1:
+		if frame == summon_frame:
 			var summon_pos: Vector2 = front_flip.global_position if flip_h else front_no_flip.global_position
 			EffectManager.instance.play_explosion_effect(summon_pos,Vector2.ONE*0.2,Color.WHITE,1)
 			smoke_process(summon_pos)
 			fire_process(summon_pos)
+			shoot_audio_play()
+			summon_bullet(summon_pos,locked_position)
 	if animation == "skill1_shoot" and frame == 42:
 		power_shoot_audio.play()
 	pass
@@ -50,3 +55,34 @@ func fire_process(summon_pos: Vector2, amount: int = 50):
 	fire_particle.amount = amount
 	fire_particle.emitting = true
 	pass
+
+
+func _process(delta: float) -> void:
+	super(delta)
+	if locked_enemy != null:
+		locked_position = locked_enemy.hurt_box.global_position
+		flip_h = locked_enemy.position.x < tower.position.x
+	pass
+
+
+func shoot():
+	var target_list: Array[Node2D] = get_target_list()
+	for body in target_list:
+		var enemy: Enemy = body.owner
+		if enemy == null: continue
+		if locked_enemy == null:
+			locked_enemy = enemy
+		else:
+			locked_enemy = enemy if enemy.current_data.health > locked_enemy.current_data.health else locked_enemy
+	if locked_enemy == null: return
+	play("shoot_front")
+	pass
+
+
+func get_target_list() -> Array[Node2D]:
+	var target_list: Array[Node2D]
+	for body in tower.tower_area.get_overlapping_bodies():
+		target_list.append(body)
+	for body in tower_ignore_area.get_overlapping_bodies():
+		target_list.erase(body)
+	return target_list

@@ -1,4 +1,4 @@
-[gd_scene load_steps=240 format=3 uid="uid://sqpd7n8ymqke"]
+[gd_scene load_steps=241 format=3 uid="uid://sqpd7n8ymqke"]
 
 [ext_resource type="PackedScene" uid="uid://dtyu2t5hq40nc" path="res://Scenes/DefenceTowers/ArcherTowers/archer_tower.tscn" id="1_lvpiq"]
 [ext_resource type="Script" path="res://Scripts/DefenceTowers/ArcherTowers/hating_spiner.gd" id="2_fh3qo"]
@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://tk87u6n88edp" path="res://Assets/Images/DefenceTowers/UI/射程范围spiner.png" id="3_1e7qy"]
 [ext_resource type="Texture2D" uid="uid://hld1nqe0nafy" path="res://Assets/Images/UI/InformationBar/Towers/Archers/hating_spiner.png" id="3_i4w7s"]
 [ext_resource type="Texture2D" uid="uid://bvyi4yfrmw3ps" path="res://Assets/Images/DefenceTowers/Archers/Towers/厌国狙击塔.png" id="6_60e8f"]
+[ext_resource type="PackedScene" uid="uid://cjpn07gcbekr1" path="res://Scenes/DefenceTowers/tower_skill_button.tscn" id="6_a3rn5"]
 [ext_resource type="Texture2D" uid="uid://dpmyfff5qiwo0" path="res://Assets/Images/DefenceTowers/Archers/Towers/厌国狙击塔front.png" id="7_xcuvn"]
 [ext_resource type="Texture2D" uid="uid://4bgbpqdntumk" path="res://Assets/Animations/Flags/HatingFlag/flow_00.png" id="8_6x4v1"]
 [ext_resource type="Texture2D" uid="uid://b0l8ctuov2jvp" path="res://Assets/Animations/Flags/HatingFlag/flow_01.png" id="9_4imbg"]
@@ -1264,10 +1265,43 @@ scale = Vector2(0.862861, 0.604002)
 texture = ExtResource("3_1e7qy")
 
 [node name="Circle" parent="TowerUI" index="5"]
-position = Vector2(0, -53)
+position = Vector2(0, -81)
 
 [node name="SellButton" parent="TowerUI/Circle" index="0"]
 visible = false
+
+[node name="TowerSkillButton" parent="TowerUI/Circle" index="1" node_paths=PackedStringArray("linked_tower") instance=ExtResource("6_a3rn5")]
+offset_top = -94.9994
+offset_bottom = -9.99937
+linked_tower = NodePath("../../..")
+skill_name = "反器材弹头"
+skill_prices = Array[int]([300, 200, 200])
+skill_intro = PackedStringArray("对一名敌人发动致命射击，立即处决一名敌人，若目标为小BOSS，则改为对其造成基于其20%最大生命值的真实伤害。", "对一名敌人发动致命射击，立即处决一名敌人，若目标为小BOSS，则改为对其造成基于其35%最大生命值的真实伤害。", "对一名敌人发动致命射击，立即处决一名敌人，若目标为小BOSS，则改为对其造成基于其50%最大生命值的真实伤害。")
+skill_words = "Sift Heads！"
+
+[node name="TowerSkillButton2" parent="TowerUI/Circle" index="2" node_paths=PackedStringArray("linked_tower") instance=ExtResource("6_a3rn5")]
+offset_left = -41.2506
+offset_top = -142.5
+offset_right = 43.7494
+offset_bottom = -57.4998
+linked_tower = NodePath("../../..")
+skill_name = "超导反应"
+skill_id = 1
+skill_prices = Array[int]([250])
+skill_intro = PackedStringArray("厌国狙击塔伤害附带50%穿甲，并在雪天状态下攻击敌人可以触发超导反应，对一定范围内的所有敌人额外造成一次范围伤害。")
+skill_words = "这是哪个超导反应？"
+
+[node name="TowerSkillButton3" parent="TowerUI/Circle" index="3" node_paths=PackedStringArray("linked_tower") instance=ExtResource("6_a3rn5")]
+offset_left = 57.4996
+offset_top = -95.0003
+offset_right = 142.5
+offset_bottom = -10.0003
+linked_tower = NodePath("../../..")
+skill_name = "上吧图加林"
+skill_id = 2
+skill_prices = Array[int]([180, 125, 125])
+skill_intro = PackedStringArray("盲区内存在敌人时召唤1只猎犬进行拦截，持续存在最多4秒，猎犬拥有较低生命值与攻击力，猎犬存在时每0.2秒为周围友军恢复4点生命。", "盲区内存在敌人时召唤1只猎犬进行拦截，持续存在最多6秒，猎犬拥有较低生命值与攻击力，猎犬存在时每0.2秒为周围友军恢复4点生命。", "盲区内存在敌人时召唤1只猎犬进行拦截，持续存在最多8秒，猎犬拥有较低生命值与攻击力，猎犬存在时每0.2秒为周围友军恢复4点生命。")
+skill_words = "跑的过猎犬吗"
 
 [node name="TowerIgnoreArea" type="Area2D" parent="." index="7"]
 z_index = 100
