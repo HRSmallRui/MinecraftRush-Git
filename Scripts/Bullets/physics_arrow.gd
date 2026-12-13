@@ -5,7 +5,6 @@ class_name ShooterBullet
 @onready var tail: Line2D = $Tail
 
 func after_attack_process(unit: Node2D):
-	super(unit)
 	if unit == null: return
 	if unit is Enemy:
 		var show_text: String

@@ -1,4 +1,4 @@
-[gd_scene load_steps=254 format=3 uid="uid://sqpd7n8ymqke"]
+[gd_scene load_steps=265 format=3 uid="uid://sqpd7n8ymqke"]
 
 [ext_resource type="PackedScene" uid="uid://dtyu2t5hq40nc" path="res://Scenes/DefenceTowers/ArcherTowers/archer_tower.tscn" id="1_lvpiq"]
 [ext_resource type="Script" path="res://Scripts/DefenceTowers/ArcherTowers/hating_spiner.gd" id="2_fh3qo"]
@@ -240,6 +240,17 @@
 [ext_resource type="AudioStream" uid="uid://csp7midodxa5s" path="res://Assets/Sounds/FXs/DefenceTowers/HatingSniper/巴雷特射击.ogg" id="227_licog"]
 [ext_resource type="Texture2D" uid="uid://oov3qeqnyjho" path="res://Assets/Images/Effects/smoke_particle.png" id="228_t2e4e"]
 [ext_resource type="PackedScene" uid="uid://cu3v0k3da8ybj" path="res://Scenes/Bullets/hating_sniper_bullet.tscn" id="234_3aq73"]
+[ext_resource type="PackedScene" uid="uid://bhsiqa2yvf1j2" path="res://Scenes/Bullets/hating_sniper_power_bullet.tscn" id="234_vg8m3"]
+[ext_resource type="Script" path="res://Scripts/Datas/float_saver.gd" id="235_gx6cu"]
+[ext_resource type="Resource" uid="uid://ctv72nqc0ucv8" path="res://Library/TowerConfigs/ArcherTowers/HatingSniper/super_rate_lv1.tres" id="236_62y83"]
+[ext_resource type="Resource" uid="uid://cxa78j0fginrl" path="res://Library/TowerConfigs/ArcherTowers/HatingSniper/super_rate_lv2.tres" id="237_rrw84"]
+[ext_resource type="Resource" uid="uid://dy23nagdircrh" path="res://Library/TowerConfigs/ArcherTowers/HatingSniper/super_rate_lv3.tres" id="238_p4yy0"]
+[ext_resource type="Resource" uid="uid://beg44ovm6r8fm" path="res://Library/TowerConfigs/ArcherTowers/HatingSniper/mini_boss_rate_lv1.tres" id="239_106gp"]
+[ext_resource type="Resource" uid="uid://dec1fkohgrho2" path="res://Library/TowerConfigs/ArcherTowers/HatingSniper/mini_boss_rate_lv2.tres" id="240_v4hcm"]
+[ext_resource type="Resource" uid="uid://cvosnddirxvow" path="res://Library/TowerConfigs/ArcherTowers/HatingSniper/mini_boss_rate_lv3.tres" id="241_vrc6c"]
+[ext_resource type="Resource" uid="uid://bhunkuun3f548" path="res://Library/TowerConfigs/ArcherTowers/HatingSniper/boss_rate_lv1.tres" id="242_okaf8"]
+[ext_resource type="Resource" uid="uid://drlbiqea53stt" path="res://Library/TowerConfigs/ArcherTowers/HatingSniper/boss_rate_lv2.tres" id="243_5qep3"]
+[ext_resource type="Resource" uid="uid://higcbeq6ypty" path="res://Library/TowerConfigs/ArcherTowers/HatingSniper/boss_rate_lv3.tres" id="244_liyiy"]
 
 [sub_resource type="Resource" id="Resource_uv1di"]
 script = ExtResource("2_yfjfy")
@@ -1365,10 +1376,15 @@ script = ExtResource("48_pexxa")
 position = Vector2(21.25, -75)
 scale = Vector2(1, 1)
 sprite_frames = SubResource("SpriteFrames_pknko")
-animation = &"shoot_front"
+animation = &"skill1_shoot"
 autoplay = "idle_front"
-frame = 21
+frame = 69
+offset = Vector2(-2, -10)
 script = ExtResource("223_5o034")
+skill1_bullet_scene = ExtResource("234_vg8m3")
+super_percentage_list = Array[ExtResource("235_gx6cu")]([ExtResource("236_62y83"), ExtResource("237_rrw84"), ExtResource("238_p4yy0")])
+miniboss_percentage_list = Array[ExtResource("235_gx6cu")]([ExtResource("239_106gp"), ExtResource("240_v4hcm"), ExtResource("241_vrc6c")])
+boss_percentage_list = Array[ExtResource("235_gx6cu")]([ExtResource("242_okaf8"), ExtResource("243_5qep3"), ExtResource("244_liyiy")])
 tower = NodePath("../..")
 summon_frame = 22
 arrow_scene = ExtResource("234_3aq73")
@@ -1420,6 +1436,16 @@ texture = SubResource("GradientTexture2D_3vx4j")
 lifetime = 0.25
 one_shot = true
 explosiveness = 1.0
+
+[node name="Skill1Timer" type="Timer" parent="TowerSprite/HatingSnippingShooter" index="10"]
+wait_time = 22.0
+one_shot = true
+
+[node name="PowerShootMarker" type="Marker2D" parent="TowerSprite/HatingSnippingShooter" index="11"]
+position = Vector2(32.5, 1.25)
+
+[node name="PowerShootMarkerFlip" type="Marker2D" parent="TowerSprite/HatingSnippingShooter" index="12"]
+position = Vector2(-50, 1.25)
 
 [node name="FrontSprite" type="Sprite2D" parent="TowerSprite" index="2"]
 position = Vector2(12.5, -56.25)

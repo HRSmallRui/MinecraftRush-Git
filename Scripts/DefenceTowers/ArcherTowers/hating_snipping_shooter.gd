@@ -1,5 +1,11 @@
 extends Shooter
 
+@export_group("Skill1")
+@export var skill1_bullet_scene: PackedScene
+@export var super_percentage_list: Array[FloatSaver]
+@export var miniboss_percentage_list: Array[FloatSaver]
+@export var boss_percentage_list: Array[FloatSaver]
+
 @onready var shoot_audio: AudioStreamPlayer = $ShootAudio
 @onready var reloading_audio: AudioStreamPlayer = $ReloadingAudio
 @onready var power_gun_aduio: AudioStreamPlayer = $PowerGunAduio
@@ -7,6 +13,9 @@ extends Shooter
 @onready var smoke_particle: GPUParticles2D = $SmokeParticle
 @onready var fire_particle: GPUParticles2D = $FireParticle
 @onready var tower_ignore_area: Area2D = $"../../TowerIgnoreArea"
+@onready var skill_1_timer: Timer = $Skill1Timer
+@onready var power_shoot_marker: Marker2D = $PowerShootMarker
+@onready var power_shoot_marker_flip: Marker2D = $PowerShootMarkerFlip
 
 var locked_enemy: Enemy
 var locked_position: Vector2
@@ -43,13 +52,22 @@ func frame_condition():
 			summon_bullet(summon_pos,locked_position)
 	if animation == "skill1_shoot" and frame == 42:
 		power_shoot_audio.play()
+		var summon_pos: Vector2 = power_shoot_marker_flip.global_position if flip_h else power_shoot_marker.global_position
+		EffectManager.instance.play_explosion_effect(summon_pos,Vector2.ONE*0.2,Color.WHITE,1)
+		smoke_process(summon_pos,0.5)
+		fire_process(summon_pos,100)
+		var bullet: Bullet = summon_bullet(summon_pos,locked_position,skill1_bullet_scene)
+		bullet.damage = 0
+		bullet.special_skill_level = tower.tower_skill_levels[0]
+	if animation == "skill1_shoot" and frame == 69:
+		power_gun_aduio.play()
 	pass
 
 
-func smoke_process(summon_pos: Vector2):
+func smoke_process(summon_pos: Vector2, waiting_time: float = 1):
 	smoke_particle.global_position = summon_pos
 	smoke_particle.emitting = true
-	await get_tree().create_timer(1,false).timeout
+	await get_tree().create_timer(waiting_time,false).timeout
 	smoke_particle.emitting = false
 	pass
 
@@ -71,15 +89,31 @@ func _process(delta: float) -> void:
 
 func shoot():
 	var target_list: Array[Node2D] = get_target_list()
-	for body in target_list:
-		var enemy: Enemy = body.owner
-		if enemy == null: continue
-		if locked_enemy == null:
-			locked_enemy = enemy
-		else:
-			locked_enemy = enemy if enemy.current_data.health > locked_enemy.current_data.health else locked_enemy
-	if locked_enemy == null: return
-	play("shoot_front")
+	
+	if skill_1_timer.is_stopped() and tower.tower_skill_levels[0] > 0:
+		for body in target_list:
+			var enemy: Enemy = body.owner
+			if enemy == null: continue
+			if locked_enemy == null:
+				locked_enemy = enemy
+			else:
+				if locked_enemy.enemy_type == Enemy.EnemyType.Boss and enemy.enemy_type < Enemy.EnemyType.Boss: locked_enemy = enemy
+				else:
+					locked_enemy = enemy if enemy.current_data.health > locked_enemy.current_data.health else locked_enemy
+		if locked_enemy == null: return
+		play("skill1_shoot")
+		skill_1_timer.start()
+		power_gun_aduio.play()
+	else:
+		for body in target_list:
+			var enemy: Enemy = body.owner
+			if enemy == null: continue
+			if locked_enemy == null:
+				locked_enemy = enemy
+			else:
+				locked_enemy = enemy if enemy.current_data.health > locked_enemy.current_data.health else locked_enemy
+		if locked_enemy == null: return
+		play("shoot_front")
 	pass
 
 
