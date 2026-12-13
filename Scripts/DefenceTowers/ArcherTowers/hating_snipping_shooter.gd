@@ -5,6 +5,9 @@ extends Shooter
 @export var super_percentage_list: Array[FloatSaver]
 @export var miniboss_percentage_list: Array[FloatSaver]
 @export var boss_percentage_list: Array[FloatSaver]
+@export_group("Skill2")
+@export var snow_lightning_rate_list: Array[FloatSaver]
+@export var broken_rate: float
 
 @onready var shoot_audio: AudioStreamPlayer = $ShootAudio
 @onready var reloading_audio: AudioStreamPlayer = $ReloadingAudio
@@ -49,7 +52,10 @@ func frame_condition():
 			smoke_process(summon_pos)
 			fire_process(summon_pos)
 			shoot_audio_play()
-			summon_bullet(summon_pos,locked_position)
+			var bullet: Bullet = summon_bullet(summon_pos,locked_position)
+			if tower.tower_skill_levels[1] > 0:
+				bullet.broken_rate = broken_rate
+				bullet.special_skill_level = 1
 	if animation == "skill1_shoot" and frame == 42:
 		power_shoot_audio.play()
 		var summon_pos: Vector2 = power_shoot_marker_flip.global_position if flip_h else power_shoot_marker.global_position

@@ -1,4 +1,4 @@
-[gd_scene load_steps=265 format=3 uid="uid://sqpd7n8ymqke"]
+[gd_scene load_steps=269 format=3 uid="uid://sqpd7n8ymqke"]
 
 [ext_resource type="PackedScene" uid="uid://dtyu2t5hq40nc" path="res://Scenes/DefenceTowers/ArcherTowers/archer_tower.tscn" id="1_lvpiq"]
 [ext_resource type="Script" path="res://Scripts/DefenceTowers/ArcherTowers/hating_spiner.gd" id="2_fh3qo"]
@@ -242,15 +242,19 @@
 [ext_resource type="PackedScene" uid="uid://cu3v0k3da8ybj" path="res://Scenes/Bullets/hating_sniper_bullet.tscn" id="234_3aq73"]
 [ext_resource type="PackedScene" uid="uid://bhsiqa2yvf1j2" path="res://Scenes/Bullets/hating_sniper_power_bullet.tscn" id="234_vg8m3"]
 [ext_resource type="Script" path="res://Scripts/Datas/float_saver.gd" id="235_gx6cu"]
-[ext_resource type="Resource" uid="uid://ctv72nqc0ucv8" path="res://Library/TowerConfigs/ArcherTowers/HatingSniper/super_rate_lv1.tres" id="236_62y83"]
-[ext_resource type="Resource" uid="uid://cxa78j0fginrl" path="res://Library/TowerConfigs/ArcherTowers/HatingSniper/super_rate_lv2.tres" id="237_rrw84"]
-[ext_resource type="Resource" uid="uid://dy23nagdircrh" path="res://Library/TowerConfigs/ArcherTowers/HatingSniper/super_rate_lv3.tres" id="238_p4yy0"]
-[ext_resource type="Resource" uid="uid://beg44ovm6r8fm" path="res://Library/TowerConfigs/ArcherTowers/HatingSniper/mini_boss_rate_lv1.tres" id="239_106gp"]
-[ext_resource type="Resource" uid="uid://dec1fkohgrho2" path="res://Library/TowerConfigs/ArcherTowers/HatingSniper/mini_boss_rate_lv2.tres" id="240_v4hcm"]
-[ext_resource type="Resource" uid="uid://cvosnddirxvow" path="res://Library/TowerConfigs/ArcherTowers/HatingSniper/mini_boss_rate_lv3.tres" id="241_vrc6c"]
-[ext_resource type="Resource" uid="uid://bhunkuun3f548" path="res://Library/TowerConfigs/ArcherTowers/HatingSniper/boss_rate_lv1.tres" id="242_okaf8"]
-[ext_resource type="Resource" uid="uid://drlbiqea53stt" path="res://Library/TowerConfigs/ArcherTowers/HatingSniper/boss_rate_lv2.tres" id="243_5qep3"]
-[ext_resource type="Resource" uid="uid://higcbeq6ypty" path="res://Library/TowerConfigs/ArcherTowers/HatingSniper/boss_rate_lv3.tres" id="244_liyiy"]
+[ext_resource type="Resource" path="res://Library/TowerConfigs/ArcherTowers/HatingSniper/Skill1/super_rate_lv1.tres" id="236_62y83"]
+[ext_resource type="Resource" path="res://Library/TowerConfigs/ArcherTowers/HatingSniper/Skill1/super_rate_lv2.tres" id="237_rrw84"]
+[ext_resource type="Resource" path="res://Library/TowerConfigs/ArcherTowers/HatingSniper/Skill1/super_rate_lv3.tres" id="238_p4yy0"]
+[ext_resource type="Resource" path="res://Library/TowerConfigs/ArcherTowers/HatingSniper/Skill1/mini_boss_rate_lv1.tres" id="239_106gp"]
+[ext_resource type="Resource" path="res://Library/TowerConfigs/ArcherTowers/HatingSniper/Skill1/mini_boss_rate_lv2.tres" id="240_v4hcm"]
+[ext_resource type="Resource" path="res://Library/TowerConfigs/ArcherTowers/HatingSniper/Skill1/mini_boss_rate_lv3.tres" id="241_vrc6c"]
+[ext_resource type="Resource" path="res://Library/TowerConfigs/ArcherTowers/HatingSniper/Skill1/boss_rate_lv1.tres" id="242_okaf8"]
+[ext_resource type="Resource" path="res://Library/TowerConfigs/ArcherTowers/HatingSniper/Skill1/boss_rate_lv2.tres" id="243_5qep3"]
+[ext_resource type="Resource" path="res://Library/TowerConfigs/ArcherTowers/HatingSniper/Skill1/boss_rate_lv3.tres" id="244_liyiy"]
+[ext_resource type="Resource" uid="uid://bj5ojkftv6rwt" path="res://Library/TowerConfigs/ArcherTowers/HatingSniper/Skill2/snow_rate_lv1.tres" id="245_h753p"]
+[ext_resource type="Resource" uid="uid://fp2tn8vefe3m" path="res://Library/TowerConfigs/ArcherTowers/HatingSniper/Skill2/snow_rate_lv2.tres" id="246_o8ctv"]
+[ext_resource type="Resource" uid="uid://imb6rco73xt7" path="res://Library/TowerConfigs/ArcherTowers/HatingSniper/Skill2/snow_rate_lv3.tres" id="247_g72hk"]
+[ext_resource type="Resource" uid="uid://1vnvx3rimd5l" path="res://Library/TowerConfigs/ArcherTowers/HatingSniper/Skill2/snow_rate_lv4.tres" id="248_pe42m"]
 
 [sub_resource type="Resource" id="Resource_uv1di"]
 script = ExtResource("2_yfjfy")
@@ -1374,7 +1378,6 @@ script = ExtResource("48_pexxa")
 
 [node name="HatingSnippingShooter" type="AnimatedSprite2D" parent="TowerSprite" index="1" node_paths=PackedStringArray("tower")]
 position = Vector2(21.25, -75)
-scale = Vector2(1, 1)
 sprite_frames = SubResource("SpriteFrames_pknko")
 animation = &"skill1_shoot"
 autoplay = "idle_front"
@@ -1385,6 +1388,8 @@ skill1_bullet_scene = ExtResource("234_vg8m3")
 super_percentage_list = Array[ExtResource("235_gx6cu")]([ExtResource("236_62y83"), ExtResource("237_rrw84"), ExtResource("238_p4yy0")])
 miniboss_percentage_list = Array[ExtResource("235_gx6cu")]([ExtResource("239_106gp"), ExtResource("240_v4hcm"), ExtResource("241_vrc6c")])
 boss_percentage_list = Array[ExtResource("235_gx6cu")]([ExtResource("242_okaf8"), ExtResource("243_5qep3"), ExtResource("244_liyiy")])
+snow_lightning_rate_list = Array[ExtResource("235_gx6cu")]([ExtResource("245_h753p"), ExtResource("246_o8ctv"), ExtResource("247_g72hk"), ExtResource("248_pe42m")])
+broken_rate = 0.5
 tower = NodePath("../..")
 summon_frame = 22
 arrow_scene = ExtResource("234_3aq73")
