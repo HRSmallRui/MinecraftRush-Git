@@ -1,4 +1,4 @@
-[gd_scene load_steps=130 format=3 uid="uid://bx4jsj6q7uyrg"]
+[gd_scene load_steps=132 format=3 uid="uid://bx4jsj6q7uyrg"]
 
 [ext_resource type="PackedScene" uid="uid://05u6aueicvo4" path="res://Scenes/Classes/stage_class.tscn" id="1_ak4mg"]
 [ext_resource type="Texture2D" uid="uid://drlcxlsdu6ds6" path="res://Assets/Images/Stages/Stage22/stage22.png" id="2_8l36q"]
@@ -43,6 +43,7 @@
 [ext_resource type="Resource" uid="uid://ck8u2wn0bn1eo" path="res://Library/SummonConfigs/Stage22/Campaign/path11.res" id="24_3r0e4"]
 [ext_resource type="Resource" uid="uid://dhiottel86o8e" path="res://Library/SummonConfigs/Stage22/Campaign/path12.res" id="25_bpko4"]
 [ext_resource type="Resource" uid="uid://b1hcosswqlm48" path="res://Library/SummonConfigs/Stage22/Campaign/path13.res" id="26_jqwue"]
+[ext_resource type="PackedScene" uid="uid://umnhag6lgovh" path="res://Scenes/Enemies/enemy_60.tscn" id="27_cyeqj"]
 [ext_resource type="Resource" uid="uid://qluth17dwaob" path="res://Library/SummonConfigs/Stage22/Campaign/path14.res" id="27_ndv0t"]
 [ext_resource type="Resource" uid="uid://bbtdw15etkfcl" path="res://Library/SummonConfigs/Stage22/Campaign/path15.res" id="28_pjg7m"]
 [ext_resource type="Resource" uid="uid://sklq8sop4sh4" path="res://Library/SummonConfigs/Stage22/Campaign/path16.res" id="29_6qod8"]
@@ -51,10 +52,11 @@
 [ext_resource type="PackedScene" uid="uid://4j747edyffkd" path="res://Scenes/UI-Components/Stages/wave_button.tscn" id="33_qjc1h"]
 [ext_resource type="Script" path="res://Library/EnemySummon/wave_summon_text.gd" id="34_5l7b8"]
 [ext_resource type="Texture2D" uid="uid://d4h7uga26vrgq" path="res://Assets/Images/UI/WaveButtons/wave-direction.png" id="34_dearu"]
+[ext_resource type="PackedScene" uid="uid://dhhgbbpdrxc6r" path="res://Scenes/Enemies/enemy_64.tscn" id="34_kp2ov"]
 [ext_resource type="Script" path="res://Library/EnemySummon/SummonTextBlock/summon_text_block.gd" id="35_em81x"]
 [ext_resource type="PackedScene" uid="uid://dijjgy2lt1p7w" path="res://Scenes/UI-Components/Stages/wave_panel.tscn" id="37_7w26y"]
 [ext_resource type="PackedScene" uid="uid://ce73cb4m405yu" path="res://Scenes/DefenceTowers/BuyingSoldierTower/stove_tower.tscn" id="45_t6i8j"]
-[ext_resource type="PackedScene" uid="uid://dpa736ybhqliw" path="res://Scenes/DefenceTowers/ArcherTowers/hating_sniper.tscn" id="46_5mrx2"]
+[ext_resource type="PackedScene" uid="uid://sqpd7n8ymqke" path="res://Scenes/DefenceTowers/ArcherTowers/hating_sniper.tscn" id="46_5mrx2"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_b0jom"]
 shader = ExtResource("5_c1nk4")
@@ -705,17 +707,29 @@ curve = SubResource("Curve2D_dg5o7")
 script = ExtResource("13_k3fx3")
 path_summon_config = ExtResource("14_tsj01")
 
+[node name="Enemy60" parent="Enemies/EnemyPath" index="0" instance=ExtResource("27_cyeqj")]
+position = Vector2(504, -37)
+rotation = 1.5571
+
 [node name="EnemyPath2" type="Path2D" parent="Enemies" index="1"]
 y_sort_enabled = true
 curve = SubResource("Curve2D_w58sq")
 script = ExtResource("13_k3fx3")
 path_summon_config = ExtResource("15_p8umk")
 
+[node name="Enemy60" parent="Enemies/EnemyPath2" index="0" instance=ExtResource("27_cyeqj")]
+position = Vector2(549, -42)
+rotation = 1.57804
+
 [node name="EnemyPath3" type="Path2D" parent="Enemies" index="2"]
 y_sort_enabled = true
 curve = SubResource("Curve2D_u8cp7")
 script = ExtResource("13_k3fx3")
 path_summon_config = ExtResource("16_6gng5")
+
+[node name="Enemy60" parent="Enemies/EnemyPath3" index="0" instance=ExtResource("27_cyeqj")]
+position = Vector2(458, -42)
+rotation = 1.51643
 
 [node name="EnemyPath4" type="Path2D" parent="Enemies" index="3"]
 y_sort_enabled = true
@@ -741,17 +755,33 @@ curve = SubResource("Curve2D_nlae1")
 script = ExtResource("13_k3fx3")
 path_summon_config = ExtResource("20_f6qch")
 
+[node name="Enemy60" parent="Enemies/EnemyPath7" index="0" instance=ExtResource("27_cyeqj")]
+position = Vector2(2121, 109)
+rotation = -3.09925
+
+[node name="Enemy64" parent="Enemies/EnemyPath7" index="1" instance=ExtResource("34_kp2ov")]
+position = Vector2(2121, 109)
+rotation = -3.09925
+
 [node name="EnemyPath8" type="Path2D" parent="Enemies" index="7"]
 y_sort_enabled = true
 curve = SubResource("Curve2D_l3g60")
 script = ExtResource("13_k3fx3")
 path_summon_config = ExtResource("21_ndkkq")
 
+[node name="Enemy60" parent="Enemies/EnemyPath8" index="0" instance=ExtResource("27_cyeqj")]
+position = Vector2(2119, 64)
+rotation = -3.11596
+
 [node name="EnemyPath9" type="Path2D" parent="Enemies" index="8"]
 y_sort_enabled = true
 curve = SubResource("Curve2D_fwvgu")
 script = ExtResource("13_k3fx3")
 path_summon_config = ExtResource("22_gy63e")
+
+[node name="Enemy60" parent="Enemies/EnemyPath9" index="0" instance=ExtResource("27_cyeqj")]
+position = Vector2(2123, 144)
+rotation = -3.0996
 
 [node name="EnemyPath10" type="Path2D" parent="Enemies" index="9"]
 y_sort_enabled = true

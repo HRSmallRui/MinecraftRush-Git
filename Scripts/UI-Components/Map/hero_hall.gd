@@ -229,7 +229,7 @@ func _on_select_button_pressed() -> void:
 	select_button.button_title = "已选择"
 	Map.instance.current_sav.select_hero_id = current_check
 	Global.sav_game_sav(Map.instance.current_sav)
-	Map.instance.update_hero_hall()
+	#Map.instance.update_hero_hall()
 	$AnimationPlayer.play("change")
 	pass # Replace with function body.
 

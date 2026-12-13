@@ -13,11 +13,17 @@ var current_sav: GameSaver
 
 func _ready() -> void:
 	current_sav = Map.instance.current_sav
+	Map.instance.update_select_hero.connect(update_select_hero)
 	hero_head_sprite.texture = hero_head_tex_list[current_sav.select_hero_id]
 	update_hero_sav()
 	update_unlock_hero()
 	tip_icon.visible = current_sav.new_hero_unlock
 	Global.sav_game_sav(current_sav)
+	pass
+
+
+func update_select_hero(select_id:int):
+	hero_head_sprite.texture = hero_head_tex_list[select_id]
 	pass
 
 
