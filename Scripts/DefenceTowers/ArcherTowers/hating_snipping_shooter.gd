@@ -63,7 +63,7 @@ func frame_condition():
 		smoke_process(summon_pos,0.5)
 		fire_process(summon_pos,100)
 		var bullet: Bullet = summon_bullet(summon_pos,locked_position,skill1_bullet_scene)
-		bullet.damage = 0
+		bullet.damage *= 1.5
 		bullet.special_skill_level = tower.tower_skill_levels[0]
 	if animation == "skill1_shoot" and frame == 69:
 		power_gun_aduio.play()

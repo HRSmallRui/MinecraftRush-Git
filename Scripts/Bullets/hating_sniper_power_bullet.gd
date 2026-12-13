@@ -17,6 +17,7 @@ func after_attack_process(unit: Node2D):
 func enemy_take_damage(enemy: Enemy):
 	if enemy.enemy_type == Enemy.EnemyType.Boss:
 		percentage_rate = boss_percentage_list[special_skill_level-1].saving_float_value
+		normal_damaged = true
 	elif enemy.enemy_type == Enemy.EnemyType.MiniBoss:
 		percentage_rate = miniboss_percentage_list[special_skill_level-1].saving_float_value
 	elif enemy.enemy_type == Enemy.EnemyType.Super:

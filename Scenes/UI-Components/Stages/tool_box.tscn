@@ -1,4 +1,4 @@
-[gd_scene load_steps=56 format=3 uid="uid://cdijrqwndmk4c"]
+[gd_scene load_steps=57 format=3 uid="uid://cdijrqwndmk4c"]
 
 [ext_resource type="Texture2D" uid="uid://cbhpncqm7akka" path="res://Assets/Images/UI/ToolBoxImages/Crafting_Table_JE4_BE3.png" id="1_6h0is"]
 [ext_resource type="Script" path="res://Scripts/UI-Components/Stages/tool_box.gd" id="1_6njv5"]
@@ -22,6 +22,7 @@
 [ext_resource type="Texture2D" uid="uid://bphx3v5hlhysp" path="res://Assets/Images/UI/ToolBoxImages/Archers/Archer-Redstone.png" id="13_vncld"]
 [ext_resource type="Texture2D" uid="uid://dkhx0btjgntjs" path="res://Assets/Images/UI/ToolBoxImages/Barracks/Barrack-LV3.png" id="14_ymwxl"]
 [ext_resource type="Texture2D" uid="uid://b0f2bqcdkqd3h" path="res://Assets/Images/UI/ToolBoxImages/Barracks/Barrack-LV4-1.png" id="15_jyrpe"]
+[ext_resource type="Texture2D" uid="uid://df8fyhnvbx04s" path="res://Assets/Images/UI/ToolBoxImages/Archers/Archer-HatingSniper.png" id="15_yiico"]
 [ext_resource type="Texture2D" uid="uid://dbc8yt7yg5kun" path="res://Assets/Images/UI/ToolBoxImages/Barracks/Barrack-LV4-2.png" id="16_pfntd"]
 [ext_resource type="Texture2D" uid="uid://ycrghl5pn5oc" path="res://Assets/Images/UI/ToolBoxImages/Barracks/Barrack-LV4-3.png" id="17_6hp4k"]
 [ext_resource type="Texture2D" uid="uid://dsars5pjvb1gy" path="res://Assets/Images/UI/ToolBoxImages/Magics/Magic-LV1.png" id="18_tchtl"]
@@ -287,6 +288,15 @@ tower_name = "脉冲发射台"
 tower_texture = ExtResource("13_vncld")
 tower_skill_limit_list = Array[int]([2, 3])
 tower_skill_name_list = Array[String](["破甲箭头", "脉冲轰炸"])
+
+[node name="TowerButton10" parent="PanelContainer/MarginContainer/ArcherGroup/GridContainer" node_paths=PackedStringArray("tool_box_ui") instance=ExtResource("3_jtflk")]
+layout_mode = 2
+tool_box_ui = NodePath("../../../../..")
+tower_scene_path = "res://Scenes/DefenceTowers/ArcherTowers/hating_sniper.tscn"
+tower_name = "厌国狙击塔"
+tower_texture = ExtResource("15_yiico")
+tower_skill_limit_list = Array[int]([3, 1, 3])
+tower_skill_name_list = Array[String](["反器材弹头", "超导反应", "上吧图加林"])
 
 [node name="BarrackGroup" type="ScrollContainer" parent="PanelContainer/MarginContainer"]
 visible = false
