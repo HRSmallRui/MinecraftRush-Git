@@ -1,4 +1,4 @@
-[gd_scene load_steps=241 format=3 uid="uid://sqpd7n8ymqke"]
+[gd_scene load_steps=253 format=3 uid="uid://sqpd7n8ymqke"]
 
 [ext_resource type="PackedScene" uid="uid://dtyu2t5hq40nc" path="res://Scenes/DefenceTowers/ArcherTowers/archer_tower.tscn" id="1_lvpiq"]
 [ext_resource type="Script" path="res://Scripts/DefenceTowers/ArcherTowers/hating_spiner.gd" id="2_fh3qo"]
@@ -7,15 +7,24 @@
 [ext_resource type="Texture2D" uid="uid://hld1nqe0nafy" path="res://Assets/Images/UI/InformationBar/Towers/Archers/hating_spiner.png" id="3_i4w7s"]
 [ext_resource type="Texture2D" uid="uid://bvyi4yfrmw3ps" path="res://Assets/Images/DefenceTowers/Archers/Towers/厌国狙击塔.png" id="6_60e8f"]
 [ext_resource type="PackedScene" uid="uid://cjpn07gcbekr1" path="res://Scenes/DefenceTowers/tower_skill_button.tscn" id="6_a3rn5"]
+[ext_resource type="Texture2D" uid="uid://biq5n2x3agp60" path="res://Assets/Images/DefenceTowers/Archers/UI/HatingSniper/反器材弹头.png" id="7_lkxdn"]
 [ext_resource type="Texture2D" uid="uid://dpmyfff5qiwo0" path="res://Assets/Images/DefenceTowers/Archers/Towers/厌国狙击塔front.png" id="7_xcuvn"]
 [ext_resource type="Texture2D" uid="uid://4bgbpqdntumk" path="res://Assets/Animations/Flags/HatingFlag/flow_00.png" id="8_6x4v1"]
+[ext_resource type="Texture2D" uid="uid://dan2snqkpb85r" path="res://Assets/Images/DefenceTowers/Archers/UI/HatingSniper/反器材弹头select.png" id="8_47u2w"]
 [ext_resource type="Texture2D" uid="uid://b0l8ctuov2jvp" path="res://Assets/Animations/Flags/HatingFlag/flow_01.png" id="9_4imbg"]
+[ext_resource type="Texture2D" uid="uid://oh4y4l47xf1a" path="res://Assets/Images/DefenceTowers/Archers/UI/HatingSniper/反器材弹头disabled.png" id="9_ftvip"]
 [ext_resource type="Texture2D" uid="uid://ppt8xcet7xwc" path="res://Assets/Animations/Flags/HatingFlag/flow_02.png" id="10_fkd7r"]
+[ext_resource type="Texture2D" uid="uid://ce7yvhqr6gj5e" path="res://Assets/Images/DefenceTowers/Archers/UI/HatingSniper/超导反应.png" id="10_i1w8u"]
+[ext_resource type="Texture2D" uid="uid://cow25gykbt2yy" path="res://Assets/Images/DefenceTowers/Archers/UI/HatingSniper/超导反应sele.png" id="11_gsf11"]
 [ext_resource type="Texture2D" uid="uid://cin6ehcfxb3r1" path="res://Assets/Animations/Flags/HatingFlag/flow_03.png" id="11_s3srg"]
 [ext_resource type="Texture2D" uid="uid://bn3o1twj6mmp1" path="res://Assets/Animations/Flags/HatingFlag/flow_04.png" id="12_0d5ju"]
+[ext_resource type="Texture2D" uid="uid://co1mj2faku24h" path="res://Assets/Images/DefenceTowers/Archers/UI/HatingSniper/超导反应disabled.png" id="12_jg0dg"]
+[ext_resource type="Texture2D" uid="uid://daf4famknq3g3" path="res://Assets/Images/DefenceTowers/Archers/UI/HatingSniper/上吧图加林.png" id="13_1ym5p"]
 [ext_resource type="Texture2D" uid="uid://cljdx51swucg3" path="res://Assets/Animations/Flags/HatingFlag/flow_05.png" id="13_v4771"]
 [ext_resource type="Texture2D" uid="uid://cvtpplrbec7cs" path="res://Assets/Animations/Flags/HatingFlag/flow_06.png" id="14_gvngg"]
+[ext_resource type="Texture2D" uid="uid://b85vmwnl73x0m" path="res://Assets/Images/DefenceTowers/Archers/UI/HatingSniper/上吧图加林select.png" id="14_i121j"]
 [ext_resource type="Texture2D" uid="uid://b7bsnhu4o5o4l" path="res://Assets/Animations/Flags/HatingFlag/flow_07.png" id="15_24f41"]
+[ext_resource type="Texture2D" uid="uid://cp8h0p4hg47dj" path="res://Assets/Images/DefenceTowers/Archers/UI/HatingSniper/上吧图加林disabled.png" id="15_onegy"]
 [ext_resource type="Texture2D" uid="uid://qidolmc685eg" path="res://Assets/Animations/Flags/HatingFlag/flow_08.png" id="16_ng5c4"]
 [ext_resource type="Texture2D" uid="uid://bjr8glo4y57qu" path="res://Assets/Animations/Flags/HatingFlag/flow_09.png" id="17_ulsnf"]
 [ext_resource type="Texture2D" uid="uid://chg6a7edan603" path="res://Assets/Animations/Flags/HatingFlag/flow_10.png" id="18_is626"]
@@ -236,6 +245,18 @@ script = ExtResource("2_yfjfy")
 damage_low = 312
 damage_high = 362
 attack_speed = 7.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_70pit"]
+atlas = ExtResource("7_lkxdn")
+region = Rect2(6, 6, 85, 85)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o1els"]
+atlas = ExtResource("10_i1w8u")
+region = Rect2(6, 6, 85, 85)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dyt85"]
+atlas = ExtResource("13_1ym5p")
+region = Rect2(6, 6, 85, 85)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_n3ykp"]
 radius = 73.9444
@@ -1273,6 +1294,10 @@ visible = false
 [node name="TowerSkillButton" parent="TowerUI/Circle" index="1" node_paths=PackedStringArray("linked_tower") instance=ExtResource("6_a3rn5")]
 offset_top = -94.9994
 offset_bottom = -9.99937
+texture_normal = SubResource("AtlasTexture_70pit")
+texture_pressed = SubResource("AtlasTexture_70pit")
+texture_hover = ExtResource("8_47u2w")
+texture_disabled = ExtResource("9_ftvip")
 linked_tower = NodePath("../../..")
 skill_name = "反器材弹头"
 skill_prices = Array[int]([300, 200, 200])
@@ -1284,6 +1309,10 @@ offset_left = -41.2506
 offset_top = -142.5
 offset_right = 43.7494
 offset_bottom = -57.4998
+texture_normal = SubResource("AtlasTexture_o1els")
+texture_pressed = SubResource("AtlasTexture_o1els")
+texture_hover = ExtResource("11_gsf11")
+texture_disabled = ExtResource("12_jg0dg")
 linked_tower = NodePath("../../..")
 skill_name = "超导反应"
 skill_id = 1
@@ -1296,6 +1325,10 @@ offset_left = 57.4996
 offset_top = -95.0003
 offset_right = 142.5
 offset_bottom = -10.0003
+texture_normal = SubResource("AtlasTexture_dyt85")
+texture_pressed = SubResource("AtlasTexture_dyt85")
+texture_hover = ExtResource("14_i121j")
+texture_disabled = ExtResource("15_onegy")
 linked_tower = NodePath("../../..")
 skill_name = "上吧图加林"
 skill_id = 2
