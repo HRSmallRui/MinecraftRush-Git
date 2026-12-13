@@ -1,4 +1,4 @@
-[gd_scene load_steps=253 format=3 uid="uid://sqpd7n8ymqke"]
+[gd_scene load_steps=254 format=3 uid="uid://sqpd7n8ymqke"]
 
 [ext_resource type="PackedScene" uid="uid://dtyu2t5hq40nc" path="res://Scenes/DefenceTowers/ArcherTowers/archer_tower.tscn" id="1_lvpiq"]
 [ext_resource type="Script" path="res://Scripts/DefenceTowers/ArcherTowers/hating_spiner.gd" id="2_fh3qo"]
@@ -239,6 +239,7 @@
 [ext_resource type="AudioStream" uid="uid://jlah3ta4asiv" path="res://Assets/Sounds/FXs/DefenceTowers/HatingSniper/切换巴雷特.ogg" id="226_0xnx6"]
 [ext_resource type="AudioStream" uid="uid://csp7midodxa5s" path="res://Assets/Sounds/FXs/DefenceTowers/HatingSniper/巴雷特射击.ogg" id="227_licog"]
 [ext_resource type="Texture2D" uid="uid://oov3qeqnyjho" path="res://Assets/Images/Effects/smoke_particle.png" id="228_t2e4e"]
+[ext_resource type="PackedScene" uid="uid://cu3v0k3da8ybj" path="res://Scenes/Bullets/hating_sniper_bullet.tscn" id="234_3aq73"]
 
 [sub_resource type="Resource" id="Resource_uv1di"]
 script = ExtResource("2_yfjfy")
@@ -1370,6 +1371,7 @@ frame = 21
 script = ExtResource("223_5o034")
 tower = NodePath("../..")
 summon_frame = 22
+arrow_scene = ExtResource("234_3aq73")
 
 [node name="FrontNoFlip" type="Marker2D" parent="TowerSprite/HatingSnippingShooter" index="0"]
 position = Vector2(25, -2.5)
@@ -1390,7 +1392,7 @@ bus = &"Sound"
 
 [node name="ReloadingAudio" type="AudioStreamPlayer" parent="TowerSprite/HatingSnippingShooter" index="5"]
 stream = ExtResource("225_lrfea")
-volume_db = -6.0
+volume_db = -10.0
 bus = &"Sound"
 
 [node name="PowerGunAduio" type="AudioStreamPlayer" parent="TowerSprite/HatingSnippingShooter" index="6"]

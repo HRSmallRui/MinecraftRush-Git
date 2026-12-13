@@ -22,14 +22,18 @@ func anim_offset():
 
 
 func shoot_audio_play():
+	if AudioManager.instance.registor_oneshot_audio_list.has(shoot_audio.stream): return
 	shoot_audio.play()
+	AudioManager.instance.oneshot_frame_free_audio_regist(shoot_audio.stream)
 	pass
 
 
 func frame_condition():
 	if animation == "shoot_back" or animation == "shoot_front":
 		if frame == 39:
-			reloading_audio.play()
+			if !AudioManager.instance.registor_oneshot_audio_list.has(reloading_audio.stream):
+				reloading_audio.play()
+				AudioManager.instance.oneshot_frame_free_audio_regist(reloading_audio.stream)
 		if frame == summon_frame:
 			var summon_pos: Vector2 = front_flip.global_position if flip_h else front_no_flip.global_position
 			EffectManager.instance.play_explosion_effect(summon_pos,Vector2.ONE*0.2,Color.WHITE,1)
