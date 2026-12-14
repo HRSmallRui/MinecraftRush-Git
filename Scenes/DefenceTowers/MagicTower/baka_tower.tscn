@@ -1,4 +1,4 @@
-[gd_scene load_steps=74 format=3 uid="uid://cvnfg0b47g8n"]
+[gd_scene load_steps=77 format=3 uid="uid://cvnfg0b47g8n"]
 
 [ext_resource type="PackedScene" uid="uid://cw6pat17gtbr3" path="res://Scenes/DefenceTowers/MagicTower/magic_tower.tscn" id="1_u846i"]
 [ext_resource type="Script" path="res://Scripts/Datas/TowerData.gd" id="2_38cfh"]
@@ -451,6 +451,42 @@ _data = {
 "loop": SubResource("Animation_irctf")
 }
 
+[sub_resource type="Animation" id="Animation_swuk0"]
+resource_name = "loop"
+loop_mode = 1
+step = 0.1
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Node2D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(1, 1),
+"points": PackedFloat32Array(0, 0, 0, 0, 0, 6.28319, 0, 0, 0, 0),
+"times": PackedFloat32Array(0, 1)
+}
+
+[sub_resource type="Animation" id="Animation_veawe"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Node2D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_x8cfd"]
+_data = {
+"RESET": SubResource("Animation_veawe"),
+"loop": SubResource("Animation_swuk0")
+}
+
 [node name="BakaTower" node_paths=PackedStringArray("magician") groups=["snow"] instance=ExtResource("1_u846i")]
 start_data = SubResource("Resource_gecd3")
 magician = NodePath("TowerSprite/BakaMagician")
@@ -509,7 +545,7 @@ sprite_frames = SubResource("SpriteFrames_uwy6u")
 animation = &"shoot_back"
 autoplay = "idle_front"
 script = ExtResource("38_jb3dw")
-summon_marker_pos_list = [NodePath("../Ice2/IceSprite"), NodePath("../Ice3/IceSprite"), NodePath("../Ice4/IceSprite"), NodePath("../Ice5/IceSprite")]
+summon_marker_pos_list = [NodePath("../Center/Node2D/Ice2/IceSprite"), NodePath("../Center/Node2D/Ice3/IceSprite"), NodePath("../Center/Node2D/Ice4/IceSprite"), NodePath("../Center/Node2D/Ice5/IceSprite")]
 tower = NodePath("../..")
 summon_frame = 13
 magic_bullet_scene = ExtResource("39_18jdv")
@@ -535,62 +571,79 @@ libraries = {
 autoplay = "Magic"
 speed_scale = 0.8
 
-[node name="Ice2" type="Node2D" parent="TowerSprite" index="1"]
-position = Vector2(-46, -102)
+[node name="Center" type="Node2D" parent="TowerSprite" index="1"]
+position = Vector2(0, -73)
+scale = Vector2(1, 0.7)
 
-[node name="IceSprite" type="Sprite2D" parent="TowerSprite/Ice2" index="0"]
+[node name="Node2D" type="Node2D" parent="TowerSprite/Center" index="0"]
+
+[node name="Ice2" type="Node2D" parent="TowerSprite/Center/Node2D" index="0"]
+position = Vector2(-62, 0)
+scale = Vector2(1, 1.2)
+
+[node name="IceSprite" type="Sprite2D" parent="TowerSprite/Center/Node2D/Ice2" index="0"]
 position = Vector2(0, -6)
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("41_kefq3")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="TowerSprite/Ice2/IceSprite" index="0"]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="TowerSprite/Center/Node2D/Ice2/IceSprite" index="0"]
 libraries = {
 "": SubResource("AnimationLibrary_2qggp")
 }
 autoplay = "loop"
 speed_scale = 1.2
 
-[node name="Ice3" type="Node2D" parent="TowerSprite" index="2"]
-position = Vector2(-54, -38)
+[node name="Ice3" type="Node2D" parent="TowerSprite/Center/Node2D" index="1"]
+position = Vector2(62, 0)
+scale = Vector2(1, 1.2)
 
-[node name="IceSprite" type="Sprite2D" parent="TowerSprite/Ice3" index="0"]
+[node name="IceSprite" type="Sprite2D" parent="TowerSprite/Center/Node2D/Ice3" index="0"]
 position = Vector2(0, -6)
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("41_kefq3")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="TowerSprite/Ice3/IceSprite" index="0"]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="TowerSprite/Center/Node2D/Ice3/IceSprite" index="0"]
 libraries = {
 "": SubResource("AnimationLibrary_2qggp")
 }
 autoplay = "loop"
 speed_scale = 1.1
 
-[node name="Ice4" type="Node2D" parent="TowerSprite" index="3"]
-position = Vector2(53, -33)
+[node name="Ice4" type="Node2D" parent="TowerSprite/Center/Node2D" index="2"]
+position = Vector2(0, -62)
+scale = Vector2(1, 1.2)
 
-[node name="IceSprite" type="Sprite2D" parent="TowerSprite/Ice4" index="0"]
+[node name="IceSprite" type="Sprite2D" parent="TowerSprite/Center/Node2D/Ice4" index="0"]
 position = Vector2(0, -6)
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("41_kefq3")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="TowerSprite/Ice4/IceSprite" index="0"]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="TowerSprite/Center/Node2D/Ice4/IceSprite" index="0"]
 libraries = {
 "": SubResource("AnimationLibrary_2qggp")
 }
 autoplay = "loop"
 speed_scale = 0.9
 
-[node name="Ice5" type="Node2D" parent="TowerSprite" index="4"]
-position = Vector2(60, -102)
+[node name="Ice5" type="Node2D" parent="TowerSprite/Center/Node2D" index="3"]
+position = Vector2(0, 62)
+scale = Vector2(1, 1.2)
 
-[node name="IceSprite" type="Sprite2D" parent="TowerSprite/Ice5" index="0"]
+[node name="IceSprite" type="Sprite2D" parent="TowerSprite/Center/Node2D/Ice5" index="0"]
 position = Vector2(0, -6)
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("41_kefq3")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="TowerSprite/Ice5/IceSprite" index="0"]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="TowerSprite/Center/Node2D/Ice5/IceSprite" index="0"]
 libraries = {
 "": SubResource("AnimationLibrary_2qggp")
 }
 autoplay = "loop"
 speed_scale = 0.8
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="TowerSprite/Center" index="1"]
+libraries = {
+"": SubResource("AnimationLibrary_x8cfd")
+}
+autoplay = "loop"
+speed_scale = 0.5

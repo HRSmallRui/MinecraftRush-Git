@@ -32,5 +32,6 @@ func frame_condition():
 
 
 func anim_offset():
-	
+	for target in summon_marker_pos_list:
+		target.global_rotation = 0
 	pass
