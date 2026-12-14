@@ -1,4 +1,4 @@
-[gd_scene load_steps=80 format=3 uid="uid://cvnfg0b47g8n"]
+[gd_scene load_steps=101 format=3 uid="uid://cvnfg0b47g8n"]
 
 [ext_resource type="PackedScene" uid="uid://cw6pat17gtbr3" path="res://Scenes/DefenceTowers/MagicTower/magic_tower.tscn" id="1_u846i"]
 [ext_resource type="Script" path="res://Scripts/Datas/TowerData.gd" id="2_38cfh"]
@@ -59,8 +59,28 @@
 [ext_resource type="PackedScene" uid="uid://c44mo3ooucwg2" path="res://Scenes/Bullets/baka_magic_ball.tscn" id="39_18jdv"]
 [ext_resource type="Texture2D" uid="uid://dnihve8og0fxq" path="res://Assets/Images/DefenceTowers/Magics/Towers/BakaTower/ice.png" id="41_kefq3"]
 [ext_resource type="PackedScene" uid="uid://bm2relpkv7pb3" path="res://Scenes/Buffs/TowerBuffs/baka_buff.tscn" id="57_rj554"]
+[ext_resource type="PackedScene" uid="uid://b76b7g5n6efop" path="res://Scenes/Buffs/dizness_buff.tscn" id="58_4b370"]
+[ext_resource type="PackedScene" uid="uid://db2upd6y052qb" path="res://Scenes/Buffs/TowerBuffs/baka_freeze_buff.tscn" id="59_vby3h"]
 [ext_resource type="AudioStream" uid="uid://b1qs8ywotntyq" path="res://Assets/Sounds/FXs/DefenceTowers/BakaTower/baka.ogg" id="60_p6p2d"]
 [ext_resource type="AudioStream" uid="uid://blp3qocd7i2c3" path="res://Assets/Sounds/FXs/DefenceTowers/BakaTower/boom.ogg" id="61_mr1u5"]
+[ext_resource type="AudioStream" uid="uid://bx0idageu58l8" path="res://Assets/Sounds/FXs/DefenceTowers/BakaTower/funky.ogg" id="62_huo5v"]
+[ext_resource type="Texture2D" uid="uid://ddlnvgwdh3vsa" path="res://Assets/Animations/Magicians/Baka/laugh_00.png" id="63_yur0a"]
+[ext_resource type="Texture2D" uid="uid://dn3owlr8wgemq" path="res://Assets/Animations/Magicians/Baka/laugh_01.png" id="64_t20i6"]
+[ext_resource type="Texture2D" uid="uid://cg2ioqjd05e0l" path="res://Assets/Animations/Magicians/Baka/laugh_02.png" id="65_mfuvi"]
+[ext_resource type="Texture2D" uid="uid://dpnpfayokre6s" path="res://Assets/Animations/Magicians/Baka/laugh_03.png" id="66_e2klt"]
+[ext_resource type="Texture2D" uid="uid://bp2furg3ouwxo" path="res://Assets/Animations/Magicians/Baka/laugh_04.png" id="67_7et8l"]
+[ext_resource type="Texture2D" uid="uid://b5w2rbdoq0y3b" path="res://Assets/Animations/Magicians/Baka/laugh_05.png" id="68_end8i"]
+[ext_resource type="Texture2D" uid="uid://ck4koclvvwldi" path="res://Assets/Animations/Magicians/Baka/laugh_06.png" id="69_ca0me"]
+[ext_resource type="Texture2D" uid="uid://ctv31e8ls0idu" path="res://Assets/Animations/Magicians/Baka/laugh_07.png" id="70_w5jnw"]
+[ext_resource type="Texture2D" uid="uid://cny6pexob2vb2" path="res://Assets/Animations/Magicians/Baka/laugh_08.png" id="71_cwwbj"]
+[ext_resource type="Texture2D" uid="uid://bwb7yyep70yy3" path="res://Assets/Animations/Magicians/Baka/laugh_09.png" id="72_84s31"]
+[ext_resource type="Texture2D" uid="uid://1kcjf7shv10e" path="res://Assets/Animations/Magicians/Baka/laugh_10.png" id="73_s2cqy"]
+[ext_resource type="Texture2D" uid="uid://bfgw2l4l8rtn3" path="res://Assets/Animations/Magicians/Baka/laugh_11.png" id="74_t7j13"]
+[ext_resource type="Texture2D" uid="uid://d0o0ps1yccu1m" path="res://Assets/Animations/Magicians/Baka/laugh_12.png" id="75_ecfif"]
+[ext_resource type="Texture2D" uid="uid://cff01222amuc4" path="res://Assets/Animations/Magicians/Baka/laugh_13.png" id="76_s7q5p"]
+[ext_resource type="Texture2D" uid="uid://btp2eucddxlia" path="res://Assets/Animations/Magicians/Baka/laugh_14.png" id="77_ijua2"]
+[ext_resource type="Texture2D" uid="uid://bsbbrw2wfj4y4" path="res://Assets/Animations/Magicians/Baka/laugh_15.png" id="78_mncfm"]
+[ext_resource type="Texture2D" uid="uid://e0xyux1ryrpw" path="res://Assets/Animations/Magicians/Baka/laugh_16.png" id="79_1taeg"]
 [ext_resource type="Texture2D" uid="uid://b5buur4b2cgrw" path="res://Assets/Images/DefenceTowers/Magics/Towers/heart_close.png" id="107_2fod6"]
 
 [sub_resource type="Resource" id="Resource_gecd3"]
@@ -490,6 +510,65 @@ _data = {
 "loop": SubResource("Animation_swuk0")
 }
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_utgbr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("63_yur0a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("64_t20i6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("65_mfuvi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("66_e2klt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("67_7et8l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("68_end8i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("69_ca0me")
+}, {
+"duration": 1.0,
+"texture": ExtResource("70_w5jnw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("71_cwwbj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("72_84s31")
+}, {
+"duration": 1.0,
+"texture": ExtResource("73_s2cqy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("74_t7j13")
+}, {
+"duration": 1.0,
+"texture": ExtResource("75_ecfif")
+}, {
+"duration": 1.0,
+"texture": ExtResource("76_s7q5p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("77_ijua2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("78_mncfm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("79_1taeg")
+}],
+"loop": true,
+"name": &"default",
+"speed": 30.0
+}]
+
 [node name="BakaTower" node_paths=PackedStringArray("magician") groups=["snow"] instance=ExtResource("1_u846i")]
 start_data = SubResource("Resource_gecd3")
 magician = NodePath("TowerSprite/BakaMagician")
@@ -535,7 +614,7 @@ linked_tower = NodePath("../../..")
 skill_name = "数学小天才"
 skill_id = 1
 skill_prices = Array[int]([99, 99, 99])
-skill_intro = PackedStringArray("定身一名敌人并对其进行算术追问，2秒后嘲讽敌人并将敌人冻结9秒，冷却时间27秒。", "定身一名敌人并对其进行算术追问，2秒后嘲讽敌人并将敌人冻结9秒，冷却时间24秒。", "定身一名敌人并对其进行算术追问，2秒后嘲讽敌人并将敌人冻结9秒，冷却时间18秒。")
+skill_intro = PackedStringArray("定身一名敌人并对其进行算术追问，2秒后嘲讽敌人并将敌人冻结9秒，冷却时间27秒。", "定身一名敌人并对其进行算术追问，2秒后嘲讽敌人并将敌人冻结9秒，冷却时间24秒。", "定身一名敌人并对其进行算术追问，2秒后嘲讽敌人并将敌人冻结9秒，冷却时间21秒。")
 skill_words = "Funky！Funky！"
 
 [node name="TowerSprite" parent="." index="7"]
@@ -551,6 +630,9 @@ script = ExtResource("38_jb3dw")
 summon_marker_pos_list = [NodePath("../Center/Node2D/Ice2/IceSprite"), NodePath("../Center/Node2D/Ice3/IceSprite"), NodePath("../Center/Node2D/Ice4/IceSprite"), NodePath("../Center/Node2D/Ice5/IceSprite")]
 baka_buff_scene = ExtResource("57_rj554")
 baka_buff_duration_list = Array[float]([9.0, 12.0, 15.0])
+skill2_colddown_time_list = Array[float]([27.0, 24.0, 21.0])
+dizness_buff_scene = ExtResource("58_4b370")
+baka_freeze_buff_scene = ExtResource("59_vby3h")
 tower = NodePath("../..")
 summon_frame = 13
 magic_bullet_scene = ExtResource("39_18jdv")
@@ -588,6 +670,14 @@ bus = &"Sound"
 [node name="BoomAudio" type="AudioStreamPlayer" parent="TowerSprite/BakaMagician" index="4"]
 stream = ExtResource("61_mr1u5")
 volume_db = -2.0
+bus = &"Sound"
+
+[node name="Skill2Timer" type="Timer" parent="TowerSprite/BakaMagician" index="5"]
+one_shot = true
+
+[node name="Funky" type="AudioStreamPlayer" parent="TowerSprite/BakaMagician" index="6"]
+stream = ExtResource("62_huo5v")
+volume_db = -6.0
 bus = &"Sound"
 
 [node name="Center" type="Node2D" parent="TowerSprite" index="1"]
@@ -666,3 +756,11 @@ libraries = {
 }
 autoplay = "loop"
 speed_scale = 0.5
+
+[node name="FunkySprite" type="AnimatedSprite2D" parent="TowerSprite" index="2"]
+visible = false
+position = Vector2(0, 18)
+sprite_frames = SubResource("SpriteFrames_utgbr")
+autoplay = "default"
+frame_progress = 0.350546
+offset = Vector2(0, -18)

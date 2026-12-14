@@ -3,10 +3,16 @@ extends Magician
 @export var summon_marker_pos_list: Array[Node2D]
 @export var baka_buff_scene: PackedScene
 @export var baka_buff_duration_list: Array[float]
+@export var skill2_colddown_time_list: Array[float]
+@export var dizness_buff_scene: PackedScene
+@export var baka_freeze_buff_scene: PackedScene
 
 @onready var baka_audio: AudioStreamPlayer = $BakaAudio
 @onready var boom_audio: AudioStreamPlayer = $BoomAudio
 @onready var skill_1_timer: Timer = $Skill1Timer
+@onready var funky_sprite: AnimatedSprite2D = $"../FunkySprite"
+@onready var skill_2_timer: Timer = $Skill2Timer
+@onready var funky: AudioStreamPlayer = $Funky
 
 
 func _ready() -> void:
@@ -14,6 +20,7 @@ func _ready() -> void:
 	tower.start_data.damage_low = 9
 	tower.start_data.damage_high = 9
 	tower.update_tower_damage()
+	funky_sprite.hide()
 	pass
 
 
@@ -44,6 +51,7 @@ func anim_offset():
 
 
 func shoot():
+	funky_process()
 	if tower.tower_skill_levels[0] > 0 and skill_1_timer.is_stopped():
 		for body in tower.tower_area.get_overlapping_bodies():
 			var enemy: Enemy = body.owner
@@ -59,4 +67,40 @@ func shoot():
 			boom_audio.play()
 			return
 	super()
+	pass
+
+
+func funky_process():
+	if tower.tower_skill_levels[1] > 0 and skill_2_timer.is_stopped():
+		for body in tower.tower_area.get_overlapping_bodies():
+			var enemy: Enemy = body.owner
+			if enemy.is_flying: continue
+			var group = enemy.get_groups()
+			if group.has("boss") or group.has("super_unit") or group.has("god"): continue
+			funky_sprite.show()
+			funky_sprite.global_position = enemy.intercepting_marker.global_position
+			var dizness_buff: DiznessBuff = dizness_buff_scene.instantiate()
+			dizness_buff.buff_tag = "baka_dizness"
+			dizness_buff.duration = 2
+			enemy.buffs.add_child(dizness_buff)
+			baka_audio.play()
+			delay_freeze(enemy)
+			skill_2_timer.wait_time = skill2_colddown_time_list[tower.tower_skill_levels[1]-1]
+			skill_2_timer.start()
+			return
+	pass
+
+
+func delay_freeze(enemy: Enemy):
+	await get_tree().create_timer(2,false).timeout
+	if enemy == null:
+		funky_sprite.hide()
+	elif enemy.enemy_state == Enemy.EnemyState.DIE:
+		funky_sprite.hide()
+	else:
+		var freeze_buff: DiznessBuff = baka_freeze_buff_scene.instantiate()
+		enemy.buffs.add_child(freeze_buff)
+		funky.play()
+		await get_tree().create_timer(9,false).timeout
+		funky_sprite.hide()
 	pass
