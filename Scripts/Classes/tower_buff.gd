@@ -10,7 +10,8 @@ enum TowerPropertyType{
 
 enum OperationType{
 	Add,
-	Multiply
+	Multiply,
+	Replace
 }
 
 @export var buff_blocks: Array[TowerPropertyBuffBlock]
