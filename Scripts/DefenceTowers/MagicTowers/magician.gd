@@ -41,7 +41,7 @@ func shoot():
 	pass
 
 
-func summon_bullet(summon_pos: Vector2, target_pos: Vector2):
+func summon_bullet(summon_pos: Vector2, target_pos: Vector2) -> Bullet:
 	var magic_ball = magic_bullet_scene.instantiate() as Bullet
 	magic_ball.position = summon_pos
 	magic_ball.target_position = target_pos
@@ -51,7 +51,7 @@ func summon_bullet(summon_pos: Vector2, target_pos: Vector2):
 		magic_ball.damage_type = DataProcess.DamageType.TrueDamage
 	
 	Stage.instance.bullets.add_child(magic_ball)
-	pass
+	return magic_ball
 
 
 func frame_condition():
