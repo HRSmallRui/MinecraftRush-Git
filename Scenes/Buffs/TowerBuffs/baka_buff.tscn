@@ -1,0 +1,26 @@
+[gd_scene load_steps=6 format=3 uid="uid://bm2relpkv7pb3"]
+
+[ext_resource type="PackedScene" uid="uid://bjfa3t67tpsbr" path="res://Scenes/Buffs/property_buff.tscn" id="1_d68ob"]
+[ext_resource type="Script" path="res://Scripts/Buffs/property_buff_block.gd" id="2_jh2ga"]
+[ext_resource type="PackedScene" uid="uid://ckpch4iiq5b00" path="res://Scenes/Buffs/BuffComponents/buff_sprite.tscn" id="3_bx16y"]
+
+[sub_resource type="Resource" id="Resource_jva7s"]
+script = ExtResource("2_jh2ga")
+property_type = 1
+operation_type = 2
+operation_data = 9.0
+
+[sub_resource type="Resource" id="Resource_m6t6l"]
+script = ExtResource("2_jh2ga")
+property_type = 4
+operation_type = 2
+operation_data = 9.0
+
+[node name="BakaBuff" instance=ExtResource("1_d68ob")]
+buff_blocks = Array[ExtResource("2_jh2ga")]([SubResource("Resource_jva7s"), SubResource("Resource_m6t6l")])
+buff_type = 1
+buff_tag = "baka_debuff"
+immune_groups = Array[String](["boss", "super_unit", "god"])
+
+[node name="BuffSprite" parent="." index="0" node_paths=PackedStringArray("linked_buff") instance=ExtResource("3_bx16y")]
+linked_buff = NodePath("..")

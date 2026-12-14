@@ -1,6 +1,12 @@
 extends Magician
 
 @export var summon_marker_pos_list: Array[Node2D]
+@export var baka_buff_scene: PackedScene
+@export var baka_buff_duration_list: Array[float]
+
+@onready var baka_audio: AudioStreamPlayer = $BakaAudio
+@onready var boom_audio: AudioStreamPlayer = $BoomAudio
+@onready var skill_1_timer: Timer = $Skill1Timer
 
 
 func _ready() -> void:
@@ -34,4 +40,23 @@ func frame_condition():
 func anim_offset():
 	for target in summon_marker_pos_list:
 		target.global_rotation = 0
+	pass
+
+
+func shoot():
+	if tower.tower_skill_levels[0] > 0 and skill_1_timer.is_stopped():
+		for body in tower.tower_area.get_overlapping_bodies():
+			var enemy: Enemy = body.owner
+			var group = enemy.get_groups()
+			if group.has("boss") or group.has("super_unit") or group.has("god"): continue
+			play("curse")
+			AudioManager.instance.magic_shoot_heavy_audio.play()
+			var baka_buff: PropertyBuff = baka_buff_scene.instantiate()
+			baka_buff.duration = baka_buff_duration_list[tower.tower_skill_levels[0]-1]
+			enemy.buffs.add_child(baka_buff)
+			skill_1_timer.start()
+			baka_audio.play()
+			boom_audio.play()
+			return
+	super()
 	pass
