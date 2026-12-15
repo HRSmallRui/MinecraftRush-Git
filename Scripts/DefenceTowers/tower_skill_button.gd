@@ -7,6 +7,8 @@ class_name TowerSkillButton
 @export var skill_prices: Array[int]
 @export_multiline var skill_intro: PackedStringArray
 @export_multiline var skill_words: String
+@export var show_upgrade_range: bool = false
+@export var upgrade_range_list: Array[int]
 
 @onready var skill_point_container: Sprite2D = $SkillPointContainer
 @onready var skill_point_1: Sprite2D = $SkillPointContainer/SkillPoint1
@@ -55,6 +57,7 @@ func _ready() -> void:
 	skill_point_container_2.visible = skill_prices.size() >= 2
 	skill_point_container_3.visible = skill_prices.size() >= 3
 	update_skill_level()
+	
 	pass
 
 
@@ -77,6 +80,9 @@ func _on_mouse_entered() -> void:
 	update_skill_intro()
 	
 	linked_tower.tower_panel_ui.show_panel(4,0)
+	
+	if show_upgrade_range:
+		linked_tower.tower_panel_ui.upgrade_range.show()
 	pass # Replace with function body.
 
 
@@ -117,4 +123,8 @@ func update_skill_intro():
 		linked_tower.tower_panel_ui.name_label.text += "I"
 	linked_tower.tower_panel_ui.intro_label.text = skill_intro[show_level-1]
 	linked_tower.tower_panel_ui.skill_words.text = skill_words
+	
+	if show_upgrade_range:
+		var range: int = upgrade_range_list[clampi(linked_tower.tower_skill_levels[skill_id],0,skill_prices.size()-1)]
+		linked_tower.tower_panel_ui.upgrade_range.scale = float(range)/100 * Vector2.ONE
 	pass

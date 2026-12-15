@@ -158,6 +158,9 @@ func update_near_damage():
 		elif damage_buff_block.operation_type == PropertyBuff.OperationType.Multiply:
 			near_damage_low = float(near_damage_low) * damage_buff_block.operation_data
 			near_damage_high = float(near_damage_high) * damage_buff_block.operation_data
+		elif damage_buff_block.operation_type == PropertyBuff.OperationType.Replace:
+			near_damage_low = damage_buff_block.operation_data
+			near_damage_high = damage_buff_block.operation_data
 	pass
 
 
@@ -171,6 +174,9 @@ func update_far_damage():
 		elif far_damage_buff_block.operation_type == PropertyBuff.OperationType.Multiply:
 			far_damage_low = float(far_damage_low) * far_damage_buff_block.operation_data
 			far_damage_high = float(far_damage_high) * far_damage_buff_block.operation_data
+		elif far_damage_buff_block.operation_type == PropertyBuff.OperationType.Replace:
+			far_damage_low = far_damage_buff_block.operation_data
+			far_damage_high = far_damage_buff_block.operation_data
 	pass
 
 

@@ -62,6 +62,7 @@ func release_lightning(release_position: Vector2):
 
 func release_raining():
 	if "desert" in Stage.instance.stage_environment_tags: return
+	if "snow" in  Stage.instance.stage_environment_tags: return
 	
 	rain_audio_super.play()
 	robort_rain_layer.show()

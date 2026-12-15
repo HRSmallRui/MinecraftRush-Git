@@ -5,6 +5,7 @@ signal difficulty_select_finished
 signal level_access_finished
 signal path_animation_finished
 signal show_hidden_level_finished
+signal update_select_hero(hero_id: int)
 
 enum CurrentUI{
 	None,
@@ -157,7 +158,9 @@ func dif_ready_to_select():
 
 func _on_hero_hall_button_pressed() -> void:
 	hide_panel()
-	$MapUI.add_child(hero_hall_scene.instantiate())
+	var hero_hall: HeroHall = hero_hall_scene.instantiate()
+	hero_hall.select_hero.connect(func(select_id: int): update_select_hero.emit(select_id))
+	$MapUI.add_child(hero_hall)
 	can_control = false
 	current_sav.new_hero_unlock = false
 	tip_icon.hide()

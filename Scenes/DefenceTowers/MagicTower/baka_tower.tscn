@@ -1,0 +1,766 @@
+[gd_scene load_steps=101 format=3 uid="uid://cvnfg0b47g8n"]
+
+[ext_resource type="PackedScene" uid="uid://cw6pat17gtbr3" path="res://Scenes/DefenceTowers/MagicTower/magic_tower.tscn" id="1_u846i"]
+[ext_resource type="Script" path="res://Scripts/Datas/TowerData.gd" id="2_38cfh"]
+[ext_resource type="Texture2D" uid="uid://6ax3b8v3rwcr" path="res://Assets/Images/DefenceTowers/Magics/Towers/BakaTower/BakaTower.png" id="3_53s5v"]
+[ext_resource type="Texture2D" uid="uid://dpjnld4ip6d67" path="res://Assets/Images/UI/InformationBar/Towers/Magics/magic-baka.png" id="3_ec3e4"]
+[ext_resource type="PackedScene" uid="uid://cjpn07gcbekr1" path="res://Scenes/DefenceTowers/tower_skill_button.tscn" id="4_7or8q"]
+[ext_resource type="Texture2D" uid="uid://cxmyygpc03t3a" path="res://Assets/Images/DefenceTowers/Magics/UI/Baka/变成笨蛋.png" id="5_2kmm6"]
+[ext_resource type="Texture2D" uid="uid://vargkrirlq5p" path="res://Assets/Images/DefenceTowers/Magics/UI/Baka/变成笨蛋select.png" id="6_yhu2g"]
+[ext_resource type="Texture2D" uid="uid://dv0bijj1my1xg" path="res://Assets/Images/DefenceTowers/Magics/UI/Baka/变成笨蛋disabled.png" id="7_62qvh"]
+[ext_resource type="Texture2D" uid="uid://b4qgsyl2cnvdn" path="res://Assets/Images/DefenceTowers/Magics/UI/Baka/数学小天才.png" id="8_fecg7"]
+[ext_resource type="Texture2D" uid="uid://b8wyccjbkntv" path="res://Assets/Images/DefenceTowers/Magics/UI/Baka/数学小天才select.png" id="9_5g656"]
+[ext_resource type="Texture2D" uid="uid://dnukx4l27avv8" path="res://Assets/Images/DefenceTowers/Magics/UI/Baka/数学小天才disabled.png" id="10_84lfg"]
+[ext_resource type="Texture2D" uid="uid://cv0u0xpikak2m" path="res://Assets/Animations/Magicians/Baka/curse_00.png" id="12_to34i"]
+[ext_resource type="Texture2D" uid="uid://d00foe6bdooq8" path="res://Assets/Animations/Magicians/Baka/attack_00.png" id="12_wyc3k"]
+[ext_resource type="Texture2D" uid="uid://c1gi5jc4pg0lp" path="res://Assets/Animations/Magicians/Baka/attack_01.png" id="13_ckewp"]
+[ext_resource type="Texture2D" uid="uid://b0tbpproqo1sd" path="res://Assets/Animations/Magicians/Baka/curse_01.png" id="13_l81mr"]
+[ext_resource type="Texture2D" uid="uid://cxvi4e3bxhx38" path="res://Assets/Animations/Magicians/Baka/curse_02.png" id="14_oj4ff"]
+[ext_resource type="Texture2D" uid="uid://q6ktqfoys644" path="res://Assets/Animations/Magicians/Baka/attack_02.png" id="14_xlu7m"]
+[ext_resource type="Texture2D" uid="uid://dxhyubb2n2c62" path="res://Assets/Animations/Magicians/Baka/attack_03.png" id="15_j33lc"]
+[ext_resource type="Texture2D" uid="uid://cdugbdbgmvu7o" path="res://Assets/Animations/Magicians/Baka/curse_03.png" id="15_ps2hb"]
+[ext_resource type="Texture2D" uid="uid://dqrn2ciqnlsmn" path="res://Assets/Animations/Magicians/Baka/curse_04.png" id="16_2gmlr"]
+[ext_resource type="Texture2D" uid="uid://c8oi7gps7jmxq" path="res://Assets/Animations/Magicians/Baka/attack_04.png" id="16_sbo5e"]
+[ext_resource type="Texture2D" uid="uid://di1ey5fs61w5h" path="res://Assets/Animations/Magicians/Baka/attack_05.png" id="17_lel4l"]
+[ext_resource type="Texture2D" uid="uid://ct4smnaagtl8j" path="res://Assets/Animations/Magicians/Baka/curse_05.png" id="17_tteut"]
+[ext_resource type="Texture2D" uid="uid://cni3exch32d5x" path="res://Assets/Animations/Magicians/Baka/curse_06.png" id="18_23hxe"]
+[ext_resource type="Texture2D" uid="uid://dbf0ci41jp8we" path="res://Assets/Animations/Magicians/Baka/attack_06.png" id="18_nij2q"]
+[ext_resource type="Texture2D" uid="uid://or7wxygpbt4t" path="res://Assets/Animations/Magicians/Baka/curse_07.png" id="19_47jyi"]
+[ext_resource type="Texture2D" uid="uid://vehluwywqmif" path="res://Assets/Animations/Magicians/Baka/attack_07.png" id="19_felcq"]
+[ext_resource type="Texture2D" uid="uid://bhvbmk0vl8bn3" path="res://Assets/Animations/Magicians/Baka/curse_08.png" id="20_h5gbl"]
+[ext_resource type="Texture2D" uid="uid://4aoqilycc8hg" path="res://Assets/Animations/Magicians/Baka/attack_08.png" id="20_snmg7"]
+[ext_resource type="Texture2D" uid="uid://4ol36anhu7wn" path="res://Assets/Animations/Magicians/Baka/curse_09.png" id="21_isarb"]
+[ext_resource type="Texture2D" uid="uid://bnb3petiovb6b" path="res://Assets/Animations/Magicians/Baka/attack_09.png" id="21_r563j"]
+[ext_resource type="Texture2D" uid="uid://bkuihd414aqmu" path="res://Assets/Animations/Magicians/Baka/attack_10.png" id="22_7rahm"]
+[ext_resource type="Texture2D" uid="uid://cwj3mph06uogg" path="res://Assets/Animations/Magicians/Baka/curse_10.png" id="22_lp0ax"]
+[ext_resource type="Texture2D" uid="uid://b20g4nsig7adj" path="res://Assets/Animations/Magicians/Baka/attack_11.png" id="23_0kwqw"]
+[ext_resource type="Texture2D" uid="uid://c4i21udry1kor" path="res://Assets/Animations/Magicians/Baka/curse_11.png" id="23_j56ag"]
+[ext_resource type="Texture2D" uid="uid://ckef0gqkqhp1" path="res://Assets/Animations/Magicians/Baka/curse_12.png" id="24_88q3o"]
+[ext_resource type="Texture2D" uid="uid://coefptyfx2m73" path="res://Assets/Animations/Magicians/Baka/attack_12.png" id="24_nqp0w"]
+[ext_resource type="Texture2D" uid="uid://cp6r4iidv144t" path="res://Assets/Animations/Magicians/Baka/attack_13.png" id="25_sw6th"]
+[ext_resource type="Texture2D" uid="uid://cahpggi8cdsf8" path="res://Assets/Animations/Magicians/Baka/curse_13.png" id="25_v48gf"]
+[ext_resource type="Texture2D" uid="uid://cj75wiic750ul" path="res://Assets/Animations/Magicians/Baka/curse_14.png" id="26_p6s8b"]
+[ext_resource type="Texture2D" uid="uid://bdx0ew7hgf1gt" path="res://Assets/Animations/Magicians/Baka/attack_14.png" id="26_w30s7"]
+[ext_resource type="Texture2D" uid="uid://b4p2c6u2l2a7i" path="res://Assets/Animations/Magicians/Baka/attack_15.png" id="27_002yj"]
+[ext_resource type="Texture2D" uid="uid://bwrenk1y41c80" path="res://Assets/Animations/Magicians/Baka/curse_15.png" id="27_dvpft"]
+[ext_resource type="Texture2D" uid="uid://bm68yfu8ypqb5" path="res://Assets/Animations/Magicians/Baka/attack_16.png" id="28_l70n4"]
+[ext_resource type="Texture2D" uid="uid://ba8t2ftnydbbi" path="res://Assets/Animations/Magicians/Baka/curse_16.png" id="28_w6u5g"]
+[ext_resource type="Texture2D" uid="uid://c0v7lgfj6fl6s" path="res://Assets/Animations/Magicians/Baka/curse_17.png" id="29_p0r7b"]
+[ext_resource type="Texture2D" uid="uid://bbgvoftjjdq8n" path="res://Assets/Animations/Magicians/Baka/attack_17.png" id="29_u4gko"]
+[ext_resource type="Texture2D" uid="uid://dmm4tykanvchs" path="res://Assets/Animations/Magicians/Baka/attack_18.png" id="30_0a1np"]
+[ext_resource type="Texture2D" uid="uid://b03owg5atkg4e" path="res://Assets/Animations/Magicians/Baka/attack_19.png" id="31_p0ivm"]
+[ext_resource type="Texture2D" uid="uid://dbmx5vlhn5psc" path="res://Assets/Animations/Magicians/Baka/attack_20.png" id="32_grpd3"]
+[ext_resource type="Texture2D" uid="uid://cwgy8270pvxcw" path="res://Assets/Animations/Magicians/Baka/attack_21.png" id="33_lqq5p"]
+[ext_resource type="Texture2D" uid="uid://c2fm02xjrv33q" path="res://Assets/Animations/Magicians/Baka/attack_22.png" id="34_foovb"]
+[ext_resource type="Texture2D" uid="uid://cdayj252lymog" path="res://Assets/Animations/Magicians/Baka/attack_23.png" id="35_e484o"]
+[ext_resource type="Texture2D" uid="uid://dicqvj7e3irls" path="res://Assets/Animations/Magicians/Baka/attack_24.png" id="36_iy282"]
+[ext_resource type="Texture2D" uid="uid://cpwo32a0ty5v" path="res://Assets/Animations/Magicians/Baka/attack_25.png" id="37_pwnh3"]
+[ext_resource type="Script" path="res://Scripts/DefenceTowers/MagicTowers/baka_magician.gd" id="38_jb3dw"]
+[ext_resource type="PackedScene" uid="uid://c44mo3ooucwg2" path="res://Scenes/Bullets/baka_magic_ball.tscn" id="39_18jdv"]
+[ext_resource type="Texture2D" uid="uid://dnihve8og0fxq" path="res://Assets/Images/DefenceTowers/Magics/Towers/BakaTower/ice.png" id="41_kefq3"]
+[ext_resource type="PackedScene" uid="uid://bm2relpkv7pb3" path="res://Scenes/Buffs/TowerBuffs/baka_buff.tscn" id="57_rj554"]
+[ext_resource type="PackedScene" uid="uid://b76b7g5n6efop" path="res://Scenes/Buffs/dizness_buff.tscn" id="58_4b370"]
+[ext_resource type="PackedScene" uid="uid://db2upd6y052qb" path="res://Scenes/Buffs/TowerBuffs/baka_freeze_buff.tscn" id="59_vby3h"]
+[ext_resource type="AudioStream" uid="uid://b1qs8ywotntyq" path="res://Assets/Sounds/FXs/DefenceTowers/BakaTower/baka.ogg" id="60_p6p2d"]
+[ext_resource type="AudioStream" uid="uid://blp3qocd7i2c3" path="res://Assets/Sounds/FXs/DefenceTowers/BakaTower/boom.ogg" id="61_mr1u5"]
+[ext_resource type="AudioStream" uid="uid://bx0idageu58l8" path="res://Assets/Sounds/FXs/DefenceTowers/BakaTower/funky.ogg" id="62_huo5v"]
+[ext_resource type="Texture2D" uid="uid://ddlnvgwdh3vsa" path="res://Assets/Animations/Magicians/Baka/laugh_00.png" id="63_yur0a"]
+[ext_resource type="Texture2D" uid="uid://dn3owlr8wgemq" path="res://Assets/Animations/Magicians/Baka/laugh_01.png" id="64_t20i6"]
+[ext_resource type="Texture2D" uid="uid://cg2ioqjd05e0l" path="res://Assets/Animations/Magicians/Baka/laugh_02.png" id="65_mfuvi"]
+[ext_resource type="Texture2D" uid="uid://dpnpfayokre6s" path="res://Assets/Animations/Magicians/Baka/laugh_03.png" id="66_e2klt"]
+[ext_resource type="Texture2D" uid="uid://bp2furg3ouwxo" path="res://Assets/Animations/Magicians/Baka/laugh_04.png" id="67_7et8l"]
+[ext_resource type="Texture2D" uid="uid://b5w2rbdoq0y3b" path="res://Assets/Animations/Magicians/Baka/laugh_05.png" id="68_end8i"]
+[ext_resource type="Texture2D" uid="uid://ck4koclvvwldi" path="res://Assets/Animations/Magicians/Baka/laugh_06.png" id="69_ca0me"]
+[ext_resource type="Texture2D" uid="uid://ctv31e8ls0idu" path="res://Assets/Animations/Magicians/Baka/laugh_07.png" id="70_w5jnw"]
+[ext_resource type="Texture2D" uid="uid://cny6pexob2vb2" path="res://Assets/Animations/Magicians/Baka/laugh_08.png" id="71_cwwbj"]
+[ext_resource type="Texture2D" uid="uid://bwb7yyep70yy3" path="res://Assets/Animations/Magicians/Baka/laugh_09.png" id="72_84s31"]
+[ext_resource type="Texture2D" uid="uid://1kcjf7shv10e" path="res://Assets/Animations/Magicians/Baka/laugh_10.png" id="73_s2cqy"]
+[ext_resource type="Texture2D" uid="uid://bfgw2l4l8rtn3" path="res://Assets/Animations/Magicians/Baka/laugh_11.png" id="74_t7j13"]
+[ext_resource type="Texture2D" uid="uid://d0o0ps1yccu1m" path="res://Assets/Animations/Magicians/Baka/laugh_12.png" id="75_ecfif"]
+[ext_resource type="Texture2D" uid="uid://cff01222amuc4" path="res://Assets/Animations/Magicians/Baka/laugh_13.png" id="76_s7q5p"]
+[ext_resource type="Texture2D" uid="uid://btp2eucddxlia" path="res://Assets/Animations/Magicians/Baka/laugh_14.png" id="77_ijua2"]
+[ext_resource type="Texture2D" uid="uid://bsbbrw2wfj4y4" path="res://Assets/Animations/Magicians/Baka/laugh_15.png" id="78_mncfm"]
+[ext_resource type="Texture2D" uid="uid://e0xyux1ryrpw" path="res://Assets/Animations/Magicians/Baka/laugh_16.png" id="79_1taeg"]
+[ext_resource type="Texture2D" uid="uid://b5buur4b2cgrw" path="res://Assets/Images/DefenceTowers/Magics/Towers/heart_close.png" id="107_2fod6"]
+
+[sub_resource type="Resource" id="Resource_gecd3"]
+script = ExtResource("2_38cfh")
+damage_low = 9
+damage_high = 9
+attack_speed = 1.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m3lxj"]
+atlas = ExtResource("5_2kmm6")
+region = Rect2(6, 6, 85, 85)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eneh3"]
+atlas = ExtResource("8_fecg7")
+region = Rect2(6, 6, 85, 85)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_e520i"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_53s5v")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_uwy6u"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("12_to34i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_l81mr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_oj4ff")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_ps2hb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_2gmlr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_tteut")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_23hxe")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_47jyi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_h5gbl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_isarb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_lp0ax")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_j56ag")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_88q3o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_v48gf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_p6s8b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_dvpft")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_w6u5g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_p0r7b")
+}],
+"loop": false,
+"name": &"curse",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("12_wyc3k")
+}],
+"loop": false,
+"name": &"idle_front",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("12_wyc3k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_ckewp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_xlu7m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_j33lc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_sbo5e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_lel4l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_nij2q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_felcq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_snmg7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_r563j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_7rahm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_0kwqw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_nqp0w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_sw6th")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_w30s7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_002yj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_l70n4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_u4gko")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_0a1np")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_p0ivm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_grpd3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_lqq5p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_foovb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_e484o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_iy282")
+}, {
+"duration": 1.0,
+"texture": ExtResource("37_pwnh3")
+}],
+"loop": false,
+"name": &"shoot_back",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("12_wyc3k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_ckewp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_xlu7m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_j33lc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_sbo5e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_lel4l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_nij2q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_felcq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_snmg7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_r563j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_7rahm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_0kwqw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_nqp0w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_sw6th")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_w30s7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_002yj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_l70n4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_u4gko")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_0a1np")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_p0ivm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_grpd3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_lqq5p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_foovb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_e484o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_iy282")
+}, {
+"duration": 1.0,
+"texture": ExtResource("37_pwnh3")
+}],
+"loop": false,
+"name": &"shoot_front",
+"speed": 45.0
+}]
+
+[sub_resource type="Animation" id="Animation_l8ytr"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MagicHeart:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_q7tsy"]
+resource_name = "Rotate"
+loop_mode = 1
+step = 0.1
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MagicHeart:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(1, 1),
+"points": PackedFloat32Array(0, 0, 0, 0, 0, 6.28319, 0, 0, 0, 0),
+"times": PackedFloat32Array(0, 1)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_i3pef"]
+_data = {
+"RESET": SubResource("Animation_l8ytr"),
+"Rotate": SubResource("Animation_q7tsy")
+}
+
+[sub_resource type="Animation" id="Animation_w714g"]
+resource_name = "Magic"
+loop_mode = 1
+step = 0.1
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(-23, -0.25, 0, 0.25, 0, -39, -0.25, 0, 0.25, 0, -23, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.5, 1)
+}
+
+[sub_resource type="Animation" id="Animation_umvui"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(-75, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_d40ft"]
+_data = {
+"Magic": SubResource("Animation_w714g"),
+"RESET": SubResource("Animation_umvui")
+}
+
+[sub_resource type="Animation" id="Animation_5wqn5"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(-6, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_irctf"]
+resource_name = "loop"
+loop_mode = 2
+step = 0.1
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 1)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(-6, -0.25, 0, 0.25, 0, 6, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 1)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2qggp"]
+_data = {
+"RESET": SubResource("Animation_5wqn5"),
+"loop": SubResource("Animation_irctf")
+}
+
+[sub_resource type="Animation" id="Animation_veawe"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Node2D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_swuk0"]
+resource_name = "loop"
+loop_mode = 1
+step = 0.1
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Node2D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(1, 1),
+"points": PackedFloat32Array(0, 0, 0, 0, 0, 6.28319, 0, 0, 0, 0),
+"times": PackedFloat32Array(0, 1)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_x8cfd"]
+_data = {
+"RESET": SubResource("Animation_veawe"),
+"loop": SubResource("Animation_swuk0")
+}
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_utgbr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("63_yur0a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("64_t20i6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("65_mfuvi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("66_e2klt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("67_7et8l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("68_end8i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("69_ca0me")
+}, {
+"duration": 1.0,
+"texture": ExtResource("70_w5jnw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("71_cwwbj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("72_84s31")
+}, {
+"duration": 1.0,
+"texture": ExtResource("73_s2cqy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("74_t7j13")
+}, {
+"duration": 1.0,
+"texture": ExtResource("75_ecfif")
+}, {
+"duration": 1.0,
+"texture": ExtResource("76_s7q5p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("77_ijua2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("78_mncfm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("79_1taeg")
+}],
+"loop": true,
+"name": &"default",
+"speed": 30.0
+}]
+
+[node name="BakaTower" node_paths=PackedStringArray("magician") groups=["snow"] instance=ExtResource("1_u846i")]
+start_data = SubResource("Resource_gecd3")
+magician = NodePath("TowerSprite/BakaMagician")
+tower_name = "智慧妖精塔"
+tower_texture = ExtResource("3_ec3e4")
+tower_id = 6
+tower_level = 4
+start_tower_range = 360
+tower_skill_levels = Array[int]([0, 0])
+
+[node name="TowerButton" parent="." index="2"]
+offset_top = -101.0
+
+[node name="Circle" parent="TowerUI" index="4"]
+position = Vector2(0, -50)
+
+[node name="SellButton" parent="TowerUI/Circle" index="0"]
+visible = false
+
+[node name="TowerSkillButton" parent="TowerUI/Circle" index="1" node_paths=PackedStringArray("linked_tower") instance=ExtResource("4_7or8q")]
+offset_top = -138.749
+offset_bottom = -53.7494
+texture_normal = SubResource("AtlasTexture_m3lxj")
+texture_pressed = SubResource("AtlasTexture_m3lxj")
+texture_hover = ExtResource("6_yhu2g")
+texture_disabled = ExtResource("7_62qvh")
+linked_tower = NodePath("../../..")
+skill_name = "变成笨蛋"
+skill_prices = Array[int]([99, 99, 99])
+skill_intro = PackedStringArray("把一名敌人变成笨蛋，持续9秒，效果持续期间敌人攻击力固定变为9-9。", "把一名敌人变成笨蛋，持续12秒，效果持续期间敌人攻击力固定变为9-9。", "把一名敌人变成笨蛋，持续15秒，效果持续期间敌人攻击力固定变为9-9。")
+skill_words = "Baka！"
+
+[node name="TowerSkillButton2" parent="TowerUI/Circle" index="2" node_paths=PackedStringArray("linked_tower") instance=ExtResource("4_7or8q")]
+offset_left = 56.2494
+offset_top = -138.75
+offset_right = 141.249
+offset_bottom = -53.7503
+texture_normal = SubResource("AtlasTexture_eneh3")
+texture_pressed = SubResource("AtlasTexture_eneh3")
+texture_hover = ExtResource("9_5g656")
+texture_disabled = ExtResource("10_84lfg")
+linked_tower = NodePath("../../..")
+skill_name = "数学小天才"
+skill_id = 1
+skill_prices = Array[int]([99, 99, 99])
+skill_intro = PackedStringArray("定身一名敌人并对其进行算术追问，2秒后嘲讽敌人并将敌人冻结9秒，冷却时间27秒。", "定身一名敌人并对其进行算术追问，2秒后嘲讽敌人并将敌人冻结9秒，冷却时间24秒。", "定身一名敌人并对其进行算术追问，2秒后嘲讽敌人并将敌人冻结9秒，冷却时间21秒。")
+skill_words = "Funky！Funky！"
+
+[node name="TowerSprite" parent="." index="7"]
+sprite_frames = SubResource("SpriteFrames_e520i")
+offset = Vector2(-6, -69)
+
+[node name="BakaMagician" type="AnimatedSprite2D" parent="TowerSprite" index="0" node_paths=PackedStringArray("summon_marker_pos_list", "tower")]
+position = Vector2(0, -89)
+sprite_frames = SubResource("SpriteFrames_uwy6u")
+animation = &"shoot_back"
+autoplay = "idle_front"
+script = ExtResource("38_jb3dw")
+summon_marker_pos_list = [NodePath("../Center/Node2D/Ice2/IceSprite"), NodePath("../Center/Node2D/Ice3/IceSprite"), NodePath("../Center/Node2D/Ice4/IceSprite"), NodePath("../Center/Node2D/Ice5/IceSprite")]
+baka_buff_scene = ExtResource("57_rj554")
+baka_buff_duration_list = Array[float]([9.0, 12.0, 15.0])
+skill2_colddown_time_list = Array[float]([27.0, 24.0, 21.0])
+dizness_buff_scene = ExtResource("58_4b370")
+baka_freeze_buff_scene = ExtResource("59_vby3h")
+tower = NodePath("../..")
+summon_frame = 13
+magic_bullet_scene = ExtResource("39_18jdv")
+
+[node name="MagicAnimationPlayer" type="AnimationPlayer" parent="TowerSprite/BakaMagician" index="0"]
+libraries = {
+"": SubResource("AnimationLibrary_i3pef")
+}
+autoplay = "Rotate"
+
+[node name="MagicHeart" type="Sprite2D" parent="TowerSprite/BakaMagician" index="1"]
+visible = false
+position = Vector2(1, -75)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("107_2fod6")
+region_enabled = true
+region_rect = Rect2(2, 1, 116, 113)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="TowerSprite/BakaMagician/MagicHeart" index="0"]
+libraries = {
+"": SubResource("AnimationLibrary_d40ft")
+}
+autoplay = "Magic"
+speed_scale = 0.8
+
+[node name="Skill1Timer" type="Timer" parent="TowerSprite/BakaMagician" index="2"]
+wait_time = 27.0
+one_shot = true
+
+[node name="BakaAudio" type="AudioStreamPlayer" parent="TowerSprite/BakaMagician" index="3"]
+stream = ExtResource("60_p6p2d")
+volume_db = -6.0
+bus = &"Sound"
+
+[node name="BoomAudio" type="AudioStreamPlayer" parent="TowerSprite/BakaMagician" index="4"]
+stream = ExtResource("61_mr1u5")
+volume_db = -2.0
+bus = &"Sound"
+
+[node name="Skill2Timer" type="Timer" parent="TowerSprite/BakaMagician" index="5"]
+one_shot = true
+
+[node name="Funky" type="AudioStreamPlayer" parent="TowerSprite/BakaMagician" index="6"]
+stream = ExtResource("62_huo5v")
+volume_db = -6.0
+bus = &"Sound"
+
+[node name="Center" type="Node2D" parent="TowerSprite" index="1"]
+position = Vector2(0, -73)
+scale = Vector2(1, 0.7)
+
+[node name="Node2D" type="Node2D" parent="TowerSprite/Center" index="0"]
+
+[node name="Ice2" type="Node2D" parent="TowerSprite/Center/Node2D" index="0"]
+position = Vector2(-62, 0)
+scale = Vector2(1, 1.2)
+
+[node name="IceSprite" type="Sprite2D" parent="TowerSprite/Center/Node2D/Ice2" index="0"]
+position = Vector2(0, -6)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("41_kefq3")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="TowerSprite/Center/Node2D/Ice2/IceSprite" index="0"]
+libraries = {
+"": SubResource("AnimationLibrary_2qggp")
+}
+autoplay = "loop"
+speed_scale = 1.2
+
+[node name="Ice3" type="Node2D" parent="TowerSprite/Center/Node2D" index="1"]
+position = Vector2(62, 0)
+scale = Vector2(1, 1.2)
+
+[node name="IceSprite" type="Sprite2D" parent="TowerSprite/Center/Node2D/Ice3" index="0"]
+position = Vector2(0, -6)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("41_kefq3")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="TowerSprite/Center/Node2D/Ice3/IceSprite" index="0"]
+libraries = {
+"": SubResource("AnimationLibrary_2qggp")
+}
+autoplay = "loop"
+speed_scale = 1.1
+
+[node name="Ice4" type="Node2D" parent="TowerSprite/Center/Node2D" index="2"]
+position = Vector2(0, -62)
+scale = Vector2(1, 1.2)
+
+[node name="IceSprite" type="Sprite2D" parent="TowerSprite/Center/Node2D/Ice4" index="0"]
+position = Vector2(0, -6)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("41_kefq3")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="TowerSprite/Center/Node2D/Ice4/IceSprite" index="0"]
+libraries = {
+"": SubResource("AnimationLibrary_2qggp")
+}
+autoplay = "loop"
+speed_scale = 0.9
+
+[node name="Ice5" type="Node2D" parent="TowerSprite/Center/Node2D" index="3"]
+position = Vector2(0, 62)
+scale = Vector2(1, 1.2)
+
+[node name="IceSprite" type="Sprite2D" parent="TowerSprite/Center/Node2D/Ice5" index="0"]
+position = Vector2(0, -6)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("41_kefq3")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="TowerSprite/Center/Node2D/Ice5/IceSprite" index="0"]
+libraries = {
+"": SubResource("AnimationLibrary_2qggp")
+}
+autoplay = "loop"
+speed_scale = 0.8
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="TowerSprite/Center" index="1"]
+libraries = {
+"": SubResource("AnimationLibrary_x8cfd")
+}
+autoplay = "loop"
+speed_scale = 0.5
+
+[node name="FunkySprite" type="AnimatedSprite2D" parent="TowerSprite" index="2"]
+visible = false
+position = Vector2(0, 18)
+sprite_frames = SubResource("SpriteFrames_utgbr")
+autoplay = "default"
+frame_progress = 0.350546
+offset = Vector2(0, -18)

@@ -1,0 +1,36 @@
+[gd_scene load_steps=11 format=3 uid="uid://cu3v0k3da8ybj"]
+
+[ext_resource type="PackedScene" uid="uid://c1rmis5jlhvqk" path="res://Scenes/Bullets/physics_arrow.tscn" id="1_s7cuv"]
+[ext_resource type="Script" path="res://Scripts/Bullets/hating_sniper_bullet.gd" id="2_x2ehl"]
+[ext_resource type="PackedScene" uid="uid://c5dmboabqckry" path="res://Scenes/Effects/lightning_effect.tscn" id="3_t16b3"]
+[ext_resource type="Texture2D" uid="uid://dg654lxv6iy78" path="res://Assets/Images/Bullets/子弹.png" id="3_wulpw"]
+[ext_resource type="Script" path="res://Scripts/Datas/float_saver.gd" id="4_d0iek"]
+[ext_resource type="Resource" uid="uid://bj5ojkftv6rwt" path="res://Library/TowerConfigs/ArcherTowers/HatingSniper/Skill2/snow_rate_lv1.tres" id="5_crnqm"]
+[ext_resource type="Resource" uid="uid://fp2tn8vefe3m" path="res://Library/TowerConfigs/ArcherTowers/HatingSniper/Skill2/snow_rate_lv2.tres" id="6_0v1an"]
+[ext_resource type="Resource" uid="uid://imb6rco73xt7" path="res://Library/TowerConfigs/ArcherTowers/HatingSniper/Skill2/snow_rate_lv3.tres" id="7_6fvj4"]
+[ext_resource type="Resource" uid="uid://1vnvx3rimd5l" path="res://Library/TowerConfigs/ArcherTowers/HatingSniper/Skill2/snow_rate_lv4.tres" id="8_ba5ea"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1yugq"]
+radius = 65.0077
+
+[node name="HatingSniperBullet" instance=ExtResource("1_s7cuv")]
+script = ExtResource("2_x2ehl")
+lightning_effect_scene = ExtResource("3_t16b3")
+snow_lightning_rate_list = Array[ExtResource("4_d0iek")]([ExtResource("5_crnqm"), ExtResource("6_0v1an"), ExtResource("7_6fvj4"), ExtResource("8_ba5ea")])
+tail_max_length = 50
+move_type = 1
+bullet_speed = 2600.0
+explosion = true
+
+[node name="BulletSprite" parent="." index="0"]
+texture = ExtResource("3_wulpw")
+
+[node name="Tail" parent="." index="3"]
+width = 8.0
+
+[node name="SnowLightningArea" type="Area2D" parent="." index="4"]
+collision_layer = 0
+collision_mask = 196704
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SnowLightningArea" index="0"]
+shape = SubResource("CircleShape2D_1yugq")
