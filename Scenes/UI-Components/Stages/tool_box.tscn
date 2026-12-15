@@ -1,4 +1,4 @@
-[gd_scene load_steps=57 format=3 uid="uid://cdijrqwndmk4c"]
+[gd_scene load_steps=58 format=3 uid="uid://cdijrqwndmk4c"]
 
 [ext_resource type="Texture2D" uid="uid://cbhpncqm7akka" path="res://Assets/Images/UI/ToolBoxImages/Crafting_Table_JE4_BE3.png" id="1_6h0is"]
 [ext_resource type="Script" path="res://Scripts/UI-Components/Stages/tool_box.gd" id="1_6njv5"]
@@ -41,6 +41,7 @@
 [ext_resource type="Texture2D" uid="uid://mlin2w0mkn7r" path="res://Assets/Images/UI/ToolBoxImages/Bombards/Bombard-LV4-1.png" id="27_xll5i"]
 [ext_resource type="Texture2D" uid="uid://cf5kaq3nsv3vh" path="res://Assets/Images/UI/ToolBoxImages/Bombards/Bombard-LV4-2.png" id="28_wtsok"]
 [ext_resource type="Texture2D" uid="uid://ba5vgsv2msfi1" path="res://Assets/Images/UI/ToolBoxImages/Bombards/Bombard-LV4-3.png" id="29_nq05e"]
+[ext_resource type="Texture2D" uid="uid://bv336e1wnagwm" path="res://Assets/Images/UI/ToolBoxImages/Magics/Magic-Baka.png" id="32_8ilbn"]
 [ext_resource type="Script" path="res://Scripts/UI-Components/Stages/confirm_layer.gd" id="35_fygac"]
 [ext_resource type="PackedScene" uid="uid://5wpq8h2i2s8m" path="res://Scenes/UI-Components/normal_button.tscn" id="35_u12jq"]
 [ext_resource type="Texture2D" uid="uid://c3uo3dx13rwd3" path="res://Assets/Images/UI/ToolBoxImages/Others/TraderShop.png" id="36_23d25"]
@@ -465,6 +466,15 @@ tower_name = "炼金术士"
 tower_texture = ExtResource("23_xyt3k")
 tower_skill_limit_list = Array[int]([3, 2])
 tower_skill_name_list = Array[String](["点金术", "粘稠液体"])
+
+[node name="TowerButton8" parent="PanelContainer/MarginContainer/MagicGroup/GridContainer" node_paths=PackedStringArray("tool_box_ui") instance=ExtResource("3_jtflk")]
+layout_mode = 2
+tool_box_ui = NodePath("../../../../..")
+tower_scene_path = "res://Scenes/DefenceTowers/MagicTower/baka_tower.tscn"
+tower_name = "智慧妖精塔"
+tower_texture = ExtResource("32_8ilbn")
+tower_skill_limit_list = Array[int]([3, 3])
+tower_skill_name_list = Array[String](["变成笨蛋", "数学小天才"])
 
 [node name="BombardGroup" type="ScrollContainer" parent="PanelContainer/MarginContainer"]
 visible = false

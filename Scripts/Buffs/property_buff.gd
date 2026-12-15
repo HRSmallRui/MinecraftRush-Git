@@ -19,7 +19,8 @@ enum PropertyType{
 
 enum OperationType{
 	Add, ##加法
-	Multiply ##乘法
+	Multiply, ##乘法
+	Replace
 }
 
 @export var buff_blocks: Array[PropertyBuffBlock]
