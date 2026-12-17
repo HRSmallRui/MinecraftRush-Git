@@ -31,6 +31,10 @@ func anim_offset():
 func frame_changed():
 	if ally_sprite.animation == "attack" and ally_sprite.frame == 9:
 		cause_damage()
+	if ally_sprite.animation == "far_attack" and ally_sprite.frame == 9:
+		far_attack_frame()
+		AudioManager.instance.shoot_audio_1.play()
+		far_attack_timer.start()
 	pass
 
 

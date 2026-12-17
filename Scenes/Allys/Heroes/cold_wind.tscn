@@ -1,4 +1,4 @@
-[gd_scene load_steps=301 format=3 uid="uid://bkyn8pp2ia0yi"]
+[gd_scene load_steps=302 format=3 uid="uid://bkyn8pp2ia0yi"]
 
 [ext_resource type="PackedScene" uid="uid://58cc8ohjp6pd" path="res://Scenes/Allys/Heroes/hero_class.tscn" id="1_h7mun"]
 [ext_resource type="Script" path="res://Scripts/Allys/Heroes/cold_wind.gd" id="2_1v2xk"]
@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://by6k8lweucrch" path="res://Assets/Animations/Heroes/ColdWind/attack_00.png" id="5_8be6i"]
 [ext_resource type="Texture2D" uid="uid://bld72fqjadghy" path="res://Assets/Animations/Heroes/ColdWind/attack_01.png" id="6_dd3rq"]
 [ext_resource type="Texture2D" uid="uid://iyecejnt35ay" path="res://Assets/Animations/Heroes/ColdWind/attack_02.png" id="7_2s6d0"]
+[ext_resource type="PackedScene" uid="uid://r0h1hssmid15" path="res://Scenes/Bullets/cold_wind_arrow.tscn" id="7_t7pv2"]
 [ext_resource type="Texture2D" uid="uid://clhllrx0inxgw" path="res://Assets/Animations/Heroes/ColdWind/attack_03.png" id="8_tklpw"]
 [ext_resource type="Texture2D" uid="uid://1v1s73sm5l0u" path="res://Assets/Animations/Heroes/ColdWind/attack_04.png" id="9_i5ggk"]
 [ext_resource type="Texture2D" uid="uid://be86elt8xit0y" path="res://Assets/Animations/Heroes/ColdWind/attack_05.png" id="10_p81cf"]
@@ -1241,14 +1242,22 @@ hero_property_block = ExtResource("3_hqgdm")
 ally_id = 12
 ally_name = "寒枫凌霜"
 ally_texture = ExtResource("3_yfevm")
+far_attack_bullet_scene = ExtResource("7_t7pv2")
 intercepting_range = 120
 rebirth_time = 24
 
 [node name="AllySprite" parent="UnitBody" index="0"]
-position = Vector2(10, -115)
+position = Vector2(10, -85)
 sprite_frames = SubResource("SpriteFrames_8hsye")
-animation = &"attack"
+animation = &"far_attack"
 autoplay = "idle"
+frame = 9
+
+[node name="FarAttackMarker" parent="UnitBody" index="8"]
+position = Vector2(65, -110)
+
+[node name="FarAttackMarkerFlip" parent="UnitBody" index="9"]
+position = Vector2(-65, -110)
 
 [node name="HeroTexture" parent="HeroUI/HeroUnitButton" index="1"]
 texture = ExtResource("297_0437n")
