@@ -1,9 +1,11 @@
-[gd_scene load_steps=299 format=3 uid="uid://bkyn8pp2ia0yi"]
+[gd_scene load_steps=301 format=3 uid="uid://bkyn8pp2ia0yi"]
 
 [ext_resource type="PackedScene" uid="uid://58cc8ohjp6pd" path="res://Scenes/Allys/Heroes/hero_class.tscn" id="1_h7mun"]
 [ext_resource type="Script" path="res://Scripts/Allys/Heroes/cold_wind.gd" id="2_1v2xk"]
+[ext_resource type="PackedScene" uid="uid://d6dcp0uy0gqu" path="res://Scenes/Buffs/ColdWind/cold_wind_slow_buff.tscn" id="3_ckbi2"]
 [ext_resource type="Resource" uid="uid://b27amixg6ysde" path="res://Library/Heroes/HeroPropertyBlocks/ColdWind.tres" id="3_hqgdm"]
 [ext_resource type="Texture2D" uid="uid://bgu1qorqye30t" path="res://Assets/Images/UI/InformationBar/Allys/Heroes/ColdWind.png" id="3_yfevm"]
+[ext_resource type="PackedScene" uid="uid://d0pchaht00y8h" path="res://Scenes/Buffs/ColdWind/cold_wind_freeze_buff.tscn" id="4_sj10j"]
 [ext_resource type="Texture2D" uid="uid://by6k8lweucrch" path="res://Assets/Animations/Heroes/ColdWind/attack_00.png" id="5_8be6i"]
 [ext_resource type="Texture2D" uid="uid://bld72fqjadghy" path="res://Assets/Animations/Heroes/ColdWind/attack_01.png" id="6_dd3rq"]
 [ext_resource type="Texture2D" uid="uid://iyecejnt35ay" path="res://Assets/Animations/Heroes/ColdWind/attack_02.png" id="7_2s6d0"]
@@ -1232,6 +1234,8 @@ animations = [{
 
 [node name="ColdWind" groups=["snow"] instance=ExtResource("1_h7mun")]
 script = ExtResource("2_1v2xk")
+passive_slow_buff_scene = ExtResource("3_ckbi2")
+passive_freeze_buff_scene = ExtResource("4_sj10j")
 heal_speeds = Array[int]([14, 16, 18, 20, 22, 24, 26, 28, 30, 32])
 hero_property_block = ExtResource("3_hqgdm")
 ally_id = 12

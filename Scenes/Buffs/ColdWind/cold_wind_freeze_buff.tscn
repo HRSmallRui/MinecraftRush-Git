@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3 uid="uid://d0pchaht00y8h"]
+
+[ext_resource type="PackedScene" uid="uid://b5d3sqw4i1g4n" path="res://Scenes/Buffs/normal_freeze_buff.tscn" id="1_rgvak"]
+[ext_resource type="PackedScene" uid="uid://8ekyiq718v3c" path="res://Scenes/Buffs/BuffComponents/color_buff_component.tscn" id="2_dvuqb"]
+
+[node name="ColdWindFreezeBuff" instance=ExtResource("1_rgvak")]
+duration = 3.0
+buff_tag = "ColdWindFreeze"
+
+[node name="ColorBuffComponent" parent="." index="0" node_paths=PackedStringArray("linked_buff") instance=ExtResource("2_dvuqb")]
+linked_buff = NodePath("..")
+buff_color = Color(0.501961, 1, 1, 1)
