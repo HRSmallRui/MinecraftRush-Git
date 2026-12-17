@@ -1,1 +1,30 @@
 extends Hero
+
+
+func anim_offset():
+	match ally_sprite.animation:
+		"idle","attack":
+			ally_sprite.position = Vector2(-40,-115) if ally_sprite.flip_h else Vector2(40,-115)
+		"die":
+			ally_sprite.position = Vector2(55,-80) if ally_sprite.flip_h else Vector2(-55,-80)
+		"far_attack":
+			ally_sprite.position = Vector2(-10,-80) if ally_sprite.flip_h else Vector2(10,-80)
+		"move":
+			ally_sprite.position = Vector2(20,-105) if ally_sprite.flip_h else Vector2(-25,-105)
+		"rebirth":
+			ally_sprite.position = Vector2(45,-145) if ally_sprite.flip_h else Vector2(-45,-145)
+		"skill1":
+			ally_sprite.position = Vector2(5,-175) if ally_sprite.flip_h else Vector2(-5,-175)
+		"skill2":
+			ally_sprite.position = Vector2(-35,-110) if ally_sprite.flip_h else Vector2(35,-110)
+		"skill3":
+			ally_sprite.position = Vector2(15,-250) if ally_sprite.flip_h else Vector2(-15,-250)
+		"skill4":
+			ally_sprite.position = Vector2(-15,-115) if ally_sprite.flip_h else Vector2(10,-115)
+	pass
+
+
+func frame_changed():
+	if ally_sprite.animation == "attack" and ally_sprite.frame == 9:
+		cause_damage()
+	pass
