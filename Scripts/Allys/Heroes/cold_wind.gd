@@ -17,6 +17,13 @@ extends Hero
 @export var skill2_first_damage_broken_rate: float
 @export var skill2_latter_damage_rate: float
 @export var skill2_dizness_duration: float
+@export_group("Skill3","skill3")
+@export var skill3_limit_count: int
+@export var skill3_damage_list: Array[DamageBlock]
+@export var skill3_duration_list: Array[FloatSaver]
+@export var skill3_slow_buff_scene: PackedScene
+@export var skill3_dot_damage: IntSaver
+@export var skill3_skill_area_scene: PackedScene
 
 @onready var skill_1_timer: Timer = $Skill1Timer
 @onready var skill_1_preparation_audio: AudioStreamPlayer = $Skill1PreparationAudio
@@ -25,6 +32,8 @@ extends Hero
 @onready var skill_1_relase_marker: Marker2D = $UnitBody/Skill1RelaseMarker
 @onready var skill_2_timer: Timer = $Skill2Timer
 @onready var skill_2_release_audio: AudioStreamPlayer = $Skill2ReleaseAudio
+@onready var skill_3_condition_area: Area2D = $UnitBody/Skill3ConditionArea
+@onready var skill_3_timer: Timer = $Skill3Timer
 
 var skill1_locked_pos: Vector2
 
@@ -66,6 +75,7 @@ func frame_changed():
 		far_attack_frame()
 		AudioManager.instance.shoot_audio_1.play()
 		far_attack_timer.start()
+	
 	if ally_sprite.animation == "skill1" and ally_sprite.frame == 20:
 		skill_1_release_audio.play()
 		skill_1_timer.start()
@@ -76,6 +86,7 @@ func frame_changed():
 		get_skill_exp(1)
 		var power_buff: PropertyBuff = skill1_angery_buff_scene.instantiate()
 		buffs.add_child(power_buff)
+	
 	if ally_sprite.animation == "skill2":
 		if ally_sprite.frame == 8 or ally_sprite.frame == 13 or ally_sprite.frame == 19  or ally_sprite.frame == 25:
 			var damage_rate: float = skill2_first_damage_rate_list[skill_levels[2]-1]
@@ -95,6 +106,11 @@ func frame_changed():
 				TextEffect.text_effect_show("重击！",TextEffect.TextEffectType.Barrack,summon_pos + Vector2(randf_range(-10,10),randf_range(-10,10)))
 				get_skill_exp(2)
 				current_intercepting_enemy.take_damage(damage,DataProcess.DamageType.ExplodeDamage,0,false,self,true,true)
+	
+	if ally_sprite.animation == "skill3" and ally_sprite.frame == 26:
+		skill3_release()
+		skill_3_timer.start()
+		get_skill_exp(3)
 	pass
 
 
@@ -111,16 +127,20 @@ func on_normal_attack_hit(enemy:Enemy):
 
 
 func idle_process():
-	if skill_levels[1] > 0 and skill_1_timer.is_stopped():
-		var target_enemy: Enemy = get_skill1_enemy()
-		if target_enemy != null:
-			skill1_locked_pos = target_enemy.position
-			translate_to_new_state(AllyState.SPECIAL)
-			ally_sprite.play("skill1")
-			ally_sprite.flip_h = target_enemy.position.x < position.x
-			skill_1_preparation_audio.play()
-			return
 	super()
+	if ally_sprite.animation == "idle":
+		if skill_levels[1] > 0 and skill_1_timer.is_stopped():
+			var target_enemy: Enemy = get_skill1_enemy()
+			if target_enemy != null:
+				skill1_locked_pos = target_enemy.position
+				translate_to_new_state(AllyState.SPECIAL)
+				ally_sprite.play("skill1")
+				ally_sprite.flip_h = target_enemy.position.x < position.x
+				skill_1_preparation_audio.play()
+				return
+		if skill_levels[3] > 0 and skill_3_timer.is_stopped() and skill_3_condition_area.get_overlapping_bodies().size() >= skill3_limit_count:
+			translate_to_new_state(AllyState.SPECIAL)
+			ally_sprite.play("skill3")
 	pass
 
 
@@ -139,6 +159,12 @@ func battle():
 			skill_2_timer.start()
 			normal_attack_timer.start()
 			return
+		
+		if skill_levels[3] > 0 and skill_3_timer.is_stopped():
+			translate_to_new_state(AllyState.SPECIAL)
+			ally_sprite.play("skill3")
+			return
+		
 	super()
 	pass
 
@@ -161,3 +187,11 @@ func get_skill1_enemy() -> Enemy:
 				if back_enemy == null: back_enemy = enemy
 				else: back_enemy = enemy if enemy.current_data.health > back_enemy.current_data.health else back_enemy
 		return back_enemy
+
+
+func skill3_release():
+	var skill_area: SkillConditionArea2D = skill3_skill_area_scene.instantiate()
+	skill_area.skill_level = skill_levels[3]
+	skill_area.position = position
+	Stage.instance.bullets.add_child(skill_area)
+	pass

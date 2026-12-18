@@ -1,4 +1,4 @@
-[gd_scene load_steps=313 format=3 uid="uid://bkyn8pp2ia0yi"]
+[gd_scene load_steps=324 format=3 uid="uid://bkyn8pp2ia0yi"]
 
 [ext_resource type="PackedScene" uid="uid://58cc8ohjp6pd" path="res://Scenes/Allys/Heroes/hero_class.tscn" id="1_h7mun"]
 [ext_resource type="Script" path="res://Scripts/Allys/Heroes/cold_wind.gd" id="2_1v2xk"]
@@ -22,15 +22,26 @@
 [ext_resource type="Texture2D" uid="uid://be86elt8xit0y" path="res://Assets/Animations/Heroes/ColdWind/attack_05.png" id="10_p81cf"]
 [ext_resource type="Texture2D" uid="uid://dige6wvkoa5fx" path="res://Assets/Animations/Heroes/ColdWind/attack_06.png" id="11_srbfr"]
 [ext_resource type="Texture2D" uid="uid://8vrq15nld8fb" path="res://Assets/Animations/Heroes/ColdWind/attack_07.png" id="12_d1fo3"]
+[ext_resource type="Script" path="res://Library/Heroes/damage_block.gd" id="12_f7cka"]
 [ext_resource type="Texture2D" uid="uid://b0oojnvyoys6d" path="res://Assets/Animations/Heroes/ColdWind/attack_08.png" id="13_0v4wn"]
+[ext_resource type="Resource" uid="uid://bg0sp0xm0nqbk" path="res://Library/Heroes/HeroConfigs/ColdWind/Skill3/skill3_damage_lv1.tres" id="13_istsp"]
+[ext_resource type="Script" path="res://Scripts/Datas/float_saver.gd" id="13_seslm"]
 [ext_resource type="Texture2D" uid="uid://b67nxidyfex1n" path="res://Assets/Animations/Heroes/ColdWind/attack_09.png" id="14_dhdlo"]
+[ext_resource type="Resource" uid="uid://85o2xtgwbury" path="res://Library/Heroes/HeroConfigs/ColdWind/Skill3/skill3_damage_lv2.tres" id="14_g0etc"]
+[ext_resource type="Resource" uid="uid://0emrjwm1wo1h" path="res://Library/Heroes/HeroConfigs/ColdWind/Skill3/skill3_damage_lv3.tres" id="15_cfw83"]
 [ext_resource type="Texture2D" uid="uid://hwxc157sqqf4" path="res://Assets/Animations/Heroes/ColdWind/attack_10.png" id="15_r80ua"]
 [ext_resource type="Texture2D" uid="uid://ctklf50fylsm" path="res://Assets/Animations/Heroes/ColdWind/attack_11.png" id="16_y4eqx"]
+[ext_resource type="Resource" uid="uid://n73ierbihyks" path="res://Library/Heroes/HeroConfigs/ColdWind/Skill3/skill3_duration_lv1.tres" id="17_0v3x7"]
 [ext_resource type="Texture2D" uid="uid://dof7rgq225lk" path="res://Assets/Animations/Heroes/ColdWind/attack_12.png" id="17_77igg"]
+[ext_resource type="Resource" uid="uid://b8gbxkini7eol" path="res://Library/Heroes/HeroConfigs/ColdWind/Skill3/skill3_duration_lv2.tres" id="18_73jut"]
 [ext_resource type="Texture2D" uid="uid://cp3vjc6244rr3" path="res://Assets/Animations/Heroes/ColdWind/attack_13.png" id="18_bc8mn"]
+[ext_resource type="Resource" uid="uid://tb7nmr4qth17" path="res://Library/Heroes/HeroConfigs/ColdWind/Skill3/skill3_duration_lv3.tres" id="19_0xfmd"]
 [ext_resource type="Texture2D" uid="uid://dt6s1supj2h7n" path="res://Assets/Animations/Heroes/ColdWind/attack_14.png" id="19_jf8u3"]
+[ext_resource type="PackedScene" uid="uid://ukl1ho4pbw8f" path="res://Scenes/Buffs/ColdWind/cold_wind_skill_slow_buff.tscn" id="20_5u7tu"]
 [ext_resource type="Texture2D" uid="uid://h1nxuwhskh06" path="res://Assets/Animations/Heroes/ColdWind/attack_15.png" id="20_f6gig"]
+[ext_resource type="Resource" uid="uid://ctbsk0rwlufrw" path="res://Library/Heroes/HeroConfigs/ColdWind/Skill3/skill3_dot_damage.tres" id="20_pwebc"]
 [ext_resource type="Texture2D" uid="uid://bq7cmfkc7wkhq" path="res://Assets/Animations/Heroes/ColdWind/attack_16.png" id="21_6hy8j"]
+[ext_resource type="PackedScene" uid="uid://dhjh20h7pu8fn" path="res://Scenes/Skills/cold_wind_skill_3_area.tscn" id="21_yywct"]
 [ext_resource type="Texture2D" uid="uid://dga6ik8mprglt" path="res://Assets/Animations/Heroes/ColdWind/attack_17.png" id="22_ml70j"]
 [ext_resource type="Texture2D" uid="uid://4hteht61ncnb" path="res://Assets/Animations/Heroes/ColdWind/attack_18.png" id="23_pqt67"]
 [ext_resource type="Texture2D" uid="uid://c4a8o078eeuq2" path="res://Assets/Animations/Heroes/ColdWind/attack_19.png" id="24_27wsp"]
@@ -1260,6 +1271,12 @@ skill2_first_damage_rate_list = Array[float]([0.2, 0.3, 0.4])
 skill2_first_damage_broken_rate = 0.2
 skill2_latter_damage_rate = 1.2
 skill2_dizness_duration = 2.0
+skill3_limit_count = 2
+skill3_damage_list = Array[ExtResource("12_f7cka")]([ExtResource("13_istsp"), ExtResource("14_g0etc"), ExtResource("15_cfw83")])
+skill3_duration_list = Array[ExtResource("13_seslm")]([ExtResource("17_0v3x7"), ExtResource("18_73jut"), ExtResource("19_0xfmd")])
+skill3_slow_buff_scene = ExtResource("20_5u7tu")
+skill3_dot_damage = ExtResource("20_pwebc")
+skill3_skill_area_scene = ExtResource("21_yywct")
 heal_speeds = Array[int]([14, 16, 18, 20, 22, 24, 26, 28, 30, 32])
 hero_property_block = ExtResource("3_hqgdm")
 skill1_exp_get = Array[int]([240, 280, 320])
@@ -1274,9 +1291,8 @@ rebirth_time = 24
 [node name="AllySprite" parent="UnitBody" index="0"]
 position = Vector2(45, -110)
 sprite_frames = SubResource("SpriteFrames_8hsye")
-animation = &"skill2"
+animation = &"skill3"
 autoplay = "idle"
-frame = 38
 
 [node name="Skill1ConditionArea" type="Area2D" parent="UnitBody" index="8"]
 scale = Vector2(3.2, 3.2)
@@ -1286,13 +1302,21 @@ collision_mask = 32
 [node name="SkillAreaCollisionShape" parent="UnitBody/Skill1ConditionArea" index="0" instance=ExtResource("305_2s7nc")]
 scale = Vector2(5, 3.5)
 
-[node name="FarAttackMarker" parent="UnitBody" index="9"]
+[node name="Skill3ConditionArea" type="Area2D" parent="UnitBody" index="9"]
+scale = Vector2(2, 2)
+collision_layer = 0
+collision_mask = 32
+
+[node name="SkillAreaCollisionShape" parent="UnitBody/Skill3ConditionArea" index="0" instance=ExtResource("305_2s7nc")]
+scale = Vector2(5, 3.5)
+
+[node name="FarAttackMarker" parent="UnitBody" index="10"]
 position = Vector2(65, -110)
 
-[node name="FarAttackMarkerFlip" parent="UnitBody" index="10"]
+[node name="FarAttackMarkerFlip" parent="UnitBody" index="11"]
 position = Vector2(-65, -110)
 
-[node name="Skill1RelaseMarker" type="Marker2D" parent="UnitBody" index="12"]
+[node name="Skill1RelaseMarker" type="Marker2D" parent="UnitBody" index="13"]
 position = Vector2(0, -290)
 
 [node name="HeroTexture" parent="HeroUI/HeroUnitButton" index="1"]
@@ -1311,10 +1335,14 @@ stream = ExtResource("302_0uih5")
 bus = &"Sound"
 
 [node name="Skill2Timer" type="Timer" parent="." index="12"]
-wait_time = 6.0
+wait_time = 5.0
 one_shot = true
 
 [node name="Skill2ReleaseAudio" type="AudioStreamPlayer" parent="." index="13"]
 stream = ExtResource("311_bak4h")
 volume_db = -6.0
 bus = &"Sound"
+
+[node name="Skill3Timer" type="Timer" parent="." index="14"]
+wait_time = 30.0
+one_shot = true
