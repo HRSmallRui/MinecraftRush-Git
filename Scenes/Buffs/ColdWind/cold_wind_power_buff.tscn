@@ -1,0 +1,27 @@
+[gd_scene load_steps=6 format=3 uid="uid://0q4d4du6t2xo"]
+
+[ext_resource type="PackedScene" uid="uid://bjfa3t67tpsbr" path="res://Scenes/Buffs/property_buff.tscn" id="1_td1y0"]
+[ext_resource type="Script" path="res://Scripts/Buffs/property_buff_block.gd" id="2_ax08y"]
+[ext_resource type="Script" path="res://Scripts/Classes/potion_particle_leader.gd" id="3_nd1b2"]
+
+[sub_resource type="Resource" id="Resource_xnnts"]
+script = ExtResource("2_ax08y")
+property_type = 3
+operation_type = 1
+operation_data = 0.8
+
+[sub_resource type="Resource" id="Resource_7cn8i"]
+script = ExtResource("2_ax08y")
+property_type = 4
+operation_type = 1
+operation_data = 0.8
+
+[node name="ColdWindPowerBuff" instance=ExtResource("1_td1y0")]
+buff_blocks = Array[ExtResource("2_ax08y")]([SubResource("Resource_xnnts"), SubResource("Resource_7cn8i")])
+duration = 10.0
+buff_tag = "ColdWindPowerBuff"
+
+[node name="PotionParticleLeader" type="Node2D" parent="." index="0" node_paths=PackedStringArray("buff_vehicle")]
+script = ExtResource("3_nd1b2")
+potion_color = Color(1, 0, 0, 1)
+buff_vehicle = NodePath("..")

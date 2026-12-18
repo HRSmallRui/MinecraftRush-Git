@@ -10,6 +10,8 @@ extends Hero
 @export var skill1_limit_count: int
 @export var skill1_normaled_damage_list: Array[IntSaver]
 @export var skill1_angery_buff_scene: PackedScene
+@export_group("Skill2","skill2")
+
 
 @onready var skill_1_timer: Timer = $Skill1Timer
 @onready var skill_1_preparation_audio: AudioStreamPlayer = $Skill1PreparationAudio
@@ -60,14 +62,13 @@ func frame_changed():
 	if ally_sprite.animation == "skill1" and ally_sprite.frame == 20:
 		skill_1_release_audio.play()
 		skill_1_timer.start()
-		var target_enemy: Enemy = get_skill1_enemy()
-		if target_enemy != null:
-			skill1_locked_pos = target_enemy.position
 		ally_sprite.flip_h = skill1_locked_pos.x < position.x
 		var skill1_bullet: Bullet = summon_bullet(skill1_bullet_scene,skill_1_relase_marker.global_position,skill1_locked_pos,0,DataProcess.DamageType.PhysicsDamage)
 		skill1_bullet.special_skill_level = skill_levels[1]
 		Stage.instance.bullets.add_child(skill1_bullet)
 		get_skill_exp(1)
+		var power_buff: PropertyBuff = skill1_angery_buff_scene.instantiate()
+		buffs.add_child(power_buff)
 	pass
 
 
@@ -98,6 +99,13 @@ func idle_process():
 
 
 func battle():
+	if skill_levels[1] > 0 and skill_1_timer.is_stopped() and current_intercepting_enemy != null:
+		if current_intercepting_enemy.current_data.health >= skill1_limit_health:
+			skill1_locked_pos = current_intercepting_enemy.position
+			translate_to_new_state(AllyState.SPECIAL)
+			ally_sprite.play("skill1")
+			ally_sprite.flip_h = skill1_locked_pos.x < position.x
+			skill_1_preparation_audio.play()
 	super()
 	pass
 
