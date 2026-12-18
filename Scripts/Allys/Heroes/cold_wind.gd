@@ -1,5 +1,6 @@
 extends Hero
 
+@export var dizness_buff_scene: PackedScene
 @export_group("Passive","passive")
 @export var passive_slow_buff_scene: PackedScene
 @export var passive_freeze_buff_scene: PackedScene
@@ -11,13 +12,19 @@ extends Hero
 @export var skill1_normaled_damage_list: Array[IntSaver]
 @export var skill1_angery_buff_scene: PackedScene
 @export_group("Skill2","skill2")
-
+@export var skill2_release_possible: float
+@export var skill2_first_damage_rate_list: Array[float]
+@export var skill2_first_damage_broken_rate: float
+@export var skill2_latter_damage_rate: float
+@export var skill2_dizness_duration: float
 
 @onready var skill_1_timer: Timer = $Skill1Timer
 @onready var skill_1_preparation_audio: AudioStreamPlayer = $Skill1PreparationAudio
 @onready var skill_1_release_audio: AudioStreamPlayer = $Skill1ReleaseAudio
 @onready var skill_1_condition_area: Area2D = $UnitBody/Skill1ConditionArea
 @onready var skill_1_relase_marker: Marker2D = $UnitBody/Skill1RelaseMarker
+@onready var skill_2_timer: Timer = $Skill2Timer
+@onready var skill_2_release_audio: AudioStreamPlayer = $Skill2ReleaseAudio
 
 var skill1_locked_pos: Vector2
 
@@ -69,6 +76,25 @@ func frame_changed():
 		get_skill_exp(1)
 		var power_buff: PropertyBuff = skill1_angery_buff_scene.instantiate()
 		buffs.add_child(power_buff)
+	if ally_sprite.animation == "skill2":
+		if ally_sprite.frame == 8 or ally_sprite.frame == 13 or ally_sprite.frame == 19  or ally_sprite.frame == 25:
+			var damage_rate: float = skill2_first_damage_rate_list[skill_levels[2]-1]
+			current_data.near_damage_low *= damage_rate
+			current_data.near_damage_high *= damage_rate
+			cause_damage(0,DataProcess.DamageType.PhysicsDamage,skill2_first_damage_broken_rate)
+			current_data.update_near_damage()
+		if ally_sprite.frame == 38:
+			skill_2_release_audio.play()
+			var damage: int = randi_range(current_data.near_damage_low,current_data.near_damage_high) * skill2_latter_damage_rate
+			if current_intercepting_enemy != null:
+				var dizness_buff: DiznessBuff = dizness_buff_scene.instantiate()
+				dizness_buff.buff_tag = "ColdWindDizness"
+				dizness_buff.duration = skill2_dizness_duration
+				current_intercepting_enemy.buffs.add_child(dizness_buff)
+				var summon_pos: Vector2 = current_intercepting_enemy.hurt_box.global_position
+				TextEffect.text_effect_show("重击！",TextEffect.TextEffectType.Barrack,summon_pos + Vector2(randf_range(-10,10),randf_range(-10,10)))
+				get_skill_exp(2)
+				current_intercepting_enemy.take_damage(damage,DataProcess.DamageType.ExplodeDamage,0,false,self,true,true)
 	pass
 
 
@@ -99,13 +125,20 @@ func idle_process():
 
 
 func battle():
-	if skill_levels[1] > 0 and skill_1_timer.is_stopped() and current_intercepting_enemy != null:
-		if current_intercepting_enemy.current_data.health >= skill1_limit_health:
-			skill1_locked_pos = current_intercepting_enemy.position
-			translate_to_new_state(AllyState.SPECIAL)
-			ally_sprite.play("skill1")
-			ally_sprite.flip_h = skill1_locked_pos.x < position.x
-			skill_1_preparation_audio.play()
+	if ally_sprite.animation == "idle":
+		if skill_levels[1] > 0 and skill_1_timer.is_stopped() and current_intercepting_enemy != null:
+			if current_intercepting_enemy.current_data.health >= skill1_limit_health:
+				skill1_locked_pos = current_intercepting_enemy.position
+				translate_to_new_state(AllyState.SPECIAL)
+				ally_sprite.play("skill1")
+				ally_sprite.flip_h = skill1_locked_pos.x < position.x
+				skill_1_preparation_audio.play()
+				return
+		if skill_levels[2] > 0 and skill_2_timer.is_stopped() and randf() < skill2_release_possible and normal_attack_timer.is_stopped():
+			ally_sprite.play("skill2")
+			skill_2_timer.start()
+			normal_attack_timer.start()
+			return
 	super()
 	pass
 
