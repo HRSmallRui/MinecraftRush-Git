@@ -1,4 +1,4 @@
-[gd_scene load_steps=302 format=3 uid="uid://bkyn8pp2ia0yi"]
+[gd_scene load_steps=310 format=3 uid="uid://bkyn8pp2ia0yi"]
 
 [ext_resource type="PackedScene" uid="uid://58cc8ohjp6pd" path="res://Scenes/Allys/Heroes/hero_class.tscn" id="1_h7mun"]
 [ext_resource type="Script" path="res://Scripts/Allys/Heroes/cold_wind.gd" id="2_1v2xk"]
@@ -7,9 +7,14 @@
 [ext_resource type="Texture2D" uid="uid://bgu1qorqye30t" path="res://Assets/Images/UI/InformationBar/Allys/Heroes/ColdWind.png" id="3_yfevm"]
 [ext_resource type="PackedScene" uid="uid://d0pchaht00y8h" path="res://Scenes/Buffs/ColdWind/cold_wind_freeze_buff.tscn" id="4_sj10j"]
 [ext_resource type="Texture2D" uid="uid://by6k8lweucrch" path="res://Assets/Animations/Heroes/ColdWind/attack_00.png" id="5_8be6i"]
+[ext_resource type="Script" path="res://Scripts/Datas/int_saver.gd" id="5_fr3uq"]
+[ext_resource type="PackedScene" uid="uid://dmy1sbgx12x0i" path="res://Scenes/Bullets/cold_wind_skill_1_bullet.tscn" id="5_n0ggi"]
 [ext_resource type="Texture2D" uid="uid://bld72fqjadghy" path="res://Assets/Animations/Heroes/ColdWind/attack_01.png" id="6_dd3rq"]
+[ext_resource type="Resource" path="res://Library/Heroes/HeroConfigs/ColdWind/Skill1/skill1_damage_lv1.tres" id="6_ogryc"]
 [ext_resource type="Texture2D" uid="uid://iyecejnt35ay" path="res://Assets/Animations/Heroes/ColdWind/attack_02.png" id="7_2s6d0"]
+[ext_resource type="Resource" path="res://Library/Heroes/HeroConfigs/ColdWind/Skill1/skill1_damage_lv2.tres" id="7_862id"]
 [ext_resource type="PackedScene" uid="uid://r0h1hssmid15" path="res://Scenes/Bullets/cold_wind_arrow.tscn" id="7_t7pv2"]
+[ext_resource type="Resource" path="res://Library/Heroes/HeroConfigs/ColdWind/Skill1/skill1_damage_lv3.tres" id="8_hqbi6"]
 [ext_resource type="Texture2D" uid="uid://clhllrx0inxgw" path="res://Assets/Animations/Heroes/ColdWind/attack_03.png" id="8_tklpw"]
 [ext_resource type="Texture2D" uid="uid://1v1s73sm5l0u" path="res://Assets/Animations/Heroes/ColdWind/attack_04.png" id="9_i5ggk"]
 [ext_resource type="Texture2D" uid="uid://be86elt8xit0y" path="res://Assets/Animations/Heroes/ColdWind/attack_05.png" id="10_p81cf"]
@@ -300,6 +305,9 @@
 [ext_resource type="Texture2D" uid="uid://c7l3yfj53ht6k" path="res://Assets/Animations/Heroes/ColdWind/skill4_34.png" id="295_hp7wv"]
 [ext_resource type="Texture2D" uid="uid://taqwx6ln16pe" path="res://Assets/Animations/Heroes/ColdWind/skill4_35.png" id="296_5t035"]
 [ext_resource type="Texture2D" uid="uid://cd6hvvadtvrfu" path="res://Assets/Images/UI/HeroHall/HeadTexs/寒枫凌霜.png" id="297_0437n"]
+[ext_resource type="AudioStream" uid="uid://b6k07hqofnnxa" path="res://Assets/Sounds/FXs/Heroes/Fuchen/护盾.wav" id="301_fgrk6"]
+[ext_resource type="AudioStream" uid="uid://cmmj2l1nab8cn" path="res://Assets/Sounds/FXs/Heroes/ColdWind/throw_weapon.ogg" id="302_0uih5"]
+[ext_resource type="PackedScene" uid="uid://deshgpqyjlmtn" path="res://Scenes/Classes/skill_area_collision_shape.tscn" id="305_2s7nc"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_8hsye"]
 animations = [{
@@ -1237,8 +1245,15 @@ animations = [{
 script = ExtResource("2_1v2xk")
 passive_slow_buff_scene = ExtResource("3_ckbi2")
 passive_freeze_buff_scene = ExtResource("4_sj10j")
+skill1_cold_time_list = Array[float]([44.0, 40.0, 38.0])
+skill1_limit_health = 300
+skill1_bullet_scene = ExtResource("5_n0ggi")
+skill1_limit_count = 3
+skill1_normaled_damage_list = Array[ExtResource("5_fr3uq")]([ExtResource("6_ogryc"), ExtResource("7_862id"), ExtResource("8_hqbi6")])
+skill1_angery_buff_scene = null
 heal_speeds = Array[int]([14, 16, 18, 20, 22, 24, 26, 28, 30, 32])
 hero_property_block = ExtResource("3_hqgdm")
+skill1_exp_get = Array[int]([240, 280, 320])
 ally_id = 12
 ally_name = "寒枫凌霜"
 ally_texture = ExtResource("3_yfevm")
@@ -1247,17 +1262,40 @@ intercepting_range = 120
 rebirth_time = 24
 
 [node name="AllySprite" parent="UnitBody" index="0"]
-position = Vector2(10, -85)
+position = Vector2(-5, -175)
 sprite_frames = SubResource("SpriteFrames_8hsye")
-animation = &"far_attack"
+animation = &"skill1"
 autoplay = "idle"
-frame = 9
+frame = 18
 
-[node name="FarAttackMarker" parent="UnitBody" index="8"]
+[node name="Skill1ConditionArea" type="Area2D" parent="UnitBody" index="8"]
+scale = Vector2(2.8, 2.8)
+collision_layer = 0
+collision_mask = 32
+
+[node name="SkillAreaCollisionShape" parent="UnitBody/Skill1ConditionArea" index="0" instance=ExtResource("305_2s7nc")]
+scale = Vector2(5, 3.5)
+
+[node name="FarAttackMarker" parent="UnitBody" index="9"]
 position = Vector2(65, -110)
 
-[node name="FarAttackMarkerFlip" parent="UnitBody" index="9"]
+[node name="FarAttackMarkerFlip" parent="UnitBody" index="10"]
 position = Vector2(-65, -110)
+
+[node name="Skill1RelaseMarker" type="Marker2D" parent="UnitBody" index="12"]
+position = Vector2(0, -290)
 
 [node name="HeroTexture" parent="HeroUI/HeroUnitButton" index="1"]
 texture = ExtResource("297_0437n")
+
+[node name="Skill1Timer" type="Timer" parent="." index="9"]
+one_shot = true
+
+[node name="Skill1PreparationAudio" type="AudioStreamPlayer" parent="." index="10"]
+stream = ExtResource("301_fgrk6")
+volume_db = -5.0
+bus = &"Sound"
+
+[node name="Skill1ReleaseAudio" type="AudioStreamPlayer" parent="." index="11"]
+stream = ExtResource("302_0uih5")
+bus = &"Sound"
