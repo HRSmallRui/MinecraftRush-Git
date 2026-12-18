@@ -1,4 +1,4 @@
-[gd_scene load_steps=105 format=3 uid="uid://66ipi8u04xnk"]
+[gd_scene load_steps=106 format=3 uid="uid://66ipi8u04xnk"]
 
 [ext_resource type="Script" path="res://Scripts/UI-Components/Extra/bed_ui.gd" id="1_ya1wa"]
 [ext_resource type="FontFile" uid="uid://b0ev28ueo51cu" path="res://Assets/Fonts/5_Minecraft AE(支持中文).ttf" id="2_0wcd2"]
@@ -27,6 +27,7 @@
 [ext_resource type="Texture2D" uid="uid://dqrq6oovwd4k" path="res://Assets/Images/UI/Upgrade/Reinforce.png" id="23_kehq2"]
 [ext_resource type="Texture2D" uid="uid://cc1jewnmvveus" path="res://Assets/Images/Stages/DigitalFightingStages/DigitalFightingStage1/DigitalFightingStage1-view.png" id="24_p2s62"]
 [ext_resource type="Texture2D" uid="uid://dmicwrk5uv4w6" path="res://Assets/Images/UI/pause_continue_hover.png" id="26_3i8xt"]
+[ext_resource type="Texture2D" uid="uid://cd6hvvadtvrfu" path="res://Assets/Images/UI/HeroHall/HeadTexs/寒枫凌霜.png" id="27_fmsth"]
 [ext_resource type="PackedScene" uid="uid://5wpq8h2i2s8m" path="res://Scenes/UI-Components/normal_button.tscn" id="28_wt5ed"]
 [ext_resource type="PackedScene" uid="uid://dxl7aht8d3o6i" path="res://Scenes/UI-Components/Extra/Bed/enemy_summon_editor.tscn" id="29_056j3"]
 [ext_resource type="Texture2D" uid="uid://bcglomkfwq15i" path="res://Assets/Images/UI/Upgrade/Archer.png" id="30_1cdke"]
@@ -562,6 +563,14 @@ texture_normal = ExtResource("13_cbuk7")
 script = ExtResource("15_mgeqs")
 hero_id = 11
 
+[node name="HeroSelectButton12" type="TextureButton" parent="SelectHeroUI/HeroScrollContainer/VBoxContainer"]
+layout_mode = 2
+focus_mode = 0
+mouse_filter = 1
+texture_normal = ExtResource("27_fmsth")
+script = ExtResource("15_mgeqs")
+hero_id = 12
+
 [node name="HeroSelectButton9" type="TextureButton" parent="SelectHeroUI/HeroScrollContainer/VBoxContainer"]
 layout_mode = 2
 focus_mode = 0
@@ -638,6 +647,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Skills" type="HBoxContainer" parent="TechIntroPanel"]
+layout_mode = 0
 offset_left = 340.0
 offset_top = 607.0
 offset_right = 1438.0
@@ -1071,6 +1081,7 @@ icon_alignment = 1
 [connection signal="hero_select" from="SelectHeroUI/HeroScrollContainer/VBoxContainer/HeroSelectButton5" to="." method="_on_hero_select_button_hero_select"]
 [connection signal="hero_select" from="SelectHeroUI/HeroScrollContainer/VBoxContainer/HeroSelectButton6" to="." method="_on_hero_select_button_hero_select"]
 [connection signal="hero_select" from="SelectHeroUI/HeroScrollContainer/VBoxContainer/HeroSelectButton11" to="." method="_on_hero_select_button_hero_select"]
+[connection signal="hero_select" from="SelectHeroUI/HeroScrollContainer/VBoxContainer/HeroSelectButton12" to="." method="_on_hero_select_button_hero_select"]
 [connection signal="hero_select" from="SelectHeroUI/HeroScrollContainer/VBoxContainer/HeroSelectButton9" to="." method="_on_hero_select_button_hero_select"]
 [connection signal="pressed" from="StageSelectUI/LeftButton" to="." method="_on_left_button_pressed"]
 [connection signal="pressed" from="StageSelectUI/RightButton" to="." method="_on_right_button_pressed"]
