@@ -24,6 +24,11 @@ extends Hero
 @export var skill3_slow_buff_scene: PackedScene
 @export var skill3_dot_damage: IntSaver
 @export var skill3_skill_area_scene: PackedScene
+@export_group("Skill4","skill4")
+@export var skill4_normal_percentage_rate_list: Array[FloatSaver]
+@export var skill4_miniboss_percentage_rate_list: Array[FloatSaver]
+@export var skill4_bullet_scene: PackedScene
+@export var skill4_normaled_damage_rate: float
 
 @onready var skill_1_timer: Timer = $Skill1Timer
 @onready var skill_1_preparation_audio: AudioStreamPlayer = $Skill1PreparationAudio
@@ -34,8 +39,11 @@ extends Hero
 @onready var skill_2_release_audio: AudioStreamPlayer = $Skill2ReleaseAudio
 @onready var skill_3_condition_area: Area2D = $UnitBody/Skill3ConditionArea
 @onready var skill_3_timer: Timer = $Skill3Timer
+@onready var skill_4_timer: Timer = $Skill4Timer
+@onready var skill_4_preparation_audio: AudioStreamPlayer = $Skill4PreparationAudio
 
 var skill1_locked_pos: Vector2
+var skill4_locked_pos: Vector2
 
 
 func _ready() -> void:
@@ -111,6 +119,11 @@ func frame_changed():
 		skill3_release()
 		skill_3_timer.start()
 		get_skill_exp(3)
+	
+	if ally_sprite.animation == "skill4" and ally_sprite.frame == 24:
+		skill_4_timer.start()
+		get_skill_exp(4)
+		skill4_release()
 	pass
 
 
@@ -129,6 +142,15 @@ func on_normal_attack_hit(enemy:Enemy):
 func idle_process():
 	super()
 	if ally_sprite.animation == "idle":
+		if skill_levels[4] > 0 and skill_4_timer.is_stopped() and far_attack_area.has_overlapping_bodies():
+			var target_enemy: Enemy = get_skill4_enemy()
+			if target_enemy != null:
+				skill4_locked_pos = target_enemy.hurt_box.global_position
+				ally_sprite.flip_h = skill4_locked_pos.x < position.x
+				ally_sprite.play("skill4")
+				skill_4_preparation_audio.play()
+				return
+		
 		if skill_levels[1] > 0 and skill_1_timer.is_stopped():
 			var target_enemy: Enemy = get_skill1_enemy()
 			if target_enemy != null:
@@ -141,6 +163,7 @@ func idle_process():
 		if skill_levels[3] > 0 and skill_3_timer.is_stopped() and skill_3_condition_area.get_overlapping_bodies().size() >= skill3_limit_count:
 			translate_to_new_state(AllyState.SPECIAL)
 			ally_sprite.play("skill3")
+			return
 	pass
 
 
@@ -194,4 +217,36 @@ func skill3_release():
 	skill_area.skill_level = skill_levels[3]
 	skill_area.position = position
 	Stage.instance.bullets.add_child(skill_area)
+	pass
+
+
+func get_skill4_enemy() -> Enemy:
+	var back_enemy: Enemy = null
+	for body in far_attack_area.get_overlapping_bodies():
+		var enemy: Enemy = body.owner
+		if enemy.enemy_type == Enemy.EnemyType.Boss: continue
+		if back_enemy == null:
+			back_enemy = enemy
+			continue
+		back_enemy = enemy if enemy.current_data.health > back_enemy.current_data.health else back_enemy
+	return back_enemy
+
+
+func skill4_release():
+	var kill_arrow: Bullet = skill4_bullet_scene.instantiate()
+	kill_arrow.special_skill_level = skill_levels[4]
+	var summon_pos: Vector2 = far_attack_marker_flip.global_position if ally_sprite.flip_h else far_attack_marker.global_position
+	kill_arrow.position = summon_pos
+	kill_arrow.damage = randi_range(current_data.far_damage_low,current_data.far_damage_high)
+	kill_arrow.damage *= skill4_normaled_damage_rate
+	var newest_enemy: Enemy = get_skill4_enemy()
+	if newest_enemy != null:
+		skill4_locked_pos = newest_enemy.hurt_box.global_position
+	kill_arrow.target_position = skill4_locked_pos
+	Stage.instance.bullets.add_child(kill_arrow)
+	AudioManager.instance.magic_shoot_heavy_audio.play()
+	AudioManager.instance.shoot_audio_2.play()
+	var text_pos: Vector2 = hurt_box.global_position + Vector2(randf_range(-20,20),randf_range(-20,5))
+	TextEffect.text_effect_show("唰！",TextEffect.TextEffectType.Magic,text_pos)
+	EffectManager.instance.play_explosion_effect(summon_pos,Vector2.ONE,Color.SKY_BLUE)
 	pass
