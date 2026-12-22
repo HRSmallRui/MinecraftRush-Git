@@ -22,7 +22,7 @@ func _init() -> void:
 	stage_sav.challenge_mode_tip = true
 	stage_sav.challenge_level_tip = true
 	stage_sav.hero_sav.clear()
-	for i in Global.max_hero_count:
+	for i in HeroGlobal.hero_scene_path_list.size():
 		var sav_block: HeroSavBlock = HeroSavBlock.new(10)
 		sav_block.skill_levels = [3,3,3,3,3]
 		stage_sav.hero_sav.append(sav_block)

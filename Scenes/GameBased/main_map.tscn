@@ -1,4 +1,4 @@
-[gd_scene load_steps=90 format=3 uid="uid://uhm8meaesci4"]
+[gd_scene load_steps=92 format=3 uid="uid://uhm8meaesci4"]
 
 [ext_resource type="Script" path="res://Scripts/GameBased/main_map.gd" id="1_ga3pc"]
 [ext_resource type="Script" path="res://Scripts/drage_area.gd" id="2_dw8cc"]
@@ -43,6 +43,7 @@
 [ext_resource type="Texture2D" uid="uid://ddeyxbmdfbs1" path="res://Assets/Images/UI/铁镐hover.png" id="21_uuknu"]
 [ext_resource type="Texture2D" uid="uid://c5150r63utidg" path="res://Assets/Images/UI/HeroHall/HeadTexs/史蒂夫SP.png" id="21_wosxi"]
 [ext_resource type="Script" path="res://Savs/hero_sav_block.gd" id="23_rwu1y"]
+[ext_resource type="Texture2D" uid="uid://cd6hvvadtvrfu" path="res://Assets/Images/UI/HeroHall/HeadTexs/寒枫凌霜.png" id="23_tribp"]
 [ext_resource type="Texture2D" uid="uid://jorpclpkvfid" path="res://Assets/Images/Map/map3.png" id="24_31t44"]
 [ext_resource type="PackedScene" uid="uid://bxnvsktxw8nid" path="res://Scenes/UI-Components/Map/level_flag.tscn" id="25_5blhy"]
 [ext_resource type="Texture2D" uid="uid://dyvrq6wqotw8e" path="res://Assets/Images/UI/danger_tip.png" id="25_jj55l"]
@@ -147,6 +148,14 @@ hero_exp = 0
 unlocked = false
 skill_levels = Array[int]([0, 0, 0, 0, 0])
 current_skill_point = 36
+
+[sub_resource type="Resource" id="Resource_qtlb4"]
+script = ExtResource("23_rwu1y")
+hero_level = 5
+hero_exp = 0
+unlocked = false
+skill_levels = Array[int]([0, 0, 0, 0, 0])
+current_skill_point = 16
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ghyds"]
 size = Vector2(1953, 894)
@@ -1664,9 +1673,9 @@ difficulty_selection_scene = ExtResource("9_v1eho")
 script = ExtResource("38_1fgsn")
 tip_icon = NodePath("../MapUI/ButtonGroups/HeroHallButton/TipIcon")
 hero_head_sprite = NodePath("../MapUI/ButtonGroups/HeroHallButton/HeadTex")
-hero_head_tex_list = Array[Texture2D]([ExtResource("13_5f68u"), ExtResource("11_okmlh"), ExtResource("12_py0hh"), ExtResource("13_qmrcm"), ExtResource("14_12exn"), ExtResource("15_031m2"), ExtResource("16_hnm76"), ExtResource("17_63du3"), ExtResource("18_y8hd8"), ExtResource("19_2xqn1"), ExtResource("20_hdjcm"), ExtResource("21_wosxi")])
-hero_sav_block_list = Array[ExtResource("23_rwu1y")]([SubResource("Resource_eb7wu"), SubResource("Resource_ywf16"), SubResource("Resource_2585x"), SubResource("Resource_3kusx"), SubResource("Resource_y1pmt"), SubResource("Resource_hasn5"), SubResource("Resource_bjnrs"), SubResource("Resource_uuurn"), SubResource("Resource_cxmy5"), SubResource("Resource_jwq24"), SubResource("Resource_2it2t"), SubResource("Resource_b5wjf")])
-hero_unlock_level_count_list = Array[int]([0, 3, 6, 8, 9, 18, 18, 12, 14, -1, 16, 20])
+hero_head_tex_list = Array[Texture2D]([ExtResource("13_5f68u"), ExtResource("11_okmlh"), ExtResource("12_py0hh"), ExtResource("13_qmrcm"), ExtResource("14_12exn"), ExtResource("15_031m2"), ExtResource("16_hnm76"), ExtResource("17_63du3"), ExtResource("18_y8hd8"), ExtResource("19_2xqn1"), ExtResource("20_hdjcm"), ExtResource("21_wosxi"), ExtResource("23_tribp")])
+hero_sav_block_list = Array[ExtResource("23_rwu1y")]([SubResource("Resource_eb7wu"), SubResource("Resource_ywf16"), SubResource("Resource_2585x"), SubResource("Resource_3kusx"), SubResource("Resource_y1pmt"), SubResource("Resource_hasn5"), SubResource("Resource_bjnrs"), SubResource("Resource_uuurn"), SubResource("Resource_cxmy5"), SubResource("Resource_jwq24"), SubResource("Resource_2it2t"), SubResource("Resource_b5wjf"), SubResource("Resource_qtlb4")])
+hero_unlock_level_count_list = Array[int]([0, 3, 6, 8, 9, 18, 18, 12, 14, -1, 16, 20, 20])
 
 [node name="Map" type="Sprite2D" parent="."]
 texture = ExtResource("24_31t44")

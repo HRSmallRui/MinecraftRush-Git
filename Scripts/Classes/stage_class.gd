@@ -172,20 +172,8 @@ func _hero_summon_condition():
 
 func add_hero_skill_button():
 	var hero_skill_button: SkillButton
-	match stage_sav.select_hero_id:
-		0: hero_skill_button = load("res://Scenes/UI-Components/Stages/SkillButton/steve_skill.tscn").instantiate()
-		1: hero_skill_button = load("res://Scenes/UI-Components/Stages/SkillButton/fuchen_skill.tscn").instantiate()
-		2: hero_skill_button = load("res://Scenes/UI-Components/Stages/SkillButton/alex_skill_button.tscn").instantiate()
-		3: hero_skill_button = load("res://Scenes/UI-Components/Stages/SkillButton/talzin_skill_button.tscn").instantiate()
-		4: hero_skill_button = load("res://Scenes/UI-Components/Stages/SkillButton/robort_skill.tscn").instantiate()
-		7: hero_skill_button = load("res://Scenes/UI-Components/Stages/SkillButton/salem_skill_button.tscn").instantiate()
-		8: hero_skill_button = load("res://Scenes/UI-Components/Stages/SkillButton/johnny_skill_button.tscn").instantiate()
-		9: hero_skill_button = load("res://Scenes/UI-Components/Stages/SkillButton/mike_skill_button.tscn").instantiate()
-		10: hero_skill_button = load("res://Scenes/UI-Components/Stages/SkillButton/rosa_skill_button.tscn").instantiate()
-		5: hero_skill_button = load("res://Scenes/UI-Components/Stages/SkillButton/kong_shu_lin_skill_button.tscn").instantiate()
-		6: hero_skill_button = load("res://Scenes/UI-Components/Stages/SkillButton/golden_diamond_skill_button.tscn").instantiate()
-		11: hero_skill_button = load("res://Scenes/UI-Components/Stages/SkillButton/steve_sp_skill_button.tscn").instantiate()
-		
+	var hero_button_scene: PackedScene = load(HeroGlobal.hero_skill_button_scene_path_list[stage_sav.select_hero_id])
+	hero_skill_button = hero_button_scene.instantiate()
 	skill_button_container.add_child(hero_skill_button)
 	pass
 
@@ -454,31 +442,8 @@ func _on_path_area_mouse_exited() -> void:
 func summon_hero(summon_pos:Vector2 = hero_summon_marker.position):
 	await get_tree().create_timer(0.1,false).timeout
 	var hero: Hero
-	match stage_sav.select_hero_id:
-		0:
-			hero = load("res://Scenes/Allys/Heroes/steve.tscn").instantiate()
-		1:
-			hero = load("res://Scenes/Allys/Heroes/fuchen.tscn").instantiate()
-		2:
-			hero = load("res://Scenes/Allys/Heroes/alex.tscn").instantiate()
-		3:
-			hero = load("res://Scenes/Allys/Heroes/talzin.tscn").instantiate()
-		4:
-			hero = load("res://Scenes/Allys/Heroes/robort.tscn").instantiate()
-		5:
-			hero = load("res://Scenes/Allys/Heroes/kong_shu_lin.tscn").instantiate()
-		6:
-			hero = load("res://Scenes/Allys/Heroes/golden_diamond.tscn").instantiate()
-		7:
-			hero = load("res://Scenes/Allys/Heroes/salem.tscn").instantiate()
-		8:
-			hero = load("res://Scenes/Allys/Heroes/johnny.tscn").instantiate()
-		9:
-			hero = load("res://Scenes/Allys/Heroes/mike_smith.tscn").instantiate()
-		10:
-			hero = load("res://Scenes/Allys/Heroes/rosa.tscn").instantiate()
-		11:
-			hero = load("res://Scenes/Allys/Heroes/steve_sp.tscn").instantiate()
+	var hero_scene: PackedScene = load(HeroGlobal.hero_scene_path_list[stage_sav.select_hero_id])
+	hero = hero_scene.instantiate()
 	
 	hero.position = summon_pos
 	hero.station_position = hero.position
