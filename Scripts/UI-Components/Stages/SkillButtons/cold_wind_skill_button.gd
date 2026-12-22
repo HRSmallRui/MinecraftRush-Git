@@ -1,6 +1,10 @@
 extends SkillButton
 
 @export var skill_area_scene: PackedScene
+@export var duration_list: Array[FloatSaver]
+@export var skill_damage_list: Array[DamageBlock]
+@export var slow_buff_scene: PackedScene
+@export var freeze_buff_scene: PackedScene
 
 var skill_level: int
 
