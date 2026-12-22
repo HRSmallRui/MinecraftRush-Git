@@ -101,5 +101,6 @@ func _on_shot_timer_timeout() -> void:
 		else:
 			buff = freeze_buff_scene.instantiate() if randf() < freeze_possible else slow_buff_scene.instantiate()
 		buff.duration = 1
+		buff.buff_tag = "cold_wind_skill_freeze"
 		enemy.buffs.add_child(buff)
 	pass # Replace with function body.
