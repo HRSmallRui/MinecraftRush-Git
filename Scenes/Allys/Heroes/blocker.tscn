@@ -1,8 +1,16 @@
-[gd_scene load_steps=3 format=3 uid="uid://1fnoeygwr73b"]
+[gd_scene load_steps=5 format=3 uid="uid://1fnoeygwr73b"]
 
 [ext_resource type="PackedScene" uid="uid://58cc8ohjp6pd" path="res://Scenes/Allys/Heroes/hero_class.tscn" id="1_q8m7a"]
 [ext_resource type="Script" path="res://Scripts/Allys/Heroes/blocker.gd" id="2_85j8c"]
+[ext_resource type="Resource" uid="uid://b6lat1gvmbxgu" path="res://Library/Heroes/HeroPropertyBlocks/Blocker.tres" id="3_em7mu"]
+[ext_resource type="Texture2D" uid="uid://dh0421pvjecf2" path="res://Assets/Images/UI/HeroHall/HeadTexs/方块君.png" id="4_bln6l"]
 
 [node name="Blocker" instance=ExtResource("1_q8m7a")]
 script = ExtResource("2_85j8c")
+heal_speeds = Array[int]([26, 27, 28, 29, 30, 32, 33, 34, 35, 36])
+hero_property_block = ExtResource("3_em7mu")
 ally_name = "方块君"
+rebirth_time = 20
+
+[node name="HeroTexture" parent="HeroUI/HeroUnitButton" index="1"]
+texture = ExtResource("4_bln6l")

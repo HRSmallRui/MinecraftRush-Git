@@ -1,10 +1,15 @@
-[gd_scene load_steps=3 format=3 uid="uid://clr3wqi8hyywj"]
+[gd_scene load_steps=5 format=3 uid="uid://clr3wqi8hyywj"]
 
 [ext_resource type="PackedScene" uid="uid://dakq012d6gh6m" path="res://Scenes/UI-Components/Stages/skill_button.tscn" id="1_sia58"]
 [ext_resource type="Script" path="res://Scripts/UI-Components/Stages/SkillButtons/blocker_skill_button.gd" id="2_aykk7"]
+[ext_resource type="Texture2D" uid="uid://c8x4o7kkc0j3n" path="res://Assets/Images/UI/SkillButton/Heroskill/Blocker/blocker_skill.png" id="3_80x2o"]
+[ext_resource type="Texture2D" uid="uid://ondkdrgyy1o4" path="res://Assets/Images/UI/SkillButton/Heroskill/Blocker/blocker_skill_using.png" id="4_6hmg2"]
 
 [node name="BlockerSkillButton" instance=ExtResource("1_sia58")]
 script = ExtResource("2_aykk7")
 skill_type = 2
-texture_normal = null
-texture_select = null
+texture_normal = ExtResource("3_80x2o")
+texture_select = ExtResource("4_6hmg2")
+skill_name = "饱和打击"
+skill_intro = "在指定位置释放核弹，造成超大范围高额伤害"
+cooling_time = 74.0
