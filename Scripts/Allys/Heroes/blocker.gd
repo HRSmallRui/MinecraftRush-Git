@@ -1,5 +1,9 @@
 extends Hero
 
+@onready var move_particle: GPUParticles2D = $UnitBody/MoveParticle
+@onready var move_particle_marker: Marker2D = $UnitBody/MoveParticleMarker
+@onready var move_particle_flip_marker: Marker2D = $UnitBody/MoveParticleFlipMarker
+
 
 func anim_offset():
 	match ally_sprite.animation:
@@ -23,11 +27,44 @@ func anim_offset():
 			ally_sprite.position = Vector2(-115,-150) if ally_sprite.flip_h else Vector2(110,-150)
 		"teleport_move":
 			ally_sprite.position = Vector2(65,-105) if ally_sprite.flip_h else Vector2(-70,-105)
-		"teleport_start":
+		"teleport":
 			ally_sprite.position = Vector2(-10,-165) if ally_sprite.flip_h else Vector2(5,-165)
+	
+	move_particle.emitting = ally_sprite.animation == "teleport_move"
+	move_particle.position = move_particle_flip_marker.position if ally_sprite.flip_h else move_particle_marker.position
 	pass
 
 
 func frame_changed():
-	
+	if ally_sprite.animation == "teleport" and ally_sprite.frame == 42:
+		intercepting_area.position = teleport_target_position
+		current_data.unit_move_speed = 8
+		move_animation(teleport_target_position)
+		ally_sprite.play("teleport_move")
+		if move_tween != null:
+			move_tween.finished.connect(teleport_finished)
+	pass
+
+
+func teleport_move(target_pos: Vector2):
+	station_position = target_pos
+	if ally_sprite.animation == "teleport_move":
+		teleport_target_position = target_pos
+		move_animation(target_pos)
+		if move_tween != null:
+			move_tween.finished.connect(teleport_finished)
+		intercepting_area.position = teleport_target_position
+		ally_sprite.play("teleport_move")
+		return
+	super(target_pos)
+	body_collision.disabled = true
+	hurt_box.collision_layer = 0
+	pass
+
+
+func teleport_finished():
+	ally_sprite.play("teleport_finished")
+	change_collision_layer(CollisionLayerType.AllyIdle)
+	body_collision.disabled = false
+	current_data.update_move_speed()
 	pass
