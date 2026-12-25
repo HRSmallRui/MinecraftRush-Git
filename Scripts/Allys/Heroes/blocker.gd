@@ -1,11 +1,13 @@
 extends Hero
+class_name HeroBlocker
 
 @export var dizness_buff_scene: PackedScene
 @export_group("Passive","passive")
-@export var passive_damage_count_rate_list: Array[float]
 @export var passive_slow_buff_scene: PackedScene
 @export var passive_dizness_possible: float
 @export var passive_dizness_duration: float
+
+static var passive_damage_count_rate_list: Array[float] = [1,1.25,1.5,1.75,2]
 
 @onready var move_particle: GPUParticles2D = $UnitBody/MoveParticle
 @onready var move_particle_marker: Marker2D = $UnitBody/MoveParticleMarker
@@ -96,7 +98,7 @@ func normal_attack():
 	for area in attack_area.get_overlapping_areas():
 		var enemy: Enemy = area.owner
 		enemy_damaged_list.append(enemy)
-	var damage_rate: float = get_damage_rate(enemy_damaged_list.size())
+	var damage_rate: float = HeroBlockerPassiveDamageRateGetter.instance.get_damage_rate(enemy_damaged_list.size())
 	for enemy in enemy_damaged_list:
 		var slow_buff: PropertyBuff = passive_slow_buff_scene.instantiate()
 		if enemy == current_intercepting_enemy and randf() < passive_dizness_possible:
@@ -111,7 +113,3 @@ func normal_attack():
 	if not enemy_damaged_list.is_empty():
 		AudioManager.instance.battle_audio_play()
 	pass
-
-
-func get_damage_rate(enemy_count: int) -> float:
-	return passive_damage_count_rate_list[clampi(enemy_count,0,passive_damage_count_rate_list.size()-1)]

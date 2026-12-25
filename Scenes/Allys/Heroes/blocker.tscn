@@ -1,4 +1,4 @@
-[gd_scene load_steps=325 format=3 uid="uid://1fnoeygwr73b"]
+[gd_scene load_steps=326 format=3 uid="uid://1fnoeygwr73b"]
 
 [ext_resource type="PackedScene" uid="uid://58cc8ohjp6pd" path="res://Scenes/Allys/Heroes/hero_class.tscn" id="1_q8m7a"]
 [ext_resource type="Script" path="res://Scripts/Allys/Heroes/blocker.gd" id="2_85j8c"]
@@ -315,6 +315,7 @@
 [ext_resource type="Texture2D" uid="uid://cn8xp5j0hwv8b" path="res://Assets/Animations/Heroes/Blocker/teleport_start_42.png" id="309_pby4j"]
 [ext_resource type="AudioStream" uid="uid://41l3817twxl7" path="res://Assets/Sounds/FXs/DefenceTowers/NuclearTurret/活塞推出.wav" id="314_via3h"]
 [ext_resource type="AudioStream" uid="uid://bflj8buly55px" path="res://Assets/Sounds/FXs/Heroes/Blocker/fire_move.ogg" id="315_0se4b"]
+[ext_resource type="Script" path="res://Scripts/Allys/Heroes/hero_blocker_passive_damage_rate_getter.gd" id="316_jou7g"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_dx1m0"]
 animations = [{
@@ -1365,7 +1366,6 @@ radius = 180.0
 [node name="Blocker" instance=ExtResource("1_q8m7a")]
 script = ExtResource("2_85j8c")
 dizness_buff_scene = ExtResource("3_qimsv")
-passive_damage_count_rate_list = Array[float]([1.0, 1.25, 1.5, 1.75, 2.0])
 passive_slow_buff_scene = ExtResource("4_a471u")
 passive_dizness_possible = 0.3
 passive_dizness_duration = 1.0
@@ -1426,3 +1426,7 @@ bus = &"Sound"
 stream = ExtResource("315_0se4b")
 volume_db = -8.0
 bus = &"Sound"
+
+[node name="HeroBlockerPassiveDamageRateGetter" type="Node" parent="." index="11"]
+script = ExtResource("316_jou7g")
+damage_rate_list = Array[float]([1.0, 1.25, 1.5, 1.75, 2.0])
