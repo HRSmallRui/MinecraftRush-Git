@@ -1314,17 +1314,17 @@ animations = [{
 [node name="Blocker" instance=ExtResource("1_q8m7a")]
 script = ExtResource("2_85j8c")
 heal_speeds = Array[int]([26, 27, 28, 29, 30, 32, 33, 34, 35, 36])
+teleport_limit_length = 800.0
 hero_property_block = ExtResource("3_em7mu")
 ally_name = "方块君"
+intercepting_range = 120
 rebirth_time = 20
 
 [node name="AllySprite" parent="UnitBody" index="0"]
-position = Vector2(45, -85)
+position = Vector2(5, -165)
 sprite_frames = SubResource("SpriteFrames_dx1m0")
-animation = &"teleport_finished"
+animation = &"teleport_move"
 autoplay = "idle"
-frame = 27
-frame_progress = 1.0
 
 [node name="HeroTexture" parent="HeroUI/HeroUnitButton" index="1"]
 texture = ExtResource("4_bln6l")
