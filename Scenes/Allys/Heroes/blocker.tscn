@@ -1,9 +1,11 @@
-[gd_scene load_steps=320 format=3 uid="uid://1fnoeygwr73b"]
+[gd_scene load_steps=325 format=3 uid="uid://1fnoeygwr73b"]
 
 [ext_resource type="PackedScene" uid="uid://58cc8ohjp6pd" path="res://Scenes/Allys/Heroes/hero_class.tscn" id="1_q8m7a"]
 [ext_resource type="Script" path="res://Scripts/Allys/Heroes/blocker.gd" id="2_85j8c"]
 [ext_resource type="Resource" uid="uid://b6lat1gvmbxgu" path="res://Library/Heroes/HeroPropertyBlocks/Blocker.tres" id="3_em7mu"]
+[ext_resource type="PackedScene" uid="uid://b76b7g5n6efop" path="res://Scenes/Buffs/dizness_buff.tscn" id="3_qimsv"]
 [ext_resource type="Texture2D" uid="uid://45eck5fpvsst" path="res://Assets/Images/UI/InformationBar/Allys/Heroes/Blocker.png" id="4_83equ"]
+[ext_resource type="PackedScene" uid="uid://dso1h5vfpew5o" path="res://Scenes/Buffs/Blocker/blocker_slow_buff.tscn" id="4_a471u"]
 [ext_resource type="Texture2D" uid="uid://dh0421pvjecf2" path="res://Assets/Images/UI/HeroHall/HeadTexs/方块君.png" id="4_bln6l"]
 [ext_resource type="Texture2D" uid="uid://qqlo4c3xvj8s" path="res://Assets/Animations/Heroes/Blocker/attack_00.png" id="4_yscnw"]
 [ext_resource type="Texture2D" uid="uid://kl6w5d7tqxqv" path="res://Assets/Animations/Heroes/Blocker/attack_01.png" id="5_r6a62"]
@@ -311,6 +313,8 @@
 [ext_resource type="Texture2D" uid="uid://dagfe5vg4qbjh" path="res://Assets/Animations/Heroes/Blocker/teleport_start_40.png" id="307_vl7id"]
 [ext_resource type="Texture2D" uid="uid://dj3l06p7kj8mc" path="res://Assets/Animations/Heroes/Blocker/teleport_start_41.png" id="308_3t2p2"]
 [ext_resource type="Texture2D" uid="uid://cn8xp5j0hwv8b" path="res://Assets/Animations/Heroes/Blocker/teleport_start_42.png" id="309_pby4j"]
+[ext_resource type="AudioStream" uid="uid://41l3817twxl7" path="res://Assets/Sounds/FXs/DefenceTowers/NuclearTurret/活塞推出.wav" id="314_via3h"]
+[ext_resource type="AudioStream" uid="uid://bflj8buly55px" path="res://Assets/Sounds/FXs/Heroes/Blocker/fire_move.ogg" id="315_0se4b"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_dx1m0"]
 animations = [{
@@ -1355,8 +1359,16 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.5, 0)
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_7s1lj"]
+radius = 180.0
+
 [node name="Blocker" instance=ExtResource("1_q8m7a")]
 script = ExtResource("2_85j8c")
+dizness_buff_scene = ExtResource("3_qimsv")
+passive_damage_count_rate_list = Array[float]([1.0, 1.25, 1.5, 1.75, 2.0])
+passive_slow_buff_scene = ExtResource("4_a471u")
+passive_dizness_possible = 0.3
+passive_dizness_duration = 1.0
 heal_speeds = Array[int]([26, 27, 28, 29, 30, 32, 33, 34, 35, 36])
 teleport_limit_length = 240.0
 hero_property_block = ExtResource("3_em7mu")
@@ -1366,14 +1378,16 @@ intercepting_range = 120
 rebirth_time = 20
 
 [node name="AllySprite" parent="UnitBody" index="0"]
-position = Vector2(-70, -110)
+position = Vector2(45, -85)
 sprite_frames = SubResource("SpriteFrames_dx1m0")
-animation = &"teleport_move"
+animation = &"attack"
 autoplay = "idle"
+frame = 18
 
 [node name="MoveParticle" type="GPUParticles2D" parent="UnitBody" index="11"]
 light_mask = 2
 position = Vector2(-85, -85)
+emitting = false
 amount = 64
 process_material = SubResource("ParticleProcessMaterial_knl6s")
 texture = SubResource("GradientTexture2D_pjpgo")
@@ -1384,5 +1398,31 @@ position = Vector2(-85, -85)
 [node name="MoveParticleFlipMarker" type="Marker2D" parent="UnitBody" index="13"]
 position = Vector2(85, -85)
 
+[node name="AttackArea" type="Area2D" parent="UnitBody" index="14"]
+position = Vector2(135, -85)
+collision_layer = 0
+collision_mask = 65568
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UnitBody/AttackArea" index="0"]
+shape = SubResource("CircleShape2D_7s1lj")
+
+[node name="AttackMarker" type="Marker2D" parent="UnitBody" index="15"]
+position = Vector2(135, -85)
+scale = Vector2(1, 1)
+
+[node name="AttackFlipMarker" type="Marker2D" parent="UnitBody" index="16"]
+position = Vector2(-135, -85)
+scale = Vector2(1, 1)
+
 [node name="HeroTexture" parent="HeroUI/HeroUnitButton" index="1"]
 texture = ExtResource("4_bln6l")
+
+[node name="AttackAudio" type="AudioStreamPlayer" parent="." index="9"]
+stream = ExtResource("314_via3h")
+volume_db = -8.0
+bus = &"Sound"
+
+[node name="MoveAudio" type="AudioStreamPlayer" parent="." index="10"]
+stream = ExtResource("315_0se4b")
+volume_db = -8.0
+bus = &"Sound"
