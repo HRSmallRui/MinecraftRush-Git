@@ -1,9 +1,1315 @@
-[gd_scene load_steps=5 format=3 uid="uid://1fnoeygwr73b"]
+[gd_scene load_steps=312 format=3 uid="uid://1fnoeygwr73b"]
 
 [ext_resource type="PackedScene" uid="uid://58cc8ohjp6pd" path="res://Scenes/Allys/Heroes/hero_class.tscn" id="1_q8m7a"]
 [ext_resource type="Script" path="res://Scripts/Allys/Heroes/blocker.gd" id="2_85j8c"]
 [ext_resource type="Resource" uid="uid://b6lat1gvmbxgu" path="res://Library/Heroes/HeroPropertyBlocks/Blocker.tres" id="3_em7mu"]
 [ext_resource type="Texture2D" uid="uid://dh0421pvjecf2" path="res://Assets/Images/UI/HeroHall/HeadTexs/方块君.png" id="4_bln6l"]
+[ext_resource type="Texture2D" uid="uid://qqlo4c3xvj8s" path="res://Assets/Animations/Heroes/Blocker/attack_00.png" id="4_yscnw"]
+[ext_resource type="Texture2D" uid="uid://kl6w5d7tqxqv" path="res://Assets/Animations/Heroes/Blocker/attack_01.png" id="5_r6a62"]
+[ext_resource type="Texture2D" uid="uid://cxmqyrqitp1xt" path="res://Assets/Animations/Heroes/Blocker/attack_02.png" id="6_616au"]
+[ext_resource type="Texture2D" uid="uid://1ltbyasah8q2" path="res://Assets/Animations/Heroes/Blocker/attack_03.png" id="7_kgwwk"]
+[ext_resource type="Texture2D" uid="uid://b4mrghaal44w1" path="res://Assets/Animations/Heroes/Blocker/attack_04.png" id="8_qsgta"]
+[ext_resource type="Texture2D" uid="uid://bejojnfeqwuey" path="res://Assets/Animations/Heroes/Blocker/attack_05.png" id="9_bexs6"]
+[ext_resource type="Texture2D" uid="uid://dlt6ro6suubpy" path="res://Assets/Animations/Heroes/Blocker/attack_06.png" id="10_goyim"]
+[ext_resource type="Texture2D" uid="uid://be2tf1fg13npj" path="res://Assets/Animations/Heroes/Blocker/attack_07.png" id="11_448vk"]
+[ext_resource type="Texture2D" uid="uid://b6pndw50ucxf4" path="res://Assets/Animations/Heroes/Blocker/attack_08.png" id="12_ypcf0"]
+[ext_resource type="Texture2D" uid="uid://b0e4y2gcr68hl" path="res://Assets/Animations/Heroes/Blocker/attack_09.png" id="13_tbbwb"]
+[ext_resource type="Texture2D" uid="uid://da2hbquwtk4o8" path="res://Assets/Animations/Heroes/Blocker/attack_10.png" id="14_5nqlp"]
+[ext_resource type="Texture2D" uid="uid://b178t8gxqxou0" path="res://Assets/Animations/Heroes/Blocker/attack_11.png" id="15_febwa"]
+[ext_resource type="Texture2D" uid="uid://d27garjiocp2p" path="res://Assets/Animations/Heroes/Blocker/attack_12.png" id="16_sfl20"]
+[ext_resource type="Texture2D" uid="uid://cs7reivsgaug0" path="res://Assets/Animations/Heroes/Blocker/attack_13.png" id="17_1gwrh"]
+[ext_resource type="Texture2D" uid="uid://der7stv3a6ay6" path="res://Assets/Animations/Heroes/Blocker/attack_14.png" id="18_jpfjq"]
+[ext_resource type="Texture2D" uid="uid://b72keqecp1prt" path="res://Assets/Animations/Heroes/Blocker/attack_15.png" id="19_nf7oi"]
+[ext_resource type="Texture2D" uid="uid://b32jrs85oh0rh" path="res://Assets/Animations/Heroes/Blocker/attack_16.png" id="20_8q4vl"]
+[ext_resource type="Texture2D" uid="uid://biadpau1sgnib" path="res://Assets/Animations/Heroes/Blocker/attack_17.png" id="21_e78e5"]
+[ext_resource type="Texture2D" uid="uid://clxpuuva317u5" path="res://Assets/Animations/Heroes/Blocker/attack_18.png" id="22_d81i6"]
+[ext_resource type="Texture2D" uid="uid://ovefsauklkcp" path="res://Assets/Animations/Heroes/Blocker/attack_19.png" id="23_asmng"]
+[ext_resource type="Texture2D" uid="uid://but2j0shicqu0" path="res://Assets/Animations/Heroes/Blocker/attack_20.png" id="24_q5pff"]
+[ext_resource type="Texture2D" uid="uid://dp8hbjuj6mgqw" path="res://Assets/Animations/Heroes/Blocker/attack_21.png" id="25_3tir7"]
+[ext_resource type="Texture2D" uid="uid://bgiiyr2p5c7i" path="res://Assets/Animations/Heroes/Blocker/attack_22.png" id="26_l3clv"]
+[ext_resource type="Texture2D" uid="uid://jyrjqk1levqy" path="res://Assets/Animations/Heroes/Blocker/attack_23.png" id="27_aiv03"]
+[ext_resource type="Texture2D" uid="uid://cpattn6bygjur" path="res://Assets/Animations/Heroes/Blocker/attack_24.png" id="28_nm16t"]
+[ext_resource type="Texture2D" uid="uid://dbr7rddv65yqg" path="res://Assets/Animations/Heroes/Blocker/attack_25.png" id="29_857vs"]
+[ext_resource type="Texture2D" uid="uid://xdcsasjleym3" path="res://Assets/Animations/Heroes/Blocker/attack_26.png" id="30_xy6rj"]
+[ext_resource type="Texture2D" uid="uid://ocaatc6k03pf" path="res://Assets/Animations/Heroes/Blocker/die_00.png" id="31_vxp7o"]
+[ext_resource type="Texture2D" uid="uid://d3krmsxe1i2f5" path="res://Assets/Animations/Heroes/Blocker/die_01.png" id="32_lhsdc"]
+[ext_resource type="Texture2D" uid="uid://ciy6p4u852fri" path="res://Assets/Animations/Heroes/Blocker/die_02.png" id="33_055lg"]
+[ext_resource type="Texture2D" uid="uid://bopmcgvnu4fqo" path="res://Assets/Animations/Heroes/Blocker/die_03.png" id="34_cyjaw"]
+[ext_resource type="Texture2D" uid="uid://cdki8g64ql674" path="res://Assets/Animations/Heroes/Blocker/die_04.png" id="35_i46to"]
+[ext_resource type="Texture2D" uid="uid://d1c3m2tjjkowp" path="res://Assets/Animations/Heroes/Blocker/die_05.png" id="36_0h2ob"]
+[ext_resource type="Texture2D" uid="uid://b7i2rcphija48" path="res://Assets/Animations/Heroes/Blocker/die_06.png" id="37_02nom"]
+[ext_resource type="Texture2D" uid="uid://b6ova6d3ogexe" path="res://Assets/Animations/Heroes/Blocker/die_07.png" id="38_oikcj"]
+[ext_resource type="Texture2D" uid="uid://cgbu36l0ufgn5" path="res://Assets/Animations/Heroes/Blocker/die_08.png" id="39_lge3k"]
+[ext_resource type="Texture2D" uid="uid://bn56pk8y0faa3" path="res://Assets/Animations/Heroes/Blocker/die_09.png" id="40_dpux1"]
+[ext_resource type="Texture2D" uid="uid://ceqdr5masx4ja" path="res://Assets/Animations/Heroes/Blocker/die_10.png" id="41_qk7nv"]
+[ext_resource type="Texture2D" uid="uid://c8gkwb8h0difo" path="res://Assets/Animations/Heroes/Blocker/die_11.png" id="42_a52xv"]
+[ext_resource type="Texture2D" uid="uid://clcijtlewko1b" path="res://Assets/Animations/Heroes/Blocker/die_12.png" id="43_ufkc0"]
+[ext_resource type="Texture2D" uid="uid://dv1yanhwesfpx" path="res://Assets/Animations/Heroes/Blocker/die_13.png" id="44_kxyly"]
+[ext_resource type="Texture2D" uid="uid://cp14ogsbrrvyc" path="res://Assets/Animations/Heroes/Blocker/die_14.png" id="45_m54ge"]
+[ext_resource type="Texture2D" uid="uid://cok34dabjdt7u" path="res://Assets/Animations/Heroes/Blocker/die_15.png" id="46_q8w6h"]
+[ext_resource type="Texture2D" uid="uid://bll3khke6qvh6" path="res://Assets/Animations/Heroes/Blocker/move_00.png" id="47_sc2md"]
+[ext_resource type="Texture2D" uid="uid://cq576ydum55i6" path="res://Assets/Animations/Heroes/Blocker/move_01.png" id="48_5qr3d"]
+[ext_resource type="Texture2D" uid="uid://bdn0opyl24jbe" path="res://Assets/Animations/Heroes/Blocker/move_02.png" id="49_kpn6t"]
+[ext_resource type="Texture2D" uid="uid://wda7tshvpkvy" path="res://Assets/Animations/Heroes/Blocker/move_03.png" id="50_4gwp4"]
+[ext_resource type="Texture2D" uid="uid://dppdlivjq0kcb" path="res://Assets/Animations/Heroes/Blocker/move_04.png" id="51_gtvbv"]
+[ext_resource type="Texture2D" uid="uid://c8d3tj4wyujd2" path="res://Assets/Animations/Heroes/Blocker/move_05.png" id="52_i3p4r"]
+[ext_resource type="Texture2D" uid="uid://bmpfjyh35ke5u" path="res://Assets/Animations/Heroes/Blocker/move_06.png" id="53_t7pt6"]
+[ext_resource type="Texture2D" uid="uid://cavgo3en3rps5" path="res://Assets/Animations/Heroes/Blocker/move_07.png" id="54_ogmx4"]
+[ext_resource type="Texture2D" uid="uid://des8ldfuwhpji" path="res://Assets/Animations/Heroes/Blocker/move_08.png" id="55_u1xaj"]
+[ext_resource type="Texture2D" uid="uid://c5o424ocq17pp" path="res://Assets/Animations/Heroes/Blocker/move_09.png" id="56_45ymo"]
+[ext_resource type="Texture2D" uid="uid://dsimylb4y54q8" path="res://Assets/Animations/Heroes/Blocker/move_10.png" id="57_8n2ov"]
+[ext_resource type="Texture2D" uid="uid://c1okq3lyji6fp" path="res://Assets/Animations/Heroes/Blocker/move_11.png" id="58_k5cvs"]
+[ext_resource type="Texture2D" uid="uid://clpjx7v5xvgib" path="res://Assets/Animations/Heroes/Blocker/rebirth_00.png" id="59_4gyls"]
+[ext_resource type="Texture2D" uid="uid://yd3v5flb2rmj" path="res://Assets/Animations/Heroes/Blocker/rebirth_01.png" id="60_c1wmd"]
+[ext_resource type="Texture2D" uid="uid://dv0rogpd02rvl" path="res://Assets/Animations/Heroes/Blocker/rebirth_02.png" id="61_b0mwu"]
+[ext_resource type="Texture2D" uid="uid://blbbvemshvyn3" path="res://Assets/Animations/Heroes/Blocker/rebirth_03.png" id="62_o8dcs"]
+[ext_resource type="Texture2D" uid="uid://c6mprbdbwn77n" path="res://Assets/Animations/Heroes/Blocker/rebirth_04.png" id="63_2ubdb"]
+[ext_resource type="Texture2D" uid="uid://7ym1qio8n7r8" path="res://Assets/Animations/Heroes/Blocker/rebirth_05.png" id="64_w6ij8"]
+[ext_resource type="Texture2D" uid="uid://d0o524rbphv18" path="res://Assets/Animations/Heroes/Blocker/rebirth_06.png" id="65_uhgxh"]
+[ext_resource type="Texture2D" uid="uid://c56xquupxw13r" path="res://Assets/Animations/Heroes/Blocker/rebirth_07.png" id="66_y8dvl"]
+[ext_resource type="Texture2D" uid="uid://b1olucv5hf7jy" path="res://Assets/Animations/Heroes/Blocker/rebirth_08.png" id="67_nmso1"]
+[ext_resource type="Texture2D" uid="uid://byedrkv0xsrgx" path="res://Assets/Animations/Heroes/Blocker/rebirth_09.png" id="68_pti6u"]
+[ext_resource type="Texture2D" uid="uid://csvkr0uwwrmdf" path="res://Assets/Animations/Heroes/Blocker/rebirth_10.png" id="69_lj568"]
+[ext_resource type="Texture2D" uid="uid://bg36dhdtbvp4a" path="res://Assets/Animations/Heroes/Blocker/rebirth_11.png" id="70_0ncib"]
+[ext_resource type="Texture2D" uid="uid://b4k24847vrx4i" path="res://Assets/Animations/Heroes/Blocker/rebirth_12.png" id="71_h5d7u"]
+[ext_resource type="Texture2D" uid="uid://cu3kh5ctoulgw" path="res://Assets/Animations/Heroes/Blocker/rebirth_13.png" id="72_44n0u"]
+[ext_resource type="Texture2D" uid="uid://bsorsj6l06xvy" path="res://Assets/Animations/Heroes/Blocker/rebirth_14.png" id="73_4dd25"]
+[ext_resource type="Texture2D" uid="uid://4lj8nueqkox4" path="res://Assets/Animations/Heroes/Blocker/rebirth_15.png" id="74_4yv0d"]
+[ext_resource type="Texture2D" uid="uid://bt1m4femgavrq" path="res://Assets/Animations/Heroes/Blocker/rebirth_16.png" id="75_ayni6"]
+[ext_resource type="Texture2D" uid="uid://cx3iosd6ysmq" path="res://Assets/Animations/Heroes/Blocker/rebirth_17.png" id="76_y0e7k"]
+[ext_resource type="Texture2D" uid="uid://dtwn1apimi5w6" path="res://Assets/Animations/Heroes/Blocker/rebirth_18.png" id="77_oxx52"]
+[ext_resource type="Texture2D" uid="uid://bc3pjd41vbpep" path="res://Assets/Animations/Heroes/Blocker/rebirth_19.png" id="78_v3hwp"]
+[ext_resource type="Texture2D" uid="uid://bv1sdmx5leeyr" path="res://Assets/Animations/Heroes/Blocker/rebirth_20.png" id="79_natgg"]
+[ext_resource type="Texture2D" uid="uid://dsardpic0q1xs" path="res://Assets/Animations/Heroes/Blocker/rebirth_21.png" id="80_7k8en"]
+[ext_resource type="Texture2D" uid="uid://c6jq1y4cj08sx" path="res://Assets/Animations/Heroes/Blocker/rebirth_22.png" id="81_5kclf"]
+[ext_resource type="Texture2D" uid="uid://dy1l05mws4cxv" path="res://Assets/Animations/Heroes/Blocker/rebirth_23.png" id="82_ccdws"]
+[ext_resource type="Texture2D" uid="uid://v7bkhc2sdm6t" path="res://Assets/Animations/Heroes/Blocker/rebirth_24.png" id="83_gfyn3"]
+[ext_resource type="Texture2D" uid="uid://dgr3gwpl6iguw" path="res://Assets/Animations/Heroes/Blocker/rebirth_25.png" id="84_ebjuu"]
+[ext_resource type="Texture2D" uid="uid://bt1waexwejuje" path="res://Assets/Animations/Heroes/Blocker/skill1_00.png" id="85_4lub2"]
+[ext_resource type="Texture2D" uid="uid://b1mjl5nkk3knx" path="res://Assets/Animations/Heroes/Blocker/skill1_01.png" id="86_522iu"]
+[ext_resource type="Texture2D" uid="uid://cpdgabpd45qov" path="res://Assets/Animations/Heroes/Blocker/skill1_02.png" id="87_3dig1"]
+[ext_resource type="Texture2D" uid="uid://baajflsryuq4j" path="res://Assets/Animations/Heroes/Blocker/skill1_03.png" id="88_18fr2"]
+[ext_resource type="Texture2D" uid="uid://cllxb31avedig" path="res://Assets/Animations/Heroes/Blocker/skill1_04.png" id="89_wghee"]
+[ext_resource type="Texture2D" uid="uid://eubijobemk7r" path="res://Assets/Animations/Heroes/Blocker/skill1_05.png" id="90_2rdlc"]
+[ext_resource type="Texture2D" uid="uid://b51jbxuxcd2dn" path="res://Assets/Animations/Heroes/Blocker/skill1_06.png" id="91_5efpk"]
+[ext_resource type="Texture2D" uid="uid://o6yny638dowc" path="res://Assets/Animations/Heroes/Blocker/skill1_07.png" id="92_i4ru0"]
+[ext_resource type="Texture2D" uid="uid://w6ri70rr7y44" path="res://Assets/Animations/Heroes/Blocker/skill1_08.png" id="93_4jpyk"]
+[ext_resource type="Texture2D" uid="uid://b1ifgus4oh88c" path="res://Assets/Animations/Heroes/Blocker/skill1_09.png" id="94_uhtv4"]
+[ext_resource type="Texture2D" uid="uid://bmte5udirrkcc" path="res://Assets/Animations/Heroes/Blocker/skill1_10.png" id="95_m20mi"]
+[ext_resource type="Texture2D" uid="uid://hg50ugn2whrh" path="res://Assets/Animations/Heroes/Blocker/skill1_11.png" id="96_vdeht"]
+[ext_resource type="Texture2D" uid="uid://cdrj3b1ou7an5" path="res://Assets/Animations/Heroes/Blocker/skill1_12.png" id="97_sv4tp"]
+[ext_resource type="Texture2D" uid="uid://idgw6i1bsgfo" path="res://Assets/Animations/Heroes/Blocker/skill1_13.png" id="98_mjq3b"]
+[ext_resource type="Texture2D" uid="uid://bvkbuoge7iure" path="res://Assets/Animations/Heroes/Blocker/skill1_14.png" id="99_j0mb0"]
+[ext_resource type="Texture2D" uid="uid://0p2esrgeqfyy" path="res://Assets/Animations/Heroes/Blocker/skill1_15.png" id="100_1min5"]
+[ext_resource type="Texture2D" uid="uid://cpebyxu8hevnq" path="res://Assets/Animations/Heroes/Blocker/skill1_16.png" id="101_mjhnc"]
+[ext_resource type="Texture2D" uid="uid://bveiohn5at0vr" path="res://Assets/Animations/Heroes/Blocker/skill1_17.png" id="102_6prqt"]
+[ext_resource type="Texture2D" uid="uid://dwkjl3l8hkbm8" path="res://Assets/Animations/Heroes/Blocker/skill1_18.png" id="103_fnyx6"]
+[ext_resource type="Texture2D" uid="uid://d04p5t6ddko88" path="res://Assets/Animations/Heroes/Blocker/skill1_19.png" id="104_3po8i"]
+[ext_resource type="Texture2D" uid="uid://bypcnxtnwumb4" path="res://Assets/Animations/Heroes/Blocker/skill1_20.png" id="105_icq42"]
+[ext_resource type="Texture2D" uid="uid://b07pnucqbkjpr" path="res://Assets/Animations/Heroes/Blocker/skill1_21.png" id="106_rojxq"]
+[ext_resource type="Texture2D" uid="uid://kiuwqacaofy0" path="res://Assets/Animations/Heroes/Blocker/skill1_22.png" id="107_p6u4y"]
+[ext_resource type="Texture2D" uid="uid://b2qtywgssd8s2" path="res://Assets/Animations/Heroes/Blocker/skill1_23.png" id="108_jnqli"]
+[ext_resource type="Texture2D" uid="uid://d3pg0817t1shs" path="res://Assets/Animations/Heroes/Blocker/skill1_24.png" id="109_bhp0u"]
+[ext_resource type="Texture2D" uid="uid://cem34sakjg4el" path="res://Assets/Animations/Heroes/Blocker/skill1_25.png" id="110_pphof"]
+[ext_resource type="Texture2D" uid="uid://bf2kt1jpi3kgy" path="res://Assets/Animations/Heroes/Blocker/skill2_00.png" id="111_8rw5e"]
+[ext_resource type="Texture2D" uid="uid://b748xc8c47nvg" path="res://Assets/Animations/Heroes/Blocker/skill2_01.png" id="112_oi0en"]
+[ext_resource type="Texture2D" uid="uid://jfjbjhwfphbo" path="res://Assets/Animations/Heroes/Blocker/skill2_02.png" id="113_sy7pg"]
+[ext_resource type="Texture2D" uid="uid://3uyjehjn4qqv" path="res://Assets/Animations/Heroes/Blocker/skill2_03.png" id="114_nlw51"]
+[ext_resource type="Texture2D" uid="uid://dus7vcpcbd6kn" path="res://Assets/Animations/Heroes/Blocker/skill2_04.png" id="115_e30j7"]
+[ext_resource type="Texture2D" uid="uid://cx3ljr3n44m4a" path="res://Assets/Animations/Heroes/Blocker/skill2_05.png" id="116_wyi62"]
+[ext_resource type="Texture2D" uid="uid://ba3b6ie83jg5w" path="res://Assets/Animations/Heroes/Blocker/skill2_06.png" id="117_bk8yr"]
+[ext_resource type="Texture2D" uid="uid://bfe4o0q8pkq8l" path="res://Assets/Animations/Heroes/Blocker/skill2_07.png" id="118_q3rkj"]
+[ext_resource type="Texture2D" uid="uid://8xl2835g6y6b" path="res://Assets/Animations/Heroes/Blocker/skill2_08.png" id="119_7bcw3"]
+[ext_resource type="Texture2D" uid="uid://dkq5vvsgrpbpx" path="res://Assets/Animations/Heroes/Blocker/skill2_09.png" id="120_n1t7t"]
+[ext_resource type="Texture2D" uid="uid://bppe1560isjup" path="res://Assets/Animations/Heroes/Blocker/skill2_10.png" id="121_tgh3t"]
+[ext_resource type="Texture2D" uid="uid://bjnu3p4thfbaa" path="res://Assets/Animations/Heroes/Blocker/skill2_11.png" id="122_ndmjc"]
+[ext_resource type="Texture2D" uid="uid://ppmi7tye8w5j" path="res://Assets/Animations/Heroes/Blocker/skill2_12.png" id="123_1ehky"]
+[ext_resource type="Texture2D" uid="uid://d2tv503dxqtpc" path="res://Assets/Animations/Heroes/Blocker/skill2_13.png" id="124_0vt55"]
+[ext_resource type="Texture2D" uid="uid://irnux3p42dwh" path="res://Assets/Animations/Heroes/Blocker/skill2_14.png" id="125_criq7"]
+[ext_resource type="Texture2D" uid="uid://bmih5n28hud8v" path="res://Assets/Animations/Heroes/Blocker/skill2_15.png" id="126_rqwp3"]
+[ext_resource type="Texture2D" uid="uid://dn7r6difq4byx" path="res://Assets/Animations/Heroes/Blocker/skill2_16.png" id="127_l05bh"]
+[ext_resource type="Texture2D" uid="uid://cbxqg0mjf0m2h" path="res://Assets/Animations/Heroes/Blocker/skill2_17.png" id="128_tsoem"]
+[ext_resource type="Texture2D" uid="uid://ltb8unusyn2x" path="res://Assets/Animations/Heroes/Blocker/skill2_18.png" id="129_7hbxw"]
+[ext_resource type="Texture2D" uid="uid://c5g4bf0af65w5" path="res://Assets/Animations/Heroes/Blocker/skill2_19.png" id="130_kg4r7"]
+[ext_resource type="Texture2D" uid="uid://dqap3rdmsfsh" path="res://Assets/Animations/Heroes/Blocker/skill2_20.png" id="131_6xjfk"]
+[ext_resource type="Texture2D" uid="uid://d30ap0gv3snj6" path="res://Assets/Animations/Heroes/Blocker/skill2_21.png" id="132_tl1fi"]
+[ext_resource type="Texture2D" uid="uid://c4aoa21488sjb" path="res://Assets/Animations/Heroes/Blocker/skill2_22.png" id="133_r3qok"]
+[ext_resource type="Texture2D" uid="uid://ccnec37esa6t6" path="res://Assets/Animations/Heroes/Blocker/skill2_23.png" id="134_0yd5g"]
+[ext_resource type="Texture2D" uid="uid://cqinkinksqnsv" path="res://Assets/Animations/Heroes/Blocker/skill2_24.png" id="135_xceqp"]
+[ext_resource type="Texture2D" uid="uid://dcatmw45wqbf3" path="res://Assets/Animations/Heroes/Blocker/skill2_25.png" id="136_q37f3"]
+[ext_resource type="Texture2D" uid="uid://clpqt5gcllimn" path="res://Assets/Animations/Heroes/Blocker/skill2_26.png" id="137_dxqf3"]
+[ext_resource type="Texture2D" uid="uid://dolate02jblrp" path="res://Assets/Animations/Heroes/Blocker/skill2_27.png" id="138_ixxre"]
+[ext_resource type="Texture2D" uid="uid://b1470y8grjlca" path="res://Assets/Animations/Heroes/Blocker/skill2_28.png" id="139_llggj"]
+[ext_resource type="Texture2D" uid="uid://4ctxr3xmmfhu" path="res://Assets/Animations/Heroes/Blocker/skill2_29.png" id="140_82is4"]
+[ext_resource type="Texture2D" uid="uid://cm8h1hqhfn56x" path="res://Assets/Animations/Heroes/Blocker/skill3_00.png" id="141_rm7vj"]
+[ext_resource type="Texture2D" uid="uid://bw2x5p5to5vl5" path="res://Assets/Animations/Heroes/Blocker/skill3_21.png" id="142_ddon7"]
+[ext_resource type="Texture2D" uid="uid://di7qcu50wco4x" path="res://Assets/Animations/Heroes/Blocker/skill3_01.png" id="142_jqtv1"]
+[ext_resource type="Texture2D" uid="uid://e6gr4omov8y2" path="res://Assets/Animations/Heroes/Blocker/skill3_22.png" id="143_3xnew"]
+[ext_resource type="Texture2D" uid="uid://du8hxpyta03g3" path="res://Assets/Animations/Heroes/Blocker/skill3_02.png" id="143_5f0rb"]
+[ext_resource type="Texture2D" uid="uid://cule4q0rfiu4b" path="res://Assets/Animations/Heroes/Blocker/skill3_03.png" id="144_6anqu"]
+[ext_resource type="Texture2D" uid="uid://cftjs18e4p81c" path="res://Assets/Animations/Heroes/Blocker/skill3_23.png" id="144_yms02"]
+[ext_resource type="Texture2D" uid="uid://c26b6dkwe1e0e" path="res://Assets/Animations/Heroes/Blocker/skill3_24.png" id="145_j4rbp"]
+[ext_resource type="Texture2D" uid="uid://bgq7gsymow8h2" path="res://Assets/Animations/Heroes/Blocker/skill3_04.png" id="145_y6hoc"]
+[ext_resource type="Texture2D" uid="uid://donm40wmflj72" path="res://Assets/Animations/Heroes/Blocker/skill3_25.png" id="146_3j6fo"]
+[ext_resource type="Texture2D" uid="uid://d188q2vrffnum" path="res://Assets/Animations/Heroes/Blocker/skill3_05.png" id="146_32qwu"]
+[ext_resource type="Texture2D" uid="uid://d60ctl68qptc" path="res://Assets/Animations/Heroes/Blocker/skill3_26.png" id="147_528h2"]
+[ext_resource type="Texture2D" uid="uid://qfuyc2v1p0cg" path="res://Assets/Animations/Heroes/Blocker/skill3_06.png" id="147_lpoen"]
+[ext_resource type="Texture2D" uid="uid://c41otsipcdo1s" path="res://Assets/Animations/Heroes/Blocker/skill3_27.png" id="148_3geg7"]
+[ext_resource type="Texture2D" uid="uid://t4qhcbkwt78q" path="res://Assets/Animations/Heroes/Blocker/skill3_07.png" id="148_tejrb"]
+[ext_resource type="Texture2D" uid="uid://bfspo0hfkil3i" path="res://Assets/Animations/Heroes/Blocker/skill3_08.png" id="149_pkn4b"]
+[ext_resource type="Texture2D" uid="uid://ju1sidingt5" path="res://Assets/Animations/Heroes/Blocker/skill3_28.png" id="149_xb386"]
+[ext_resource type="Texture2D" uid="uid://dpp6ovpldcic0" path="res://Assets/Animations/Heroes/Blocker/skill3_29.png" id="150_e3q7t"]
+[ext_resource type="Texture2D" uid="uid://c7klqbdehgyqo" path="res://Assets/Animations/Heroes/Blocker/skill3_09.png" id="150_hidy0"]
+[ext_resource type="Texture2D" uid="uid://csaeb6svw6ngv" path="res://Assets/Animations/Heroes/Blocker/skill3_30.png" id="151_keuhv"]
+[ext_resource type="Texture2D" uid="uid://ddxua8rwbkjuq" path="res://Assets/Animations/Heroes/Blocker/skill3_10.png" id="151_ra7eg"]
+[ext_resource type="Texture2D" uid="uid://5t5l27pyi1rb" path="res://Assets/Animations/Heroes/Blocker/skill3_31.png" id="152_l8mnj"]
+[ext_resource type="Texture2D" uid="uid://degh6c7x2o85n" path="res://Assets/Animations/Heroes/Blocker/skill3_11.png" id="152_nwc83"]
+[ext_resource type="Texture2D" uid="uid://dmoqurfh1twj0" path="res://Assets/Animations/Heroes/Blocker/skill3_12.png" id="153_4265b"]
+[ext_resource type="Texture2D" uid="uid://dop60iiaae3v2" path="res://Assets/Animations/Heroes/Blocker/skill3_32.png" id="153_a1dgl"]
+[ext_resource type="Texture2D" uid="uid://d0uo62vgbf1jm" path="res://Assets/Animations/Heroes/Blocker/skill3_13.png" id="154_7q2kj"]
+[ext_resource type="Texture2D" uid="uid://bryfu0onsyhl0" path="res://Assets/Animations/Heroes/Blocker/skill3_33.png" id="154_ccvp8"]
+[ext_resource type="Texture2D" uid="uid://dpoq6u0c1bpsn" path="res://Assets/Animations/Heroes/Blocker/skill3_14.png" id="155_8o0mu"]
+[ext_resource type="Texture2D" uid="uid://4fc686uvr0tm" path="res://Assets/Animations/Heroes/Blocker/skill3_15.png" id="156_0jolf"]
+[ext_resource type="Texture2D" uid="uid://cem3ifbmipsx3" path="res://Assets/Animations/Heroes/Blocker/skill3_16.png" id="157_onvwx"]
+[ext_resource type="Texture2D" uid="uid://qx5aer1jb0fb" path="res://Assets/Animations/Heroes/Blocker/skill3_17.png" id="158_x5xus"]
+[ext_resource type="Texture2D" uid="uid://cpp0i887hx7ng" path="res://Assets/Animations/Heroes/Blocker/skill3_18.png" id="159_6ev7q"]
+[ext_resource type="Texture2D" uid="uid://d1xhf110qq56p" path="res://Assets/Animations/Heroes/Blocker/skill3_19.png" id="160_wfxjt"]
+[ext_resource type="Texture2D" uid="uid://b1unghx3seuir" path="res://Assets/Animations/Heroes/Blocker/skill3_20.png" id="161_7xe8h"]
+[ext_resource type="Texture2D" uid="uid://co3plyvinivdr" path="res://Assets/Animations/Heroes/Blocker/skill4_00.png" id="175_s1a8x"]
+[ext_resource type="Texture2D" uid="uid://eexi3axbscl5" path="res://Assets/Animations/Heroes/Blocker/skill4_01.png" id="176_trrbv"]
+[ext_resource type="Texture2D" uid="uid://mclte5g705nu" path="res://Assets/Animations/Heroes/Blocker/skill4_02.png" id="177_yoh10"]
+[ext_resource type="Texture2D" uid="uid://croi8h4p03u8k" path="res://Assets/Animations/Heroes/Blocker/skill4_03.png" id="178_6gj51"]
+[ext_resource type="Texture2D" uid="uid://difovo1e4qonk" path="res://Assets/Animations/Heroes/Blocker/skill4_04.png" id="179_e8ake"]
+[ext_resource type="Texture2D" uid="uid://b0vt5jr0ni4nr" path="res://Assets/Animations/Heroes/Blocker/skill4_05.png" id="180_dbw5v"]
+[ext_resource type="Texture2D" uid="uid://cs1tk5vs4ote2" path="res://Assets/Animations/Heroes/Blocker/skill4_06.png" id="181_fe0q0"]
+[ext_resource type="Texture2D" uid="uid://c6qa4s6vkdlfm" path="res://Assets/Animations/Heroes/Blocker/skill4_07.png" id="182_4f25r"]
+[ext_resource type="Texture2D" uid="uid://cu6cyoxickjhh" path="res://Assets/Animations/Heroes/Blocker/skill4_08.png" id="183_nijt5"]
+[ext_resource type="Texture2D" uid="uid://c7uqkfjt5cnwj" path="res://Assets/Animations/Heroes/Blocker/skill4_09.png" id="184_5rs13"]
+[ext_resource type="Texture2D" uid="uid://cgga77uja2kv2" path="res://Assets/Animations/Heroes/Blocker/skill4_10.png" id="185_da70e"]
+[ext_resource type="Texture2D" uid="uid://bxfb67fi8pxjb" path="res://Assets/Animations/Heroes/Blocker/skill4_11.png" id="186_wns5g"]
+[ext_resource type="Texture2D" uid="uid://cpwjg8jnmss1j" path="res://Assets/Animations/Heroes/Blocker/skill4_12.png" id="187_xmdkj"]
+[ext_resource type="Texture2D" uid="uid://bmfhq4p853gyg" path="res://Assets/Animations/Heroes/Blocker/skill4_13.png" id="188_jk1y4"]
+[ext_resource type="Texture2D" uid="uid://du0hvqr4onmmr" path="res://Assets/Animations/Heroes/Blocker/skill4_14.png" id="189_3y5kl"]
+[ext_resource type="Texture2D" uid="uid://bdd0hr2felvw2" path="res://Assets/Animations/Heroes/Blocker/skill4_15.png" id="190_esl5v"]
+[ext_resource type="Texture2D" uid="uid://c0e0qbocjdned" path="res://Assets/Animations/Heroes/Blocker/skill4_16.png" id="191_tdaae"]
+[ext_resource type="Texture2D" uid="uid://de88ejiwx77a6" path="res://Assets/Animations/Heroes/Blocker/skill4_17.png" id="192_nm3vs"]
+[ext_resource type="Texture2D" uid="uid://c6ehqxtow8a4b" path="res://Assets/Animations/Heroes/Blocker/skill4_18.png" id="193_7fb68"]
+[ext_resource type="Texture2D" uid="uid://71q2hyph5ror" path="res://Assets/Animations/Heroes/Blocker/skill4_19.png" id="194_6fv6k"]
+[ext_resource type="Texture2D" uid="uid://c0htwk7jbpo3o" path="res://Assets/Animations/Heroes/Blocker/skill4_20.png" id="195_66jom"]
+[ext_resource type="Texture2D" uid="uid://dx0c3152mv1y7" path="res://Assets/Animations/Heroes/Blocker/skill4_21.png" id="196_2s312"]
+[ext_resource type="Texture2D" uid="uid://cq2uisnj6yp7l" path="res://Assets/Animations/Heroes/Blocker/skill4_22.png" id="197_a8cq5"]
+[ext_resource type="Texture2D" uid="uid://8o450wmmwc78" path="res://Assets/Animations/Heroes/Blocker/skill4_23.png" id="198_5tmup"]
+[ext_resource type="Texture2D" uid="uid://dyb3qnsljoani" path="res://Assets/Animations/Heroes/Blocker/skill4_24.png" id="199_sdv14"]
+[ext_resource type="Texture2D" uid="uid://brwqgjh1436u3" path="res://Assets/Animations/Heroes/Blocker/skill4_25.png" id="200_hc5en"]
+[ext_resource type="Texture2D" uid="uid://d0bipw03iirt" path="res://Assets/Animations/Heroes/Blocker/skill4_26.png" id="201_r86qy"]
+[ext_resource type="Texture2D" uid="uid://clkuist5i7pht" path="res://Assets/Animations/Heroes/Blocker/skill4_27.png" id="202_m16hd"]
+[ext_resource type="Texture2D" uid="uid://j61admfth6wv" path="res://Assets/Animations/Heroes/Blocker/skill4_28.png" id="203_55ser"]
+[ext_resource type="Texture2D" uid="uid://dnvg21wi8mnxc" path="res://Assets/Animations/Heroes/Blocker/skill4_29.png" id="204_qkn1m"]
+[ext_resource type="Texture2D" uid="uid://b5lkco6uie88t" path="res://Assets/Animations/Heroes/Blocker/skill4_30.png" id="205_8nfio"]
+[ext_resource type="Texture2D" uid="uid://t77dwytvwye1" path="res://Assets/Animations/Heroes/Blocker/skill4_31.png" id="206_baq8h"]
+[ext_resource type="Texture2D" uid="uid://bb07fua26vxrn" path="res://Assets/Animations/Heroes/Blocker/skill4_32.png" id="207_f30s8"]
+[ext_resource type="Texture2D" uid="uid://7mw55v2dsopf" path="res://Assets/Animations/Heroes/Blocker/skill4_33.png" id="208_dx5v4"]
+[ext_resource type="Texture2D" uid="uid://ca4w88bjqqotr" path="res://Assets/Animations/Heroes/Blocker/skill4_34.png" id="209_3vw6a"]
+[ext_resource type="Texture2D" uid="uid://o24lkb0xwiy1" path="res://Assets/Animations/Heroes/Blocker/skill4_35.png" id="210_iwkwc"]
+[ext_resource type="Texture2D" uid="uid://bklnsdiwdp600" path="res://Assets/Animations/Heroes/Blocker/skill4_36.png" id="211_kxelp"]
+[ext_resource type="Texture2D" uid="uid://dwxxo7gocr8g2" path="res://Assets/Animations/Heroes/Blocker/skill4_37.png" id="212_x41xg"]
+[ext_resource type="Texture2D" uid="uid://bsuru2haf125w" path="res://Assets/Animations/Heroes/Blocker/skill4_38.png" id="213_x3a3y"]
+[ext_resource type="Texture2D" uid="uid://dlvcogxar7m3e" path="res://Assets/Animations/Heroes/Blocker/skill4_39.png" id="214_6wht7"]
+[ext_resource type="Texture2D" uid="uid://c0imm0rwpbk5i" path="res://Assets/Animations/Heroes/Blocker/skill4_40.png" id="215_gwlkg"]
+[ext_resource type="Texture2D" uid="uid://ck0csni2lvn0t" path="res://Assets/Animations/Heroes/Blocker/skill4_41.png" id="216_o20vq"]
+[ext_resource type="Texture2D" uid="uid://15560kaiityj" path="res://Assets/Animations/Heroes/Blocker/teleport_finished_00.png" id="217_prkon"]
+[ext_resource type="Texture2D" uid="uid://cjr5k3rh3erxo" path="res://Assets/Animations/Heroes/Blocker/teleport_finished_01.png" id="218_qv3f6"]
+[ext_resource type="Texture2D" uid="uid://q62ie1p3ajli" path="res://Assets/Animations/Heroes/Blocker/teleport_finished_02.png" id="219_owtfy"]
+[ext_resource type="Texture2D" uid="uid://bicp6mb0eunbt" path="res://Assets/Animations/Heroes/Blocker/teleport_finished_03.png" id="220_7xoyn"]
+[ext_resource type="Texture2D" uid="uid://niaduw3egu07" path="res://Assets/Animations/Heroes/Blocker/teleport_finished_04.png" id="221_5kvsg"]
+[ext_resource type="Texture2D" uid="uid://btp3fuugvmttq" path="res://Assets/Animations/Heroes/Blocker/teleport_finished_05.png" id="222_bahma"]
+[ext_resource type="Texture2D" uid="uid://c72r46jpwg7hh" path="res://Assets/Animations/Heroes/Blocker/teleport_finished_06.png" id="223_bn68m"]
+[ext_resource type="Texture2D" uid="uid://be6iduieyv5u6" path="res://Assets/Animations/Heroes/Blocker/teleport_finished_07.png" id="224_6foq1"]
+[ext_resource type="Texture2D" uid="uid://2e3p36t8rvdp" path="res://Assets/Animations/Heroes/Blocker/teleport_finished_08.png" id="225_5gqa2"]
+[ext_resource type="Texture2D" uid="uid://ofm6k1hqwyau" path="res://Assets/Animations/Heroes/Blocker/teleport_finished_09.png" id="226_wfnaj"]
+[ext_resource type="Texture2D" uid="uid://dodb3asv6qgwe" path="res://Assets/Animations/Heroes/Blocker/teleport_finished_10.png" id="227_carye"]
+[ext_resource type="Texture2D" uid="uid://cppodptvgtp40" path="res://Assets/Animations/Heroes/Blocker/teleport_finished_11.png" id="228_cux2e"]
+[ext_resource type="Texture2D" uid="uid://7rg88vbylf4d" path="res://Assets/Animations/Heroes/Blocker/teleport_finished_12.png" id="229_cbrmb"]
+[ext_resource type="Texture2D" uid="uid://bfcrrgvy50mmg" path="res://Assets/Animations/Heroes/Blocker/teleport_finished_13.png" id="230_f61hy"]
+[ext_resource type="Texture2D" uid="uid://bl847t2klpym3" path="res://Assets/Animations/Heroes/Blocker/teleport_finished_14.png" id="231_nj04v"]
+[ext_resource type="Texture2D" uid="uid://bsdeb77wn1dmb" path="res://Assets/Animations/Heroes/Blocker/teleport_finished_15.png" id="232_6r7fu"]
+[ext_resource type="Texture2D" uid="uid://bjbh1d37tilvi" path="res://Assets/Animations/Heroes/Blocker/teleport_finished_16.png" id="233_tbmos"]
+[ext_resource type="Texture2D" uid="uid://3e67qbw2ky7n" path="res://Assets/Animations/Heroes/Blocker/teleport_finished_17.png" id="234_qtwu3"]
+[ext_resource type="Texture2D" uid="uid://dsn4lq70cyl77" path="res://Assets/Animations/Heroes/Blocker/teleport_finished_18.png" id="235_jd3ug"]
+[ext_resource type="Texture2D" uid="uid://dng7hshupov8a" path="res://Assets/Animations/Heroes/Blocker/teleport_finished_19.png" id="236_iypyo"]
+[ext_resource type="Texture2D" uid="uid://ggab7opra2vi" path="res://Assets/Animations/Heroes/Blocker/teleport_finished_20.png" id="237_oyk8i"]
+[ext_resource type="Texture2D" uid="uid://bc3178xh7xka0" path="res://Assets/Animations/Heroes/Blocker/teleport_finished_21.png" id="238_6nk2q"]
+[ext_resource type="Texture2D" uid="uid://h00s2cw4ijck" path="res://Assets/Animations/Heroes/Blocker/teleport_finished_22.png" id="239_2rcu6"]
+[ext_resource type="Texture2D" uid="uid://dnued2ao2krsh" path="res://Assets/Animations/Heroes/Blocker/teleport_finished_23.png" id="240_cjn6f"]
+[ext_resource type="Texture2D" uid="uid://u1bd7oixhb05" path="res://Assets/Animations/Heroes/Blocker/teleport_finished_24.png" id="241_yeinp"]
+[ext_resource type="Texture2D" uid="uid://btgcvdfvdr8cc" path="res://Assets/Animations/Heroes/Blocker/teleport_finished_25.png" id="242_dira0"]
+[ext_resource type="Texture2D" uid="uid://dtva0igylye3e" path="res://Assets/Animations/Heroes/Blocker/teleport_finished_26.png" id="243_1bver"]
+[ext_resource type="Texture2D" uid="uid://cbxtnm3ebltyl" path="res://Assets/Animations/Heroes/Blocker/teleport_finished_27.png" id="244_2e4pw"]
+[ext_resource type="Texture2D" uid="uid://d0wtj8c8yg56o" path="res://Assets/Animations/Heroes/Blocker/teleport_move_00.png" id="245_evj6a"]
+[ext_resource type="Texture2D" uid="uid://dv0544nc8hkxx" path="res://Assets/Animations/Heroes/Blocker/teleport_move_01.png" id="246_kqcif"]
+[ext_resource type="Texture2D" uid="uid://dqgrt21wsjip4" path="res://Assets/Animations/Heroes/Blocker/teleport_move_02.png" id="247_rvqmk"]
+[ext_resource type="Texture2D" uid="uid://bafwvu3tajui6" path="res://Assets/Animations/Heroes/Blocker/teleport_move_03.png" id="248_ocbvf"]
+[ext_resource type="Texture2D" uid="uid://om0t4tp8a3qv" path="res://Assets/Animations/Heroes/Blocker/teleport_move_04.png" id="249_d0m2n"]
+[ext_resource type="Texture2D" uid="uid://dlqiqwevnuxk7" path="res://Assets/Animations/Heroes/Blocker/teleport_move_05.png" id="250_abgfn"]
+[ext_resource type="Texture2D" uid="uid://c42a6thk3rbxl" path="res://Assets/Animations/Heroes/Blocker/teleport_move_06.png" id="251_p0dy1"]
+[ext_resource type="Texture2D" uid="uid://vnnbspymqfsw" path="res://Assets/Animations/Heroes/Blocker/teleport_move_07.png" id="252_gu3b2"]
+[ext_resource type="Texture2D" uid="uid://coqabjkdcictv" path="res://Assets/Animations/Heroes/Blocker/teleport_move_08.png" id="253_qbgjr"]
+[ext_resource type="Texture2D" uid="uid://b14sjs5cbsv3n" path="res://Assets/Animations/Heroes/Blocker/teleport_move_09.png" id="254_n5608"]
+[ext_resource type="Texture2D" uid="uid://dmbqxsagkyvr0" path="res://Assets/Animations/Heroes/Blocker/teleport_move_10.png" id="255_5ndsq"]
+[ext_resource type="Texture2D" uid="uid://cn0b8oiw3p1ux" path="res://Assets/Animations/Heroes/Blocker/teleport_move_11.png" id="256_fktbh"]
+[ext_resource type="Texture2D" uid="uid://d4j6bghd1tovt" path="res://Assets/Animations/Heroes/Blocker/teleport_move_12.png" id="257_gbajl"]
+[ext_resource type="Texture2D" uid="uid://orxddd6p6s8b" path="res://Assets/Animations/Heroes/Blocker/teleport_move_13.png" id="258_hr8mv"]
+[ext_resource type="Texture2D" uid="uid://66c2tykjki7m" path="res://Assets/Animations/Heroes/Blocker/teleport_move_14.png" id="259_hpo6v"]
+[ext_resource type="Texture2D" uid="uid://cni7ayo3hqwct" path="res://Assets/Animations/Heroes/Blocker/teleport_move_15.png" id="260_xkiju"]
+[ext_resource type="Texture2D" uid="uid://bc1tlp0i15n51" path="res://Assets/Animations/Heroes/Blocker/teleport_move_16.png" id="261_cygld"]
+[ext_resource type="Texture2D" uid="uid://g0vdhrk2dgls" path="res://Assets/Animations/Heroes/Blocker/teleport_move_17.png" id="262_hq106"]
+[ext_resource type="Texture2D" uid="uid://i6on4nvpspb1" path="res://Assets/Animations/Heroes/Blocker/teleport_move_18.png" id="263_07rnx"]
+[ext_resource type="Texture2D" uid="uid://sebgsi8w00pm" path="res://Assets/Animations/Heroes/Blocker/teleport_move_19.png" id="264_2t50p"]
+[ext_resource type="Texture2D" uid="uid://clsit04hfd0t2" path="res://Assets/Animations/Heroes/Blocker/teleport_move_20.png" id="265_t3huk"]
+[ext_resource type="Texture2D" uid="uid://cpv4lcuvhltxm" path="res://Assets/Animations/Heroes/Blocker/teleport_move_21.png" id="266_eayui"]
+[ext_resource type="Texture2D" uid="uid://bl3chm7giwd0y" path="res://Assets/Animations/Heroes/Blocker/teleport_start_00.png" id="267_nopwl"]
+[ext_resource type="Texture2D" uid="uid://cjavwt4uunf7p" path="res://Assets/Animations/Heroes/Blocker/teleport_start_01.png" id="268_jsfau"]
+[ext_resource type="Texture2D" uid="uid://d2ik8xfu6fa4n" path="res://Assets/Animations/Heroes/Blocker/teleport_start_02.png" id="269_mbydg"]
+[ext_resource type="Texture2D" uid="uid://drt0thbxs17ky" path="res://Assets/Animations/Heroes/Blocker/teleport_start_03.png" id="270_wgrug"]
+[ext_resource type="Texture2D" uid="uid://butquk0xyehxj" path="res://Assets/Animations/Heroes/Blocker/teleport_start_04.png" id="271_ppej1"]
+[ext_resource type="Texture2D" uid="uid://yvkw1waxciqa" path="res://Assets/Animations/Heroes/Blocker/teleport_start_05.png" id="272_6noy7"]
+[ext_resource type="Texture2D" uid="uid://cv12kv333wp2k" path="res://Assets/Animations/Heroes/Blocker/teleport_start_06.png" id="273_co8cp"]
+[ext_resource type="Texture2D" uid="uid://f0me3um51ej4" path="res://Assets/Animations/Heroes/Blocker/teleport_start_07.png" id="274_qruhy"]
+[ext_resource type="Texture2D" uid="uid://cf4jtcn0b1tp3" path="res://Assets/Animations/Heroes/Blocker/teleport_start_08.png" id="275_fu72r"]
+[ext_resource type="Texture2D" uid="uid://dmviq0w6fij3b" path="res://Assets/Animations/Heroes/Blocker/teleport_start_09.png" id="276_iq7dg"]
+[ext_resource type="Texture2D" uid="uid://bbui33vohy0ub" path="res://Assets/Animations/Heroes/Blocker/teleport_start_10.png" id="277_rc5xx"]
+[ext_resource type="Texture2D" uid="uid://cx0tm6c1nxi0" path="res://Assets/Animations/Heroes/Blocker/teleport_start_11.png" id="278_r47k2"]
+[ext_resource type="Texture2D" uid="uid://dpmvdwar1pbof" path="res://Assets/Animations/Heroes/Blocker/teleport_start_12.png" id="279_ppce2"]
+[ext_resource type="Texture2D" uid="uid://clk081qs507qr" path="res://Assets/Animations/Heroes/Blocker/teleport_start_13.png" id="280_hpqpl"]
+[ext_resource type="Texture2D" uid="uid://dt25blvxxf3rf" path="res://Assets/Animations/Heroes/Blocker/teleport_start_14.png" id="281_v7tj1"]
+[ext_resource type="Texture2D" uid="uid://ds2yw35u3evi5" path="res://Assets/Animations/Heroes/Blocker/teleport_start_15.png" id="282_p2blc"]
+[ext_resource type="Texture2D" uid="uid://p4vcey8rt35l" path="res://Assets/Animations/Heroes/Blocker/teleport_start_16.png" id="283_qjskn"]
+[ext_resource type="Texture2D" uid="uid://da7yblp04n6xw" path="res://Assets/Animations/Heroes/Blocker/teleport_start_17.png" id="284_vsqin"]
+[ext_resource type="Texture2D" uid="uid://dyj6wt7tv1kn5" path="res://Assets/Animations/Heroes/Blocker/teleport_start_18.png" id="285_0simk"]
+[ext_resource type="Texture2D" uid="uid://cr14e6ee3ck8d" path="res://Assets/Animations/Heroes/Blocker/teleport_start_19.png" id="286_rjfqp"]
+[ext_resource type="Texture2D" uid="uid://duikfmp3smy8p" path="res://Assets/Animations/Heroes/Blocker/teleport_start_20.png" id="287_h08qh"]
+[ext_resource type="Texture2D" uid="uid://c08843g8sj4qx" path="res://Assets/Animations/Heroes/Blocker/teleport_start_21.png" id="288_y64vx"]
+[ext_resource type="Texture2D" uid="uid://x4265g7qhije" path="res://Assets/Animations/Heroes/Blocker/teleport_start_22.png" id="289_2pkmb"]
+[ext_resource type="Texture2D" uid="uid://domcjq2csa17e" path="res://Assets/Animations/Heroes/Blocker/teleport_start_23.png" id="290_uj87p"]
+[ext_resource type="Texture2D" uid="uid://ca65lwdytu1ir" path="res://Assets/Animations/Heroes/Blocker/teleport_start_24.png" id="291_tcbrb"]
+[ext_resource type="Texture2D" uid="uid://d0j8ljvwgvewx" path="res://Assets/Animations/Heroes/Blocker/teleport_start_25.png" id="292_k7uup"]
+[ext_resource type="Texture2D" uid="uid://rvx3h58cmf12" path="res://Assets/Animations/Heroes/Blocker/teleport_start_26.png" id="293_wo4es"]
+[ext_resource type="Texture2D" uid="uid://c3r6wv3c3yrvu" path="res://Assets/Animations/Heroes/Blocker/teleport_start_27.png" id="294_u4bav"]
+[ext_resource type="Texture2D" uid="uid://de4lo7aguxrm4" path="res://Assets/Animations/Heroes/Blocker/teleport_start_28.png" id="295_75e8t"]
+[ext_resource type="Texture2D" uid="uid://clu6yysxacobi" path="res://Assets/Animations/Heroes/Blocker/teleport_start_29.png" id="296_i8uir"]
+[ext_resource type="Texture2D" uid="uid://dqlw623mdqcd3" path="res://Assets/Animations/Heroes/Blocker/teleport_start_30.png" id="297_6bqsp"]
+[ext_resource type="Texture2D" uid="uid://cgcgkvy4c2fgn" path="res://Assets/Animations/Heroes/Blocker/teleport_start_31.png" id="298_fg21y"]
+[ext_resource type="Texture2D" uid="uid://bf2xbcmft1mbr" path="res://Assets/Animations/Heroes/Blocker/teleport_start_32.png" id="299_ainrx"]
+[ext_resource type="Texture2D" uid="uid://erbcv75thm6c" path="res://Assets/Animations/Heroes/Blocker/teleport_start_33.png" id="300_qwh6s"]
+[ext_resource type="Texture2D" uid="uid://cur3jujp4mnan" path="res://Assets/Animations/Heroes/Blocker/teleport_start_34.png" id="301_rqw4w"]
+[ext_resource type="Texture2D" uid="uid://bdna6l1rog1b7" path="res://Assets/Animations/Heroes/Blocker/teleport_start_35.png" id="302_snje3"]
+[ext_resource type="Texture2D" uid="uid://dfa8bllf4d23f" path="res://Assets/Animations/Heroes/Blocker/teleport_start_36.png" id="303_kunpm"]
+[ext_resource type="Texture2D" uid="uid://cfxqdqouiq5up" path="res://Assets/Animations/Heroes/Blocker/teleport_start_37.png" id="304_87ehv"]
+[ext_resource type="Texture2D" uid="uid://dvxb1b4gndha0" path="res://Assets/Animations/Heroes/Blocker/teleport_start_38.png" id="305_dkcai"]
+[ext_resource type="Texture2D" uid="uid://c3fhdraexlars" path="res://Assets/Animations/Heroes/Blocker/teleport_start_39.png" id="306_6g0qm"]
+[ext_resource type="Texture2D" uid="uid://dagfe5vg4qbjh" path="res://Assets/Animations/Heroes/Blocker/teleport_start_40.png" id="307_vl7id"]
+[ext_resource type="Texture2D" uid="uid://dj3l06p7kj8mc" path="res://Assets/Animations/Heroes/Blocker/teleport_start_41.png" id="308_3t2p2"]
+[ext_resource type="Texture2D" uid="uid://cn8xp5j0hwv8b" path="res://Assets/Animations/Heroes/Blocker/teleport_start_42.png" id="309_pby4j"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dx1m0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_yscnw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_r6a62")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_616au")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_kgwwk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_qsgta")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_bexs6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_goyim")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_448vk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_ypcf0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_tbbwb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_5nqlp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_febwa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_sfl20")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_1gwrh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_jpfjq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_nf7oi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_8q4vl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_e78e5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_d81i6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_asmng")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_q5pff")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_3tir7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_l3clv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_aiv03")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_nm16t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_857vs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_xy6rj")
+}],
+"loop": false,
+"name": &"attack",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("31_vxp7o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_lhsdc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_055lg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_cyjaw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_i46to")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_0h2ob")
+}, {
+"duration": 1.0,
+"texture": ExtResource("37_02nom")
+}, {
+"duration": 1.0,
+"texture": ExtResource("38_oikcj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("39_lge3k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_dpux1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("41_qk7nv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("42_a52xv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("43_ufkc0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("44_kxyly")
+}, {
+"duration": 1.0,
+"texture": ExtResource("45_m54ge")
+}, {
+"duration": 1.0,
+"texture": ExtResource("46_q8w6h")
+}],
+"loop": false,
+"name": &"die",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_yscnw")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("47_sc2md")
+}, {
+"duration": 1.0,
+"texture": ExtResource("48_5qr3d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("49_kpn6t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("50_4gwp4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("51_gtvbv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("52_i3p4r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("53_t7pt6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("54_ogmx4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("55_u1xaj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("56_45ymo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("57_8n2ov")
+}, {
+"duration": 1.0,
+"texture": ExtResource("58_k5cvs")
+}],
+"loop": true,
+"name": &"move",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("59_4gyls")
+}, {
+"duration": 1.0,
+"texture": ExtResource("60_c1wmd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("61_b0mwu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("62_o8dcs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("63_2ubdb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("64_w6ij8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("65_uhgxh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("66_y8dvl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("67_nmso1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("68_pti6u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("69_lj568")
+}, {
+"duration": 1.0,
+"texture": ExtResource("70_0ncib")
+}, {
+"duration": 1.0,
+"texture": ExtResource("71_h5d7u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("72_44n0u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("73_4dd25")
+}, {
+"duration": 1.0,
+"texture": ExtResource("74_4yv0d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("75_ayni6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("76_y0e7k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("77_oxx52")
+}, {
+"duration": 1.0,
+"texture": ExtResource("78_v3hwp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("79_natgg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("80_7k8en")
+}, {
+"duration": 1.0,
+"texture": ExtResource("81_5kclf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("82_ccdws")
+}, {
+"duration": 1.0,
+"texture": ExtResource("83_gfyn3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("84_ebjuu")
+}],
+"loop": false,
+"name": &"rebirth",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("85_4lub2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("86_522iu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("87_3dig1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("88_18fr2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("89_wghee")
+}, {
+"duration": 1.0,
+"texture": ExtResource("90_2rdlc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("91_5efpk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("92_i4ru0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("93_4jpyk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("94_uhtv4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("95_m20mi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("96_vdeht")
+}, {
+"duration": 1.0,
+"texture": ExtResource("97_sv4tp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("98_mjq3b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("99_j0mb0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("100_1min5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("101_mjhnc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("102_6prqt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("103_fnyx6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("104_3po8i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("105_icq42")
+}, {
+"duration": 1.0,
+"texture": ExtResource("106_rojxq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("107_p6u4y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("108_jnqli")
+}, {
+"duration": 1.0,
+"texture": ExtResource("109_bhp0u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("110_pphof")
+}],
+"loop": false,
+"name": &"skill1",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("111_8rw5e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("112_oi0en")
+}, {
+"duration": 1.0,
+"texture": ExtResource("113_sy7pg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("114_nlw51")
+}, {
+"duration": 1.0,
+"texture": ExtResource("115_e30j7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("116_wyi62")
+}, {
+"duration": 1.0,
+"texture": ExtResource("117_bk8yr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("118_q3rkj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("119_7bcw3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("120_n1t7t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("121_tgh3t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("122_ndmjc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("123_1ehky")
+}, {
+"duration": 1.0,
+"texture": ExtResource("124_0vt55")
+}, {
+"duration": 1.0,
+"texture": ExtResource("125_criq7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("126_rqwp3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("127_l05bh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("128_tsoem")
+}, {
+"duration": 1.0,
+"texture": ExtResource("129_7hbxw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("130_kg4r7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("131_6xjfk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("132_tl1fi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("133_r3qok")
+}, {
+"duration": 1.0,
+"texture": ExtResource("134_0yd5g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("135_xceqp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("136_q37f3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("137_dxqf3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("138_ixxre")
+}, {
+"duration": 1.0,
+"texture": ExtResource("139_llggj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("140_82is4")
+}],
+"loop": false,
+"name": &"skill2",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("161_7xe8h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("142_ddon7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("143_3xnew")
+}, {
+"duration": 1.0,
+"texture": ExtResource("144_yms02")
+}, {
+"duration": 1.0,
+"texture": ExtResource("145_j4rbp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("146_3j6fo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("147_528h2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("148_3geg7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("149_xb386")
+}, {
+"duration": 1.0,
+"texture": ExtResource("150_e3q7t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("151_keuhv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("152_l8mnj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("153_a1dgl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("154_ccvp8")
+}],
+"loop": false,
+"name": &"skill3_end",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("161_7xe8h")
+}],
+"loop": true,
+"name": &"skill3_loop",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("141_rm7vj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("142_jqtv1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("143_5f0rb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("144_6anqu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("145_y6hoc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("146_32qwu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("147_lpoen")
+}, {
+"duration": 1.0,
+"texture": ExtResource("148_tejrb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("149_pkn4b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("150_hidy0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("151_ra7eg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("152_nwc83")
+}, {
+"duration": 1.0,
+"texture": ExtResource("153_4265b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("154_7q2kj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("155_8o0mu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("156_0jolf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("157_onvwx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("158_x5xus")
+}, {
+"duration": 1.0,
+"texture": ExtResource("159_6ev7q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("160_wfxjt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("161_7xe8h")
+}],
+"loop": false,
+"name": &"skill3_start",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("175_s1a8x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("176_trrbv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("177_yoh10")
+}, {
+"duration": 1.0,
+"texture": ExtResource("178_6gj51")
+}, {
+"duration": 1.0,
+"texture": ExtResource("179_e8ake")
+}, {
+"duration": 1.0,
+"texture": ExtResource("180_dbw5v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("181_fe0q0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("182_4f25r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("183_nijt5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("184_5rs13")
+}, {
+"duration": 1.0,
+"texture": ExtResource("185_da70e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("186_wns5g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("187_xmdkj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("188_jk1y4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("189_3y5kl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("190_esl5v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("191_tdaae")
+}, {
+"duration": 1.0,
+"texture": ExtResource("192_nm3vs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("193_7fb68")
+}, {
+"duration": 1.0,
+"texture": ExtResource("194_6fv6k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("195_66jom")
+}, {
+"duration": 1.0,
+"texture": ExtResource("196_2s312")
+}, {
+"duration": 1.0,
+"texture": ExtResource("197_a8cq5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("198_5tmup")
+}, {
+"duration": 1.0,
+"texture": ExtResource("199_sdv14")
+}, {
+"duration": 1.0,
+"texture": ExtResource("200_hc5en")
+}, {
+"duration": 1.0,
+"texture": ExtResource("201_r86qy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("202_m16hd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("203_55ser")
+}, {
+"duration": 1.0,
+"texture": ExtResource("204_qkn1m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("205_8nfio")
+}, {
+"duration": 1.0,
+"texture": ExtResource("206_baq8h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("207_f30s8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("208_dx5v4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("209_3vw6a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("210_iwkwc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("211_kxelp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("212_x41xg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("213_x3a3y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("214_6wht7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("215_gwlkg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("216_o20vq")
+}],
+"loop": false,
+"name": &"skill4",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("217_prkon")
+}, {
+"duration": 1.0,
+"texture": ExtResource("218_qv3f6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("219_owtfy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("220_7xoyn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("221_5kvsg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("222_bahma")
+}, {
+"duration": 1.0,
+"texture": ExtResource("223_bn68m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("224_6foq1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("225_5gqa2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("226_wfnaj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("227_carye")
+}, {
+"duration": 1.0,
+"texture": ExtResource("228_cux2e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("229_cbrmb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("230_f61hy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("231_nj04v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("232_6r7fu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("233_tbmos")
+}, {
+"duration": 1.0,
+"texture": ExtResource("234_qtwu3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("235_jd3ug")
+}, {
+"duration": 1.0,
+"texture": ExtResource("236_iypyo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("237_oyk8i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("238_6nk2q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("239_2rcu6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("240_cjn6f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("241_yeinp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("242_dira0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("243_1bver")
+}, {
+"duration": 1.0,
+"texture": ExtResource("244_2e4pw")
+}],
+"loop": false,
+"name": &"teleport_finished",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("245_evj6a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("246_kqcif")
+}, {
+"duration": 1.0,
+"texture": ExtResource("247_rvqmk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("248_ocbvf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("249_d0m2n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("250_abgfn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("251_p0dy1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("252_gu3b2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("253_qbgjr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("254_n5608")
+}, {
+"duration": 1.0,
+"texture": ExtResource("255_5ndsq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("256_fktbh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("257_gbajl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("258_hr8mv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("259_hpo6v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("260_xkiju")
+}, {
+"duration": 1.0,
+"texture": ExtResource("261_cygld")
+}, {
+"duration": 1.0,
+"texture": ExtResource("262_hq106")
+}, {
+"duration": 1.0,
+"texture": ExtResource("263_07rnx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("264_2t50p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("265_t3huk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("266_eayui")
+}],
+"loop": true,
+"name": &"teleport_move",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("267_nopwl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("268_jsfau")
+}, {
+"duration": 1.0,
+"texture": ExtResource("269_mbydg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("270_wgrug")
+}, {
+"duration": 1.0,
+"texture": ExtResource("271_ppej1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("272_6noy7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("273_co8cp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("274_qruhy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("275_fu72r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("276_iq7dg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("277_rc5xx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("278_r47k2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("279_ppce2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("280_hpqpl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("281_v7tj1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("282_p2blc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("283_qjskn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("284_vsqin")
+}, {
+"duration": 1.0,
+"texture": ExtResource("285_0simk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("286_rjfqp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("287_h08qh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("288_y64vx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("289_2pkmb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("290_uj87p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("291_tcbrb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("292_k7uup")
+}, {
+"duration": 1.0,
+"texture": ExtResource("293_wo4es")
+}, {
+"duration": 1.0,
+"texture": ExtResource("294_u4bav")
+}, {
+"duration": 1.0,
+"texture": ExtResource("295_75e8t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("296_i8uir")
+}, {
+"duration": 1.0,
+"texture": ExtResource("297_6bqsp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("298_fg21y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("299_ainrx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("300_qwh6s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("301_rqw4w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("302_snje3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("303_kunpm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("304_87ehv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("305_dkcai")
+}, {
+"duration": 1.0,
+"texture": ExtResource("306_6g0qm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("307_vl7id")
+}, {
+"duration": 1.0,
+"texture": ExtResource("308_3t2p2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("309_pby4j")
+}],
+"loop": false,
+"name": &"teleport_start",
+"speed": 30.0
+}]
 
 [node name="Blocker" instance=ExtResource("1_q8m7a")]
 script = ExtResource("2_85j8c")
@@ -11,6 +1317,14 @@ heal_speeds = Array[int]([26, 27, 28, 29, 30, 32, 33, 34, 35, 36])
 hero_property_block = ExtResource("3_em7mu")
 ally_name = "方块君"
 rebirth_time = 20
+
+[node name="AllySprite" parent="UnitBody" index="0"]
+position = Vector2(45, -85)
+sprite_frames = SubResource("SpriteFrames_dx1m0")
+animation = &"teleport_finished"
+autoplay = "idle"
+frame = 27
+frame_progress = 1.0
 
 [node name="HeroTexture" parent="HeroUI/HeroUnitButton" index="1"]
 texture = ExtResource("4_bln6l")
