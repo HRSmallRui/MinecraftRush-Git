@@ -35,6 +35,12 @@ func explosion():
 		var damage: int = damage_block.get_damage() * damage_rate
 		enemy.take_damage(damage,DataProcess.DamageType.ExplodeDamage,0,false,null,true,true)
 	
+	var show_text: String
+	match randi_range(0,1):
+		0: show_text = "轰！"
+		1: show_text = "砰！"
+	TextEffect.text_effect_show(show_text,TextEffect.TextEffectType.Bombard,position + Vector2(0,-40))
+	
 	queue_free()
 	pass
 

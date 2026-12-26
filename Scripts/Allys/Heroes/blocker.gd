@@ -9,6 +9,11 @@ extends Hero
 @export var skill1_summon_bullet_scene: PackedScene
 @export var skill1_explosion_damage_list: Array[DamageBlock]
 @export var skill1_skill_area_scene: PackedScene
+@export_group("Skill2","skill2")
+@export var skill2_bullet_count_list: Array[int]
+@export var skill2_bullet_damage: DamageBlock
+@export var skill2_bullet_scene: PackedScene
+@export var skill2_interval_limit_length: float
 
 @onready var move_particle: GPUParticles2D = $UnitBody/MoveParticle
 @onready var move_particle_marker: Marker2D = $UnitBody/MoveParticleMarker
@@ -22,6 +27,10 @@ extends Hero
 @onready var skill_1_flip_marker: Marker2D = $UnitBody/Skill1FlipMarker
 @onready var skill_1_condition_area: Area2D = $UnitBody/Skill1ConditionArea
 @onready var skill_1_timer: Timer = $Skill1Timer
+@onready var skill_2_condition_area: Area2D = $UnitBody/Skill2ConditionArea
+@onready var skill_2_timer: Timer = $Skill2Timer
+@onready var skill_2_trace_area: Area2D = $UnitBody/Skill2TraceArea
+@onready var missile_release_audio: AudioStreamPlayer = $MissileReleaseAudio
 
 var skill1_linked_pos: Vector2
 
@@ -74,6 +83,12 @@ func frame_changed():
 		skill1_release()
 		skill_1_timer.start()
 		get_skill_exp(1)
+		AudioManager.instance.shoot_audio_1.play()
+	
+	if ally_sprite.animation == "skill2" and ally_sprite.frame == 15:
+		skill2_release()
+		skill_2_timer.start()
+		get_skill_exp(2)
 	pass
 
 
@@ -138,6 +153,9 @@ func idle_process():
 			skill1_linked_pos = target_curve.sample_baked(random_enemy.progress + 120)
 			ally_sprite.flip_h = skill1_linked_pos.x < position.x
 			return
+		if skill_levels[2] > 0 and skill_2_timer.is_stopped() and skill_2_condition_area.has_overlapping_bodies():
+			ally_sprite.play("skill2")
+			return
 	pass
 
 
@@ -149,6 +167,9 @@ func battle():
 			var enemy_path: EnemyPath = random_enemy.get_parent()
 			var target_curve: Curve2D = enemy_path.curve
 			skill1_linked_pos = target_curve.sample_baked(random_enemy.progress + 120)
+			return
+		if skill_levels[2] > 0 and skill_2_timer.is_stopped():
+			ally_sprite.play("skill2")
 			return
 	super()
 	pass
@@ -163,3 +184,35 @@ func skill1_release():
 		spawn_bullet.target_position += Vector2(randf_range(-1,1),randf_range(-1,1)).normalized() * randf_range(1,25)
 		Stage.instance.bullets.add_child(spawn_bullet)
 	pass
+
+
+func skill2_release():
+	var enemy_list: Array[Enemy]
+	for body in skill_2_trace_area.get_overlapping_bodies():
+		enemy_list.append(body.owner)
+	var summon_pos: Vector2 = hurt_box.global_position
+	
+	for i in skill2_bullet_count_list[skill_levels[2]-1]:
+		var missile: Bullet = skill2_bullet_scene.instantiate()
+		missile.position = summon_pos
+		if enemy_list.is_empty():
+			missile.target_position = get_random_position(800,1600)
+		else:
+			missile.target_position = enemy_list[0].hurt_box.global_position
+			var erase_pos: Vector2 = enemy_list[0].position
+			var next_array: Array[Enemy] = enemy_list.duplicate()
+			for enemy in enemy_list:
+				if enemy.position.distance_to(erase_pos) < skill2_interval_limit_length:
+					next_array.erase(enemy)
+			enemy_list = next_array
+		Stage.instance.bullets.add_child(missile)
+		EffectManager.instance.play_explosion_effect(summon_pos)
+		missile_release_audio.play()
+		await get_tree().create_timer(0.05,false).timeout
+	pass
+
+
+func get_random_position(min_length: float, max_length: float) -> Vector2:
+	var direction: Vector2 = Vector2(randf_range(-1,1),randf_range(-1,1)).normalized()
+	var pos: Vector2 = direction * randf_range(min_length,max_length)
+	return Stage.instance.get_closest_enemy_path(pos+position).curve.get_closest_point(pos+position)

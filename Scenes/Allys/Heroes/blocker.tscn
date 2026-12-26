@@ -1,4 +1,4 @@
-[gd_scene load_steps=333 format=3 uid="uid://1fnoeygwr73b"]
+[gd_scene load_steps=336 format=3 uid="uid://1fnoeygwr73b"]
 
 [ext_resource type="PackedScene" uid="uid://58cc8ohjp6pd" path="res://Scenes/Allys/Heroes/hero_class.tscn" id="1_q8m7a"]
 [ext_resource type="Script" path="res://Scripts/Allys/Heroes/blocker.gd" id="2_85j8c"]
@@ -20,6 +20,8 @@
 [ext_resource type="Texture2D" uid="uid://bejojnfeqwuey" path="res://Assets/Animations/Heroes/Blocker/attack_05.png" id="9_bexs6"]
 [ext_resource type="PackedScene" uid="uid://c3sje15bd4ddt" path="res://Scenes/Skills/tnt_runner.tscn" id="10_0qe6m"]
 [ext_resource type="Texture2D" uid="uid://dlt6ro6suubpy" path="res://Assets/Animations/Heroes/Blocker/attack_06.png" id="10_goyim"]
+[ext_resource type="PackedScene" uid="uid://dnrj3faixluuf" path="res://Scenes/Bullets/Blocker/blocker_skill_2_bullet.tscn" id="11_8rbu8"]
+[ext_resource type="Resource" uid="uid://injapfsvjvt" path="res://Library/Heroes/HeroConfigs/Blocker/Skill2/skill2_bullet_damage.tres" id="11_34h2d"]
 [ext_resource type="Texture2D" uid="uid://be2tf1fg13npj" path="res://Assets/Animations/Heroes/Blocker/attack_07.png" id="11_448vk"]
 [ext_resource type="Texture2D" uid="uid://b6pndw50ucxf4" path="res://Assets/Animations/Heroes/Blocker/attack_08.png" id="12_ypcf0"]
 [ext_resource type="Texture2D" uid="uid://b0e4y2gcr68hl" path="res://Assets/Animations/Heroes/Blocker/attack_09.png" id="13_tbbwb"]
@@ -322,6 +324,7 @@
 [ext_resource type="AudioStream" uid="uid://41l3817twxl7" path="res://Assets/Sounds/FXs/DefenceTowers/NuclearTurret/活塞推出.wav" id="314_via3h"]
 [ext_resource type="AudioStream" uid="uid://bflj8buly55px" path="res://Assets/Sounds/FXs/Heroes/Blocker/fire_move.ogg" id="315_0se4b"]
 [ext_resource type="Script" path="res://Scripts/Allys/Heroes/hero_blocker_passive_damage_rate_getter.gd" id="316_jou7g"]
+[ext_resource type="AudioStream" uid="uid://fqqobrjxbinf" path="res://Assets/Sounds/FXs/Heroes/Blocker/missile_release.ogg" id="325_ihm74"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_dx1m0"]
 animations = [{
@@ -1336,14 +1339,14 @@ radius = 73.9444
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 2
 
-[sub_resource type="CurveTexture" id="CurveTexture_3e43w"]
+[sub_resource type="CurveTexture" id="CurveTexture_dr2x2"]
 curve = SubResource("Curve_biavm")
 
 [sub_resource type="Curve" id="Curve_ijqfe"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.093329), 0.0, 0.0, 0, 0]
 point_count = 2
 
-[sub_resource type="CurveTexture" id="CurveTexture_2umgq"]
+[sub_resource type="CurveTexture" id="CurveTexture_0y3fl"]
 curve = SubResource("Curve_ijqfe")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_knl6s"]
@@ -1355,15 +1358,15 @@ angle_max = 120.0
 gravity = Vector3(0, 0, 0)
 scale_min = 0.02
 scale_max = 0.08
-scale_curve = SubResource("CurveTexture_2umgq")
-alpha_curve = SubResource("CurveTexture_3e43w")
+scale_curve = SubResource("CurveTexture_0y3fl")
+alpha_curve = SubResource("CurveTexture_dr2x2")
 
-[sub_resource type="Gradient" id="Gradient_k812a"]
+[sub_resource type="Gradient" id="Gradient_m8243"]
 offsets = PackedFloat32Array(0.511036, 0.674024, 0.789474, 0.96944)
 colors = PackedColorArray(1, 1, 0, 1, 0.941176, 0.694118, 0, 0.509804, 0.898039, 0.407843, 0, 0.180392, 1, 0.168627, 0, 0)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_pjpgo"]
-gradient = SubResource("Gradient_k812a")
+gradient = SubResource("Gradient_m8243")
 width = 60
 fill = 1
 fill_from = Vector2(0.5, 0.5)
@@ -1381,10 +1384,15 @@ passive_dizness_duration = 1.0
 skill1_summon_bullet_scene = ExtResource("5_3gv25")
 skill1_explosion_damage_list = Array[ExtResource("5_v6aae")]([ExtResource("6_g15de"), ExtResource("7_i3qos"), ExtResource("8_q1q5g")])
 skill1_skill_area_scene = ExtResource("10_0qe6m")
+skill2_bullet_count_list = Array[int]([2, 4, 6])
+skill2_bullet_damage = ExtResource("11_34h2d")
+skill2_bullet_scene = ExtResource("11_8rbu8")
+skill2_interval_limit_length = 80.0
 heal_speeds = Array[int]([26, 27, 28, 29, 30, 32, 33, 34, 35, 36])
 teleport_limit_length = 240.0
 hero_property_block = ExtResource("3_em7mu")
 skill1_exp_get = Array[int]([120, 150, 180])
+skill2_exp_get = Array[int]([160, 240, 300])
 ally_name = "方块君"
 ally_texture = ExtResource("4_83equ")
 intercepting_range = 120
@@ -1393,9 +1401,9 @@ rebirth_time = 20
 [node name="AllySprite" parent="UnitBody" index="0"]
 position = Vector2(5, -90)
 sprite_frames = SubResource("SpriteFrames_dx1m0")
-animation = &"skill1"
+animation = &"skill2"
 autoplay = "idle"
-frame = 13
+frame = 15
 
 [node name="Skill1ConditionArea" type="Area2D" parent="UnitBody" index="7"]
 scale = Vector2(2.8, 2.8)
@@ -1407,7 +1415,27 @@ scale = Vector2(5, 3.5)
 shape = SubResource("CircleShape2D_307yl")
 debug_color = Color(0, 1, 1, 0.121569)
 
-[node name="MoveParticle" type="GPUParticles2D" parent="UnitBody" index="12"]
+[node name="Skill2ConditionArea" type="Area2D" parent="UnitBody" index="8"]
+scale = Vector2(3.6, 3.6)
+collision_layer = 0
+collision_mask = 96
+
+[node name="InterceptingShape" type="CollisionShape2D" parent="UnitBody/Skill2ConditionArea" index="0"]
+scale = Vector2(5, 3.5)
+shape = SubResource("CircleShape2D_307yl")
+debug_color = Color(0, 1, 1, 0.121569)
+
+[node name="Skill2TraceArea" type="Area2D" parent="UnitBody" index="9"]
+scale = Vector2(6, 6)
+collision_layer = 0
+collision_mask = 96
+
+[node name="InterceptingShape" type="CollisionShape2D" parent="UnitBody/Skill2TraceArea" index="0"]
+scale = Vector2(5, 3.5)
+shape = SubResource("CircleShape2D_307yl")
+debug_color = Color(0, 1, 1, 0.121569)
+
+[node name="MoveParticle" type="GPUParticles2D" parent="UnitBody" index="14"]
 light_mask = 2
 position = Vector2(-85, -85)
 emitting = false
@@ -1415,13 +1443,13 @@ amount = 64
 process_material = SubResource("ParticleProcessMaterial_knl6s")
 texture = SubResource("GradientTexture2D_pjpgo")
 
-[node name="MoveParticleMarker" type="Marker2D" parent="UnitBody" index="13"]
+[node name="MoveParticleMarker" type="Marker2D" parent="UnitBody" index="15"]
 position = Vector2(-85, -85)
 
-[node name="MoveParticleFlipMarker" type="Marker2D" parent="UnitBody" index="14"]
+[node name="MoveParticleFlipMarker" type="Marker2D" parent="UnitBody" index="16"]
 position = Vector2(85, -85)
 
-[node name="AttackArea" type="Area2D" parent="UnitBody" index="15"]
+[node name="AttackArea" type="Area2D" parent="UnitBody" index="17"]
 position = Vector2(135, -85)
 collision_layer = 0
 collision_mask = 65568
@@ -1429,16 +1457,16 @@ collision_mask = 65568
 [node name="CollisionShape2D" type="CollisionShape2D" parent="UnitBody/AttackArea" index="0"]
 shape = SubResource("CircleShape2D_7s1lj")
 
-[node name="AttackMarker" type="Marker2D" parent="UnitBody" index="16"]
+[node name="AttackMarker" type="Marker2D" parent="UnitBody" index="18"]
 position = Vector2(135, -85)
 
-[node name="AttackFlipMarker" type="Marker2D" parent="UnitBody" index="17"]
+[node name="AttackFlipMarker" type="Marker2D" parent="UnitBody" index="19"]
 position = Vector2(-135, -85)
 
-[node name="Skill1Marker" type="Marker2D" parent="UnitBody" index="18"]
+[node name="Skill1Marker" type="Marker2D" parent="UnitBody" index="20"]
 position = Vector2(50, -170)
 
-[node name="Skill1FlipMarker" type="Marker2D" parent="UnitBody" index="19"]
+[node name="Skill1FlipMarker" type="Marker2D" parent="UnitBody" index="21"]
 position = Vector2(-50, -170)
 
 [node name="HeroTexture" parent="HeroUI/HeroUnitButton" index="1"]
@@ -1461,3 +1489,13 @@ damage_rate_list = Array[float]([1.0, 1.25, 1.5, 1.75, 2.0])
 [node name="Skill1Timer" type="Timer" parent="." index="12"]
 wait_time = 18.0
 one_shot = true
+
+[node name="Skill2Timer" type="Timer" parent="." index="13"]
+wait_time = 16.0
+one_shot = true
+
+[node name="MissileReleaseAudio" type="AudioStreamPlayer" parent="." index="14"]
+stream = ExtResource("325_ihm74")
+volume_db = -12.0
+max_polyphony = 8
+bus = &"Sound"
