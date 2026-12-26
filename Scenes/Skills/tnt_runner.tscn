@@ -1,0 +1,122 @@
+[gd_scene load_steps=27 format=3 uid="uid://c3sje15bd4ddt"]
+
+[ext_resource type="Script" path="res://Scripts/Skills/tnt_runner.gd" id="1_ur7vd"]
+[ext_resource type="PackedScene" path="res://Scenes/Classes/skill_area_collision_shape.tscn" id="2_djjjs"]
+[ext_resource type="Script" path="res://Library/Heroes/damage_block.gd" id="2_qk21l"]
+[ext_resource type="Resource" uid="uid://d1wjwx8rhea8u" path="res://Library/Heroes/HeroConfigs/Blocker/Skill1/explosion_damage_lv1.tres" id="3_3hab3"]
+[ext_resource type="Texture2D" uid="uid://chh65ycao57yh" path="res://Assets/Animations/Heroes/Blocker/TNT_Runner/run_00.png" id="3_eueo5"]
+[ext_resource type="Texture2D" uid="uid://dqs0y46radv1v" path="res://Assets/Animations/Heroes/Blocker/TNT_Runner/run_01.png" id="4_en3kp"]
+[ext_resource type="Resource" uid="uid://bclhdhfpj8ayk" path="res://Library/Heroes/HeroConfigs/Blocker/Skill1/explosion_damage_lv2.tres" id="4_ltsnh"]
+[ext_resource type="Resource" uid="uid://dkdaodgy6eqye" path="res://Library/Heroes/HeroConfigs/Blocker/Skill1/explosion_damage_lv3.tres" id="5_10k56"]
+[ext_resource type="Texture2D" uid="uid://fmfv6ahgtwh3" path="res://Assets/Animations/Heroes/Blocker/TNT_Runner/run_02.png" id="5_f1gv1"]
+[ext_resource type="Texture2D" uid="uid://bhx8tswh5jdup" path="res://Assets/Animations/Heroes/Blocker/TNT_Runner/run_03.png" id="6_xxaue"]
+[ext_resource type="Texture2D" uid="uid://drft0pd4hrvyv" path="res://Assets/Animations/Heroes/Blocker/TNT_Runner/run_04.png" id="7_kyh61"]
+[ext_resource type="Texture2D" uid="uid://dwa5dc55puge" path="res://Assets/Animations/Heroes/Blocker/TNT_Runner/run_05.png" id="8_pjyyn"]
+[ext_resource type="Texture2D" uid="uid://t8gafdx0j4ds" path="res://Assets/Animations/Heroes/Blocker/TNT_Runner/run_06.png" id="9_qu8mp"]
+[ext_resource type="Texture2D" uid="uid://do3r4bbp55avg" path="res://Assets/Animations/Heroes/Blocker/TNT_Runner/run_07.png" id="10_jouk7"]
+[ext_resource type="Texture2D" uid="uid://dc82054gsy8j2" path="res://Assets/Animations/Heroes/Blocker/TNT_Runner/run_08.png" id="11_0x0iu"]
+[ext_resource type="Texture2D" uid="uid://uik8cwoa46l6" path="res://Assets/Animations/Heroes/Blocker/TNT_Runner/run_09.png" id="12_ikq7o"]
+[ext_resource type="Texture2D" uid="uid://dabc7oker5vsr" path="res://Assets/Animations/Heroes/Blocker/TNT_Runner/run_10.png" id="13_w7gnk"]
+[ext_resource type="Texture2D" uid="uid://cnvr36fkfxoqg" path="res://Assets/Animations/Heroes/Blocker/TNT_Runner/run_11.png" id="14_fcyrj"]
+[ext_resource type="Texture2D" uid="uid://mm01v8msdd33" path="res://Assets/Animations/Heroes/Blocker/TNT_Runner/run_12.png" id="15_06nch"]
+[ext_resource type="Texture2D" uid="uid://covoahnygrmhu" path="res://Assets/Animations/Heroes/Blocker/TNT_Runner/run_13.png" id="16_64cj3"]
+[ext_resource type="Texture2D" uid="uid://58hihnr7f7gk" path="res://Assets/Animations/Heroes/Blocker/TNT_Runner/run_14.png" id="17_1h5f0"]
+[ext_resource type="Texture2D" uid="uid://bv60kqb5bgg5h" path="res://Assets/Animations/Heroes/Blocker/TNT_Runner/run_15.png" id="18_8fpy0"]
+[ext_resource type="Texture2D" uid="uid://pp8wb0mfmwea" path="res://Assets/Animations/Heroes/Blocker/TNT_Runner/run_16.png" id="19_5egac"]
+[ext_resource type="Texture2D" uid="uid://byl650snfk3nr" path="res://Assets/Animations/Heroes/Blocker/TNT_Runner/run_17.png" id="20_pk5qx"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_371ve"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_eueo5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_en3kp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_f1gv1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_xxaue")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_kyh61")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_pjyyn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_qu8mp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_jouk7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_0x0iu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_ikq7o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_w7gnk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_fcyrj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_06nch")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_64cj3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_1h5f0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_8fpy0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_5egac")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_pk5qx")
+}],
+"loop": true,
+"name": &"default",
+"speed": 30.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wp1no"]
+radius = 15.0
+
+[node name="TNTRunner" type="Area2D"]
+collision_layer = 0
+collision_mask = 65568
+script = ExtResource("1_ur7vd")
+move_speed = 2.2
+explosion_damage_list = Array[ExtResource("2_qk21l")]([ExtResource("3_3hab3"), ExtResource("4_ltsnh"), ExtResource("5_10k56")])
+
+[node name="SkillAreaCollisionShape" parent="." instance=ExtResource("2_djjjs")]
+scale = Vector2(2, 1.4)
+
+[node name="UnitSprite" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -11)
+sprite_frames = SubResource("SpriteFrames_371ve")
+autoplay = "default"
+frame_progress = 0.918681
+
+[node name="MonitorArea" type="Area2D" parent="."]
+position = Vector2(0, -12)
+collision_layer = 0
+collision_mask = 32
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MonitorArea"]
+shape = SubResource("CircleShape2D_wp1no")
+
+[node name="MovingTimer" type="Timer" parent="."]
+wait_time = 8.0
+one_shot = true
+
+[connection signal="area_entered" from="MonitorArea" to="." method="_on_monitor_area_area_entered"]
+[connection signal="timeout" from="MovingTimer" to="." method="_on_moving_timer_timeout"]

@@ -1,4 +1,4 @@
-[gd_scene load_steps=326 format=3 uid="uid://1fnoeygwr73b"]
+[gd_scene load_steps=333 format=3 uid="uid://1fnoeygwr73b"]
 
 [ext_resource type="PackedScene" uid="uid://58cc8ohjp6pd" path="res://Scenes/Allys/Heroes/hero_class.tscn" id="1_q8m7a"]
 [ext_resource type="Script" path="res://Scripts/Allys/Heroes/blocker.gd" id="2_85j8c"]
@@ -8,11 +8,17 @@
 [ext_resource type="PackedScene" uid="uid://dso1h5vfpew5o" path="res://Scenes/Buffs/Blocker/blocker_slow_buff.tscn" id="4_a471u"]
 [ext_resource type="Texture2D" uid="uid://dh0421pvjecf2" path="res://Assets/Images/UI/HeroHall/HeadTexs/方块君.png" id="4_bln6l"]
 [ext_resource type="Texture2D" uid="uid://qqlo4c3xvj8s" path="res://Assets/Animations/Heroes/Blocker/attack_00.png" id="4_yscnw"]
+[ext_resource type="PackedScene" uid="uid://c5457myk8mbk2" path="res://Scenes/Bullets/Blocker/blocker_summon_bullet.tscn" id="5_3gv25"]
 [ext_resource type="Texture2D" uid="uid://kl6w5d7tqxqv" path="res://Assets/Animations/Heroes/Blocker/attack_01.png" id="5_r6a62"]
+[ext_resource type="Script" path="res://Library/Heroes/damage_block.gd" id="5_v6aae"]
 [ext_resource type="Texture2D" uid="uid://cxmqyrqitp1xt" path="res://Assets/Animations/Heroes/Blocker/attack_02.png" id="6_616au"]
+[ext_resource type="Resource" uid="uid://d1wjwx8rhea8u" path="res://Library/Heroes/HeroConfigs/Blocker/Skill1/explosion_damage_lv1.tres" id="6_g15de"]
+[ext_resource type="Resource" uid="uid://bclhdhfpj8ayk" path="res://Library/Heroes/HeroConfigs/Blocker/Skill1/explosion_damage_lv2.tres" id="7_i3qos"]
 [ext_resource type="Texture2D" uid="uid://1ltbyasah8q2" path="res://Assets/Animations/Heroes/Blocker/attack_03.png" id="7_kgwwk"]
+[ext_resource type="Resource" uid="uid://dkdaodgy6eqye" path="res://Library/Heroes/HeroConfigs/Blocker/Skill1/explosion_damage_lv3.tres" id="8_q1q5g"]
 [ext_resource type="Texture2D" uid="uid://b4mrghaal44w1" path="res://Assets/Animations/Heroes/Blocker/attack_04.png" id="8_qsgta"]
 [ext_resource type="Texture2D" uid="uid://bejojnfeqwuey" path="res://Assets/Animations/Heroes/Blocker/attack_05.png" id="9_bexs6"]
+[ext_resource type="PackedScene" uid="uid://c3sje15bd4ddt" path="res://Scenes/Skills/tnt_runner.tscn" id="10_0qe6m"]
 [ext_resource type="Texture2D" uid="uid://dlt6ro6suubpy" path="res://Assets/Animations/Heroes/Blocker/attack_06.png" id="10_goyim"]
 [ext_resource type="Texture2D" uid="uid://be2tf1fg13npj" path="res://Assets/Animations/Heroes/Blocker/attack_07.png" id="11_448vk"]
 [ext_resource type="Texture2D" uid="uid://b6pndw50ucxf4" path="res://Assets/Animations/Heroes/Blocker/attack_08.png" id="12_ypcf0"]
@@ -1323,6 +1329,9 @@ animations = [{
 "speed": 30.0
 }]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_307yl"]
+radius = 73.9444
+
 [sub_resource type="Curve" id="Curve_biavm"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 2
@@ -1369,22 +1378,36 @@ dizness_buff_scene = ExtResource("3_qimsv")
 passive_slow_buff_scene = ExtResource("4_a471u")
 passive_dizness_possible = 0.3
 passive_dizness_duration = 1.0
+skill1_summon_bullet_scene = ExtResource("5_3gv25")
+skill1_explosion_damage_list = Array[ExtResource("5_v6aae")]([ExtResource("6_g15de"), ExtResource("7_i3qos"), ExtResource("8_q1q5g")])
+skill1_skill_area_scene = ExtResource("10_0qe6m")
 heal_speeds = Array[int]([26, 27, 28, 29, 30, 32, 33, 34, 35, 36])
 teleport_limit_length = 240.0
 hero_property_block = ExtResource("3_em7mu")
+skill1_exp_get = Array[int]([120, 150, 180])
 ally_name = "方块君"
 ally_texture = ExtResource("4_83equ")
 intercepting_range = 120
 rebirth_time = 20
 
 [node name="AllySprite" parent="UnitBody" index="0"]
-position = Vector2(45, -85)
+position = Vector2(5, -90)
 sprite_frames = SubResource("SpriteFrames_dx1m0")
-animation = &"attack"
+animation = &"skill1"
 autoplay = "idle"
-frame = 18
+frame = 13
 
-[node name="MoveParticle" type="GPUParticles2D" parent="UnitBody" index="11"]
+[node name="Skill1ConditionArea" type="Area2D" parent="UnitBody" index="7"]
+scale = Vector2(2.8, 2.8)
+collision_layer = 0
+collision_mask = 32
+
+[node name="InterceptingShape" type="CollisionShape2D" parent="UnitBody/Skill1ConditionArea" index="0"]
+scale = Vector2(5, 3.5)
+shape = SubResource("CircleShape2D_307yl")
+debug_color = Color(0, 1, 1, 0.121569)
+
+[node name="MoveParticle" type="GPUParticles2D" parent="UnitBody" index="12"]
 light_mask = 2
 position = Vector2(-85, -85)
 emitting = false
@@ -1392,13 +1415,13 @@ amount = 64
 process_material = SubResource("ParticleProcessMaterial_knl6s")
 texture = SubResource("GradientTexture2D_pjpgo")
 
-[node name="MoveParticleMarker" type="Marker2D" parent="UnitBody" index="12"]
+[node name="MoveParticleMarker" type="Marker2D" parent="UnitBody" index="13"]
 position = Vector2(-85, -85)
 
-[node name="MoveParticleFlipMarker" type="Marker2D" parent="UnitBody" index="13"]
+[node name="MoveParticleFlipMarker" type="Marker2D" parent="UnitBody" index="14"]
 position = Vector2(85, -85)
 
-[node name="AttackArea" type="Area2D" parent="UnitBody" index="14"]
+[node name="AttackArea" type="Area2D" parent="UnitBody" index="15"]
 position = Vector2(135, -85)
 collision_layer = 0
 collision_mask = 65568
@@ -1406,13 +1429,17 @@ collision_mask = 65568
 [node name="CollisionShape2D" type="CollisionShape2D" parent="UnitBody/AttackArea" index="0"]
 shape = SubResource("CircleShape2D_7s1lj")
 
-[node name="AttackMarker" type="Marker2D" parent="UnitBody" index="15"]
+[node name="AttackMarker" type="Marker2D" parent="UnitBody" index="16"]
 position = Vector2(135, -85)
-scale = Vector2(1, 1)
 
-[node name="AttackFlipMarker" type="Marker2D" parent="UnitBody" index="16"]
+[node name="AttackFlipMarker" type="Marker2D" parent="UnitBody" index="17"]
 position = Vector2(-135, -85)
-scale = Vector2(1, 1)
+
+[node name="Skill1Marker" type="Marker2D" parent="UnitBody" index="18"]
+position = Vector2(50, -170)
+
+[node name="Skill1FlipMarker" type="Marker2D" parent="UnitBody" index="19"]
+position = Vector2(-50, -170)
 
 [node name="HeroTexture" parent="HeroUI/HeroUnitButton" index="1"]
 texture = ExtResource("4_bln6l")
@@ -1430,3 +1457,7 @@ bus = &"Sound"
 [node name="HeroBlockerPassiveDamageRateGetter" type="Node" parent="." index="11"]
 script = ExtResource("316_jou7g")
 damage_rate_list = Array[float]([1.0, 1.25, 1.5, 1.75, 2.0])
+
+[node name="Skill1Timer" type="Timer" parent="." index="12"]
+wait_time = 18.0
+one_shot = true

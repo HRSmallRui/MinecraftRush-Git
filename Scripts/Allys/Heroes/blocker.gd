@@ -1,13 +1,14 @@
 extends Hero
-class_name HeroBlocker
 
 @export var dizness_buff_scene: PackedScene
 @export_group("Passive","passive")
 @export var passive_slow_buff_scene: PackedScene
 @export var passive_dizness_possible: float
 @export var passive_dizness_duration: float
-
-static var passive_damage_count_rate_list: Array[float] = [1,1.25,1.5,1.75,2]
+@export_group("Skill1","skill1")
+@export var skill1_summon_bullet_scene: PackedScene
+@export var skill1_explosion_damage_list: Array[DamageBlock]
+@export var skill1_skill_area_scene: PackedScene
 
 @onready var move_particle: GPUParticles2D = $UnitBody/MoveParticle
 @onready var move_particle_marker: Marker2D = $UnitBody/MoveParticleMarker
@@ -17,6 +18,12 @@ static var passive_damage_count_rate_list: Array[float] = [1,1.25,1.5,1.75,2]
 @onready var attack_flip_marker: Marker2D = $UnitBody/AttackFlipMarker
 @onready var attack_audio: AudioStreamPlayer = $AttackAudio
 @onready var move_audio: AudioStreamPlayer = $MoveAudio
+@onready var skill_1_marker: Marker2D = $UnitBody/Skill1Marker
+@onready var skill_1_flip_marker: Marker2D = $UnitBody/Skill1FlipMarker
+@onready var skill_1_condition_area: Area2D = $UnitBody/Skill1ConditionArea
+@onready var skill_1_timer: Timer = $Skill1Timer
+
+var skill1_linked_pos: Vector2
 
 
 func anim_offset():
@@ -62,6 +69,11 @@ func frame_changed():
 	if ally_sprite.animation == "attack" and ally_sprite.frame == 17:
 		normal_attack()
 		attack_audio.play()
+	
+	if ally_sprite.animation == "skill1" and ally_sprite.frame == 13:
+		skill1_release()
+		skill_1_timer.start()
+		get_skill_exp(1)
 	pass
 
 
@@ -112,4 +124,42 @@ func normal_attack():
 	
 	if not enemy_damaged_list.is_empty():
 		AudioManager.instance.battle_audio_play()
+	pass
+
+
+func idle_process():
+	super()
+	if ally_sprite.animation == "idle":
+		if skill_levels[1] > 0 and skill_1_timer.is_stopped() and skill_1_condition_area.has_overlapping_bodies():
+			ally_sprite.play("skill1")
+			var random_enemy: Enemy = skill_1_condition_area.get_overlapping_bodies().pick_random().owner
+			var enemy_path: EnemyPath = random_enemy.get_parent()
+			var target_curve: Curve2D = enemy_path.curve
+			skill1_linked_pos = target_curve.sample_baked(random_enemy.progress + 120)
+			ally_sprite.flip_h = skill1_linked_pos.x < position.x
+			return
+	pass
+
+
+func battle():
+	if ally_sprite.animation == "idle":
+		if skill_levels[1] > 0 and skill_1_timer.is_stopped() and skill_1_condition_area.has_overlapping_bodies() and current_intercepting_enemy != null:
+			ally_sprite.play("skill1")
+			var random_enemy: Enemy = current_intercepting_enemy
+			var enemy_path: EnemyPath = random_enemy.get_parent()
+			var target_curve: Curve2D = enemy_path.curve
+			skill1_linked_pos = target_curve.sample_baked(random_enemy.progress + 120)
+			return
+	super()
+	pass
+
+
+func skill1_release():
+	var summon_pos: Vector2 = skill_1_flip_marker.global_position if ally_sprite.flip_h else skill_1_marker.global_position
+	for i in 3:
+		var spawn_bullet: Bullet = skill1_summon_bullet_scene.instantiate()
+		spawn_bullet.global_position = summon_pos
+		spawn_bullet.target_position = skill1_linked_pos
+		spawn_bullet.target_position += Vector2(randf_range(-1,1),randf_range(-1,1)).normalized() * randf_range(1,25)
+		Stage.instance.bullets.add_child(spawn_bullet)
 	pass
