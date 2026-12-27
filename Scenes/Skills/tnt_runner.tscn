@@ -1,4 +1,4 @@
-[gd_scene load_steps=27 format=3 uid="uid://c3sje15bd4ddt"]
+[gd_scene load_steps=28 format=3 uid="uid://c3sje15bd4ddt"]
 
 [ext_resource type="Script" path="res://Scripts/Skills/tnt_runner.gd" id="1_ur7vd"]
 [ext_resource type="PackedScene" path="res://Scenes/Classes/skill_area_collision_shape.tscn" id="2_djjjs"]
@@ -9,6 +9,7 @@
 [ext_resource type="Resource" uid="uid://bclhdhfpj8ayk" path="res://Library/Heroes/HeroConfigs/Blocker/Skill1/explosion_damage_lv2.tres" id="4_ltsnh"]
 [ext_resource type="Resource" uid="uid://dkdaodgy6eqye" path="res://Library/Heroes/HeroConfigs/Blocker/Skill1/explosion_damage_lv3.tres" id="5_10k56"]
 [ext_resource type="Texture2D" uid="uid://fmfv6ahgtwh3" path="res://Assets/Animations/Heroes/Blocker/TNT_Runner/run_02.png" id="5_f1gv1"]
+[ext_resource type="PackedScene" uid="uid://b76b7g5n6efop" path="res://Scenes/Buffs/dizness_buff.tscn" id="6_25oxd"]
 [ext_resource type="Texture2D" uid="uid://bhx8tswh5jdup" path="res://Assets/Animations/Heroes/Blocker/TNT_Runner/run_03.png" id="6_xxaue"]
 [ext_resource type="Texture2D" uid="uid://drft0pd4hrvyv" path="res://Assets/Animations/Heroes/Blocker/TNT_Runner/run_04.png" id="7_kyh61"]
 [ext_resource type="Texture2D" uid="uid://dwa5dc55puge" path="res://Assets/Animations/Heroes/Blocker/TNT_Runner/run_05.png" id="8_pjyyn"]
@@ -96,6 +97,8 @@ collision_mask = 65568
 script = ExtResource("1_ur7vd")
 move_speed = 2.2
 explosion_damage_list = Array[ExtResource("2_qk21l")]([ExtResource("3_3hab3"), ExtResource("4_ltsnh"), ExtResource("5_10k56")])
+dizness_buff_scene = ExtResource("6_25oxd")
+dizness_duration = 2.0
 
 [node name="SkillAreaCollisionShape" parent="." instance=ExtResource("2_djjjs")]
 scale = Vector2(2, 1.4)

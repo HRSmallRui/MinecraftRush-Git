@@ -2,6 +2,8 @@ extends SkillConditionArea2D
 
 @export var move_speed: float
 @export var explosion_damage_list: Array[DamageBlock]
+@export var dizness_buff_scene: PackedScene
+@export var dizness_duration: float
 
 @onready var moving_timer: Timer = $MovingTimer
 @onready var unit_sprite: AnimatedSprite2D = $UnitSprite
@@ -34,6 +36,10 @@ func explosion():
 	for enemy in enemy_damaged_list:
 		var damage: int = damage_block.get_damage() * damage_rate
 		enemy.take_damage(damage,DataProcess.DamageType.ExplodeDamage,0,false,null,true,true)
+		var dizness_buff: DiznessBuff = dizness_buff_scene.instantiate()
+		dizness_buff.duration = dizness_duration
+		dizness_buff.buff_tag = "blocker_tnt_dizness"
+		enemy.buffs.add_child(dizness_buff)
 	
 	var show_text: String
 	match randi_range(0,1):
