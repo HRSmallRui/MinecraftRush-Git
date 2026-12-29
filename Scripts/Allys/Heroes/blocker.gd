@@ -373,3 +373,11 @@ func skill4_release():
 	EffectManager.instance.play_explosion_effect(position)
 	EffectManager.instance.play_smoke_effect(position)
 	pass
+
+
+func recover_all_colddown_times():
+	skill_1_timer.stop()
+	skill_2_timer.stop()
+	skill_3_timer.stop()
+	skill_4_timer.stop()
+	pass
