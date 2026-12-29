@@ -112,7 +112,7 @@ func _ready() -> void:
 			rotate_latter_tween.tween_property(self,"rotation_degrees",rotate_degree,move_time * 1.25)
 			await rotate_latter_tween.finished
 			hit_box.monitoring = true
-			
+			move_finshed.emit()
 			
 		MoveType.CurveLeft:
 			hit_box.monitoring = false

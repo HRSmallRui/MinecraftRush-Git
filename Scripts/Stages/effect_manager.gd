@@ -20,11 +20,11 @@ func play_explosion_effect(summon_pos: Vector2, effect_scale: Vector2 = Vector2.
 
 
 func play_smoke_effect(summon_pos: Vector2, effect_scale: Vector2 = Vector2.ONE, effect_modulate: Color = Color.WHITE, z_index: int = 0) -> AnimatedSprite2D:
-	return play_sprite_effect(explosion_effect_scene,summon_pos,effect_scale,effect_modulate,z_index)
+	return play_sprite_effect(smoke_effect_scene,summon_pos,effect_scale,effect_modulate,z_index)
 
 
 func play_fire_effect(summon_pos: Vector2, effect_scale: Vector2 = Vector2.ONE, effect_modulate: Color = Color.WHITE, z_index: int = 0) -> AnimatedSprite2D:
-	return play_sprite_effect(explosion_effect_scene,summon_pos,effect_scale,effect_modulate,z_index)
+	return play_sprite_effect(fire_effect_scene,summon_pos,effect_scale,effect_modulate,z_index)
 
 
 func play_block_effect(summon_pos: Vector2, effect_scale: Vector2 = Vector2.ONE, effect_modulate: Color = Color.WHITE, z_index: int = 0) -> AnimatedSprite2D:
