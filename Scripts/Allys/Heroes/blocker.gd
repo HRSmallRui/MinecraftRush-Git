@@ -18,6 +18,10 @@ extends Hero
 @export var skill3_damage_per_count_list: Array[int]
 @export var skill3_armor_broken_buff_scene: PackedScene
 @export var skill3_point_move_speed: float
+@export_group("Skill4","skill4")
+@export var skill4_tower_duration_list: Array[FloatSaver]
+@export var skill4_tower_scene: PackedScene
+@export var skill4_shell_damage: DamageBlock
 
 @onready var move_particle: GPUParticles2D = $UnitBody/MoveParticle
 @onready var move_particle_marker: Marker2D = $UnitBody/MoveParticleMarker
@@ -47,6 +51,9 @@ extends Hero
 @onready var skill_3_attack_area: Area2D = $EndPointParticle/Skill3AttackArea
 @onready var ray_audio: AudioStreamPlayer = $RayAudio
 @onready var ray_elec_audio: AudioStreamPlayer = $RayElecAudio
+@onready var skill_4_timer: Timer = $Skill4Timer
+@onready var skill_4_condition_area: Area2D = $UnitBody/Skill4ConditionArea
+@onready var skill_4_audio: AudioStreamPlayer = $Skill4Audio
 
 var skill1_linked_pos: Vector2
 var skill3_linked_enemy_path: EnemyPath
@@ -128,6 +135,12 @@ func frame_changed():
 		skill3_release()
 		skill_3_timer.start()
 		get_skill_exp(3)
+	
+	if ally_sprite.animation == "skill4" and ally_sprite.frame == 19:
+		skill4_release()
+		skill_4_timer.start()
+		get_skill_exp(4)
+		skill_4_audio.play()
 	pass
 
 
@@ -200,6 +213,9 @@ func idle_process():
 			if skill3_linked_enemy_path != null:
 				ally_sprite.play("skill3_start")
 				return
+		if skill_levels[4] > 0 and skill_4_timer.is_stopped() and skill_4_condition_area.has_overlapping_bodies():
+			ally_sprite.play("skill4")
+			return
 	pass
 
 
@@ -214,6 +230,9 @@ func battle():
 			return
 		if skill_levels[2] > 0 and skill_2_timer.is_stopped():
 			ally_sprite.play("skill2")
+			return
+		if skill_levels[4] > 0 and skill_4_timer.is_stopped():
+			ally_sprite.play("skill4")
 			return
 	super()
 	pass
@@ -343,4 +362,14 @@ func move(target_pos: Vector2):
 	super(target_pos)
 	if ally_sprite.animation == "skill3_loop":
 		skill3_stop()
+	pass
+
+
+func skill4_release():
+	var skill_tower: SkillConditionArea2D = skill4_tower_scene.instantiate()
+	skill_tower.position = position
+	skill_tower.skill_level = skill_levels[4]
+	Stage.instance.bullets.add_child(skill_tower)
+	EffectManager.instance.play_explosion_effect(position)
+	EffectManager.instance.play_smoke_effect(position)
 	pass
