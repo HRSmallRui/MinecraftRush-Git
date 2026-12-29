@@ -1,0 +1,333 @@
+[gd_scene load_steps=83 format=3 uid="uid://f0ybbp6k3tjt"]
+
+[ext_resource type="Script" path="res://Scripts/Skills/cold_wind_skill_area.gd" id="1_3oc3q"]
+[ext_resource type="PackedScene" uid="uid://deshgpqyjlmtn" path="res://Scenes/Classes/skill_area_collision_shape.tscn" id="2_bi1tx"]
+[ext_resource type="PackedScene" uid="uid://bl6knq3koeivl" path="res://Scenes/Effects/ice_slash.tscn" id="2_eb3t7"]
+[ext_resource type="Texture2D" uid="uid://cwvtr618kceo" path="res://Assets/Images/Effects/RobortSkill/Tornado/0001.png" id="3_ajq8b"]
+[ext_resource type="Script" path="res://Scripts/Datas/float_saver.gd" id="3_ijdoj"]
+[ext_resource type="Resource" uid="uid://d1q56cyjd42p0" path="res://Library/Heroes/HeroConfigs/ColdWind/Skill5/skill_duration_lv0.tres" id="4_la5pq"]
+[ext_resource type="Texture2D" uid="uid://bv1ey38tik5is" path="res://Assets/Images/Effects/RobortSkill/Tornado/0002.png" id="4_p21av"]
+[ext_resource type="Resource" uid="uid://5fq0x8bkjcvb" path="res://Library/Heroes/HeroConfigs/ColdWind/Skill5/skill_duration_lv1.tres" id="5_av2is"]
+[ext_resource type="Texture2D" uid="uid://d16jmljxpt2m5" path="res://Assets/Images/Effects/RobortSkill/Tornado/0003.png" id="5_vp0da"]
+[ext_resource type="Resource" uid="uid://xvkt1b4u8jxr" path="res://Library/Heroes/HeroConfigs/ColdWind/Skill5/skill_duration_lv2.tres" id="6_ny3io"]
+[ext_resource type="Texture2D" uid="uid://cdpwdwndl2ocd" path="res://Assets/Images/Effects/RobortSkill/Tornado/0004.png" id="6_saylx"]
+[ext_resource type="Texture2D" uid="uid://c7wyqxgqd5yh3" path="res://Assets/Images/Effects/RobortSkill/Tornado/0005.png" id="7_i1m2b"]
+[ext_resource type="Resource" uid="uid://b10l12q3r41hn" path="res://Library/Heroes/HeroConfigs/ColdWind/Skill5/skill_duration_lv3.tres" id="7_ikm8x"]
+[ext_resource type="Script" path="res://Library/Heroes/damage_block.gd" id="8_r6dn6"]
+[ext_resource type="Texture2D" uid="uid://dufppt103dr3r" path="res://Assets/Images/Effects/RobortSkill/Tornado/0006.png" id="8_ybkug"]
+[ext_resource type="Resource" uid="uid://b6guy0hxd3tvp" path="res://Library/Heroes/HeroConfigs/ColdWind/Skill5/skill_damage_lv0.tres" id="9_bpspj"]
+[ext_resource type="Texture2D" uid="uid://b2c7nmifegmyt" path="res://Assets/Images/Effects/RobortSkill/Tornado/0007.png" id="9_ql8vi"]
+[ext_resource type="Texture2D" uid="uid://bdeqphplksubk" path="res://Assets/Images/Effects/RobortSkill/Tornado/0008.png" id="10_28w3a"]
+[ext_resource type="Resource" uid="uid://btyb6p48gbwmi" path="res://Library/Heroes/HeroConfigs/ColdWind/Skill5/skill_damage_lv1.tres" id="10_fk6ma"]
+[ext_resource type="Texture2D" uid="uid://dyplslc5cdrox" path="res://Assets/Images/Effects/RobortSkill/Tornado/0009.png" id="11_3hagl"]
+[ext_resource type="Resource" uid="uid://be36irrklgudb" path="res://Library/Heroes/HeroConfigs/ColdWind/Skill5/skill_damage_lv2.tres" id="11_iudgi"]
+[ext_resource type="Resource" uid="uid://cy6e7e168umjh" path="res://Library/Heroes/HeroConfigs/ColdWind/Skill5/skill_damage_lv3.tres" id="12_gntxr"]
+[ext_resource type="Texture2D" uid="uid://dbvsvjriakxad" path="res://Assets/Images/Effects/RobortSkill/Tornado/0010.png" id="12_maarx"]
+[ext_resource type="Texture2D" uid="uid://bqw68b2c5ljwt" path="res://Assets/Images/Effects/RobortSkill/Tornado/0011.png" id="13_j6apk"]
+[ext_resource type="PackedScene" uid="uid://d6dcp0uy0gqu" path="res://Scenes/Buffs/ColdWind/cold_wind_slow_buff.tscn" id="13_mk5oa"]
+[ext_resource type="PackedScene" uid="uid://d0pchaht00y8h" path="res://Scenes/Buffs/ColdWind/cold_wind_freeze_buff.tscn" id="14_qns0e"]
+[ext_resource type="Texture2D" uid="uid://ldu7afnlhpif" path="res://Assets/Images/Effects/RobortSkill/Tornado/0012.png" id="14_tiasu"]
+[ext_resource type="Texture2D" uid="uid://bt0oyfretvq04" path="res://Assets/Images/Effects/RobortSkill/Tornado/0013.png" id="15_2u5k5"]
+[ext_resource type="Texture2D" uid="uid://bmo343mf6rvdg" path="res://Assets/Images/Effects/RobortSkill/Tornado/0014.png" id="16_0me5a"]
+[ext_resource type="Texture2D" uid="uid://bavltsn302ok2" path="res://Assets/Images/Effects/RobortSkill/Tornado/0015.png" id="17_pftjl"]
+[ext_resource type="Texture2D" uid="uid://brhpd8fj5bd5k" path="res://Assets/Images/Effects/RobortSkill/Tornado/0016.png" id="18_3yx6m"]
+[ext_resource type="Texture2D" uid="uid://do5vcscbox0w2" path="res://Assets/Images/Effects/RobortSkill/Tornado/0017.png" id="19_nl2y1"]
+[ext_resource type="Texture2D" uid="uid://dopgw5kbqrc" path="res://Assets/Images/Effects/RobortSkill/Tornado/0018.png" id="20_78ocl"]
+[ext_resource type="Texture2D" uid="uid://cjwo84qu2g12f" path="res://Assets/Images/Effects/RobortSkill/Tornado/0019.png" id="21_bhm3l"]
+[ext_resource type="Texture2D" uid="uid://coh3ru6kt6qir" path="res://Assets/Images/Effects/RobortSkill/Tornado/0020.png" id="22_3lyhj"]
+[ext_resource type="Texture2D" uid="uid://b02r74wovg8tl" path="res://Assets/Images/Effects/RobortSkill/Tornado/0021.png" id="23_wk08y"]
+[ext_resource type="Texture2D" uid="uid://cv67kslvobni" path="res://Assets/Images/Effects/RobortSkill/Tornado/0022.png" id="24_6472k"]
+[ext_resource type="Texture2D" uid="uid://cjosyxugdkk6e" path="res://Assets/Images/Effects/RobortSkill/Tornado/0023.png" id="25_pjylu"]
+[ext_resource type="Texture2D" uid="uid://b7vvawcncdxqd" path="res://Assets/Images/Effects/RobortSkill/Tornado/0024.png" id="26_wme2g"]
+[ext_resource type="Texture2D" uid="uid://5bwbxjyi3t7w" path="res://Assets/Images/Effects/RobortSkill/Tornado/0025.png" id="27_8f8hx"]
+[ext_resource type="Texture2D" uid="uid://b6w6x5ucjsf1b" path="res://Assets/Images/Effects/RobortSkill/Tornado/0026.png" id="28_071e1"]
+[ext_resource type="Texture2D" uid="uid://dktuofepv62gi" path="res://Assets/Images/Effects/RobortSkill/Tornado/0027.png" id="29_a7n6r"]
+[ext_resource type="Texture2D" uid="uid://cfq3on78kofi" path="res://Assets/Images/Effects/RobortSkill/Tornado/0028.png" id="30_drexd"]
+[ext_resource type="Texture2D" uid="uid://bxvvohmbxkaov" path="res://Assets/Images/Effects/RobortSkill/Tornado/0029.png" id="31_5sojs"]
+[ext_resource type="Texture2D" uid="uid://1a5kja1o74cn" path="res://Assets/Images/Effects/RobortSkill/Tornado/0030.png" id="32_yucuh"]
+[ext_resource type="Texture2D" uid="uid://biq5vvcl7awbb" path="res://Assets/Images/Effects/RobortSkill/Tornado/0031.png" id="33_j73mb"]
+[ext_resource type="Texture2D" uid="uid://b00g3iemjsrg2" path="res://Assets/Images/Effects/RobortSkill/Tornado/0032.png" id="34_hfdh4"]
+[ext_resource type="Texture2D" uid="uid://dvyqk0kr1yr2o" path="res://Assets/Images/Effects/RobortSkill/Tornado/0033.png" id="35_c3vbx"]
+[ext_resource type="Texture2D" uid="uid://cw0fvtwxeaog1" path="res://Assets/Images/Effects/RobortSkill/Tornado/0034.png" id="36_36xg5"]
+[ext_resource type="Texture2D" uid="uid://b4axa0vfm6riy" path="res://Assets/Images/Effects/RobortSkill/Tornado/0035.png" id="37_t4cb5"]
+[ext_resource type="Texture2D" uid="uid://c8g81lyg14ath" path="res://Assets/Images/Effects/RobortSkill/Tornado/0036.png" id="38_y2rfc"]
+[ext_resource type="Texture2D" uid="uid://behme3jwq4i6k" path="res://Assets/Images/Effects/RobortSkill/Tornado/0037.png" id="39_twu7o"]
+[ext_resource type="Texture2D" uid="uid://b3f1tmxckabkr" path="res://Assets/Images/Effects/RobortSkill/Tornado/0038.png" id="40_qwn6r"]
+[ext_resource type="Texture2D" uid="uid://c6q2c6u4sefha" path="res://Assets/Images/Effects/RobortSkill/Tornado/0039.png" id="41_53dnq"]
+[ext_resource type="Texture2D" uid="uid://b6hsmeebiua8p" path="res://Assets/Images/Effects/RobortSkill/Tornado/0040.png" id="42_mgr3g"]
+[ext_resource type="Texture2D" uid="uid://pr6fbosboaky" path="res://Assets/Images/Effects/RobortSkill/Tornado/0041.png" id="43_q4glb"]
+[ext_resource type="Texture2D" uid="uid://bfay3drwurdv3" path="res://Assets/Images/Effects/RobortSkill/Tornado/0042.png" id="44_vo2d1"]
+[ext_resource type="Texture2D" uid="uid://ct1mnktkrx0pc" path="res://Assets/Images/Effects/RobortSkill/Tornado/0043.png" id="45_hc3hg"]
+[ext_resource type="Texture2D" uid="uid://cknrvjq12teqf" path="res://Assets/Images/Effects/RobortSkill/Tornado/0044.png" id="46_fjpsa"]
+[ext_resource type="Texture2D" uid="uid://dq3vtb7y8bqoc" path="res://Assets/Images/Effects/RobortSkill/Tornado/0045.png" id="47_qy0xl"]
+[ext_resource type="Texture2D" uid="uid://c1fxcga4o3nsc" path="res://Assets/Images/Effects/RobortSkill/Tornado/0046.png" id="48_m2clo"]
+[ext_resource type="Texture2D" uid="uid://4usct5pm0rux" path="res://Assets/Images/Effects/RobortSkill/Tornado/0047.png" id="49_lyw6h"]
+[ext_resource type="Texture2D" uid="uid://b6ubmfhpf3vj5" path="res://Assets/Images/Effects/RobortSkill/Tornado/0048.png" id="50_gl084"]
+[ext_resource type="Texture2D" uid="uid://blor8nchxnnwd" path="res://Assets/Images/Effects/RobortSkill/Tornado/0049.png" id="51_5pxlv"]
+[ext_resource type="Texture2D" uid="uid://ddkn1ly4arqja" path="res://Assets/Images/Effects/RobortSkill/Tornado/0050.png" id="52_0x2pa"]
+[ext_resource type="Texture2D" uid="uid://ckmarmvy0k0ct" path="res://Assets/Images/Effects/RobortSkill/Tornado/0051.png" id="53_dg7vo"]
+[ext_resource type="Texture2D" uid="uid://btk5163eme6kw" path="res://Assets/Images/Effects/RobortSkill/Tornado/0052.png" id="54_23my8"]
+[ext_resource type="Texture2D" uid="uid://bc0yfu4wagc7x" path="res://Assets/Images/Effects/RobortSkill/Tornado/0053.png" id="55_8jsi0"]
+[ext_resource type="Texture2D" uid="uid://c4q3w556uok0" path="res://Assets/Images/Effects/RobortSkill/Tornado/0054.png" id="56_frsxr"]
+[ext_resource type="Texture2D" uid="uid://dj54ho4wum5ed" path="res://Assets/Images/Effects/RobortSkill/Tornado/0055.png" id="57_s3hfy"]
+[ext_resource type="Texture2D" uid="uid://cooiugppiog1a" path="res://Assets/Images/Effects/RobortSkill/Tornado/0056.png" id="58_851ch"]
+[ext_resource type="Texture2D" uid="uid://cp38q1s3yxki" path="res://Assets/Images/Effects/RobortSkill/Tornado/0057.png" id="59_7loen"]
+[ext_resource type="Texture2D" uid="uid://cl0c1wtjolpb2" path="res://Assets/Images/Effects/RobortSkill/Tornado/0058.png" id="60_d3v61"]
+[ext_resource type="Texture2D" uid="uid://ddn6svppol5ci" path="res://Assets/Images/Effects/RobortSkill/Tornado/0059.png" id="61_inebr"]
+[ext_resource type="Texture2D" uid="uid://bi6iw17m1364l" path="res://Assets/Images/Effects/RobortSkill/Tornado/0060.png" id="62_nxulg"]
+[ext_resource type="Texture2D" uid="uid://b7nfrqlw8kwxy" path="res://Assets/Images/Effects/RobortSkill/Tornado/0061.png" id="63_augdd"]
+[ext_resource type="Texture2D" uid="uid://dxmv6udprfdul" path="res://Assets/Images/Effects/RobortSkill/Tornado/0062.png" id="64_j5jbm"]
+[ext_resource type="Texture2D" uid="uid://cua5vyn0y5a61" path="res://Assets/Images/Effects/RobortSkill/Tornado/0063.png" id="65_4ioty"]
+[ext_resource type="Texture2D" uid="uid://djqnwtl1embrg" path="res://Assets/Animations/Enemies/Shadow.png" id="67_la111"]
+[ext_resource type="AudioStream" uid="uid://c7sawfmqtxjvi" path="res://Assets/Sounds/FXs/Heroes/ColdWind/skill3_release.ogg" id="68_ac27a"]
+[ext_resource type="AudioStream" uid="uid://besn3oxllomin" path="res://Assets/Sounds/FXs/Heroes/Robort/tornado.mp3" id="69_ygbj5"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qqi41"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_ajq8b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_p21av")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_vp0da")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_saylx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_i1m2b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_ybkug")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_ql8vi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_28w3a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_3hagl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_maarx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_j6apk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_tiasu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_2u5k5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_0me5a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_pftjl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_3yx6m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_nl2y1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_78ocl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_bhm3l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_3lyhj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_wk08y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_6472k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_pjylu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_wme2g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_8f8hx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_071e1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_a7n6r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_drexd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_5sojs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_yucuh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_j73mb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_hfdh4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_c3vbx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_36xg5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("37_t4cb5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("38_y2rfc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("39_twu7o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_qwn6r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("41_53dnq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("42_mgr3g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("43_q4glb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("44_vo2d1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("45_hc3hg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("46_fjpsa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("47_qy0xl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("48_m2clo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("49_lyw6h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("50_gl084")
+}, {
+"duration": 1.0,
+"texture": ExtResource("51_5pxlv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("52_0x2pa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("53_dg7vo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("54_23my8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("55_8jsi0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("56_frsxr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("57_s3hfy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("58_851ch")
+}, {
+"duration": 1.0,
+"texture": ExtResource("59_7loen")
+}, {
+"duration": 1.0,
+"texture": ExtResource("60_d3v61")
+}, {
+"duration": 1.0,
+"texture": ExtResource("61_inebr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("62_nxulg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("63_augdd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("64_j5jbm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("65_4ioty")
+}],
+"loop": true,
+"name": &"default",
+"speed": 30.0
+}]
+
+[node name="ColdWindSkillArea" type="Area2D"]
+y_sort_enabled = true
+collision_layer = 0
+collision_mask = 65568
+script = ExtResource("1_3oc3q")
+ice_slash_scene = ExtResource("2_eb3t7")
+duration_list = Array[ExtResource("3_ijdoj")]([ExtResource("4_la5pq"), ExtResource("5_av2is"), ExtResource("6_ny3io"), ExtResource("7_ikm8x")])
+skill_damage_list = Array[ExtResource("8_r6dn6")]([ExtResource("9_bpspj"), ExtResource("10_fk6ma"), ExtResource("11_iudgi"), ExtResource("12_gntxr")])
+slow_buff_scene = ExtResource("13_mk5oa")
+freeze_buff_scene = ExtResource("14_qns0e")
+freeze_possible = 0.3
+
+[node name="SkillAreaCollisionShape" parent="." instance=ExtResource("2_bi1tx")]
+scale = Vector2(2, 1.4)
+one_way_collision_margin = 0.0
+
+[node name="ColdWindTornado" type="AnimatedSprite2D" parent="."]
+modulate = Color(0.8, 1, 1, 1)
+scale = Vector2(0.705279, 0.705279)
+sprite_frames = SubResource("SpriteFrames_qqi41")
+autoplay = "default"
+frame_progress = 0.347339
+offset = Vector2(0, -73.7297)
+
+[node name="ShadowTemplate" type="Sprite2D" parent="ColdWindTornado"]
+z_index = -1
+position = Vector2(-2.16351e-05, 4.25364)
+scale = Vector2(0.328948, 0.328948)
+texture = ExtResource("67_la111")
+region_enabled = true
+region_rect = Rect2(194, 273, 174, 61)
+
+[node name="ReleaseAudio" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("68_ac27a")
+max_polyphony = 10
+bus = &"Sound"
+
+[node name="TornadoAudio" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("69_ygbj5")
+volume_db = -6.0
+autoplay = true
+bus = &"Sound"
+
+[node name="DurationTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="ShotTimer" type="Timer" parent="."]
+wait_time = 0.2
+autostart = true
+
+[connection signal="timeout" from="DurationTimer" to="." method="_on_duration_timer_timeout"]
+[connection signal="timeout" from="ShotTimer" to="." method="_on_shot_timer_timeout"]

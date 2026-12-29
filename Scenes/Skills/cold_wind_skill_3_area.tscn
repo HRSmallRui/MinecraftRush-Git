@@ -1,0 +1,60 @@
+[gd_scene load_steps=17 format=3 uid="uid://dhjh20h7pu8fn"]
+
+[ext_resource type="Script" path="res://Scripts/Skills/cold_wind_skill_3_area.gd" id="1_xkicv"]
+[ext_resource type="Script" path="res://Library/Heroes/damage_block.gd" id="2_41aad"]
+[ext_resource type="PackedScene" uid="uid://deshgpqyjlmtn" path="res://Scenes/Classes/skill_area_collision_shape.tscn" id="2_rvvye"]
+[ext_resource type="Resource" uid="uid://bg0sp0xm0nqbk" path="res://Library/Heroes/HeroConfigs/ColdWind/Skill3/skill3_damage_lv1.tres" id="3_peyyf"]
+[ext_resource type="Resource" uid="uid://85o2xtgwbury" path="res://Library/Heroes/HeroConfigs/ColdWind/Skill3/skill3_damage_lv2.tres" id="4_xojve"]
+[ext_resource type="Texture2D" uid="uid://djqnwtl1embrg" path="res://Assets/Animations/Enemies/Shadow.png" id="4_yh4hw"]
+[ext_resource type="Resource" uid="uid://0emrjwm1wo1h" path="res://Library/Heroes/HeroConfigs/ColdWind/Skill3/skill3_damage_lv3.tres" id="5_je25i"]
+[ext_resource type="AudioStream" uid="uid://c7sawfmqtxjvi" path="res://Assets/Sounds/FXs/Heroes/ColdWind/skill3_release.ogg" id="5_qmxnl"]
+[ext_resource type="AudioStream" uid="uid://c3crk3yvmqj0p" path="res://Assets/Sounds/FXs/Heroes/ColdWind/skill3_damaged.ogg" id="6_3kbts"]
+[ext_resource type="Script" path="res://Scripts/Datas/float_saver.gd" id="6_bgv6g"]
+[ext_resource type="Resource" uid="uid://n73ierbihyks" path="res://Library/Heroes/HeroConfigs/ColdWind/Skill3/skill3_duration_lv1.tres" id="7_pp4ch"]
+[ext_resource type="Resource" uid="uid://b8gbxkini7eol" path="res://Library/Heroes/HeroConfigs/ColdWind/Skill3/skill3_duration_lv2.tres" id="8_grsgp"]
+[ext_resource type="Resource" uid="uid://tb7nmr4qth17" path="res://Library/Heroes/HeroConfigs/ColdWind/Skill3/skill3_duration_lv3.tres" id="9_cjis2"]
+[ext_resource type="Resource" uid="uid://ctbsk0rwlufrw" path="res://Library/Heroes/HeroConfigs/ColdWind/Skill3/skill3_dot_damage.tres" id="10_rlvtj"]
+[ext_resource type="PackedScene" uid="uid://ukl1ho4pbw8f" path="res://Scenes/Buffs/ColdWind/cold_wind_skill_slow_buff.tscn" id="11_6g11b"]
+[ext_resource type="PackedScene" uid="uid://bl6knq3koeivl" path="res://Scenes/Effects/ice_slash.tscn" id="12_soyt5"]
+
+[node name="ColdWindSkill3Area" type="Area2D"]
+y_sort_enabled = true
+collision_layer = 0
+collision_mask = 65568
+script = ExtResource("1_xkicv")
+skill_damage_list = Array[ExtResource("2_41aad")]([ExtResource("3_peyyf"), ExtResource("4_xojve"), ExtResource("5_je25i")])
+skill_duration_list = Array[ExtResource("6_bgv6g")]([ExtResource("7_pp4ch"), ExtResource("8_grsgp"), ExtResource("9_cjis2")])
+skill_dot_damage = ExtResource("10_rlvtj")
+skill_slow_buff_scene = ExtResource("11_6g11b")
+ice_slash_scene = ExtResource("12_soyt5")
+
+[node name="SkillAreaCollisionShape" parent="." instance=ExtResource("2_rvvye")]
+scale = Vector2(2.8, 1.96)
+debug_color = Color(1, 1, 1, 0.0901961)
+
+[node name="ShadowTemplate" type="Sprite2D" parent="."]
+visible = false
+z_index = -1
+position = Vector2(2, 1)
+scale = Vector2(0.232, 0.232)
+texture = ExtResource("4_yh4hw")
+region_enabled = true
+region_rect = Rect2(194, 273, 174, 61)
+
+[node name="Skill3ReleaseAudio" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_qmxnl")
+bus = &"Sound"
+
+[node name="Skill3DamagedAudio" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_3kbts")
+bus = &"Sound"
+
+[node name="DotTimer" type="Timer" parent="."]
+wait_time = 0.2
+autostart = true
+
+[node name="FreeTimer" type="Timer" parent="."]
+one_shot = true
+
+[connection signal="timeout" from="DotTimer" to="." method="_on_dot_timer_timeout"]
+[connection signal="timeout" from="FreeTimer" to="." method="_on_free_timer_timeout"]

@@ -1,0 +1,33 @@
+[gd_scene load_steps=18 format=3 uid="uid://f5p7c626ggr4"]
+
+[ext_resource type="PackedScene" uid="uid://dakq012d6gh6m" path="res://Scenes/UI-Components/Stages/skill_button.tscn" id="1_0s257"]
+[ext_resource type="Script" path="res://Scripts/UI-Components/Stages/SkillButtons/cold_wind_skill_button.gd" id="2_uyp57"]
+[ext_resource type="PackedScene" uid="uid://f0ybbp6k3tjt" path="res://Scenes/Skills/cold_wind_skill_area.tscn" id="3_555cn"]
+[ext_resource type="Texture2D" uid="uid://beycgb0lbmrj8" path="res://Assets/Images/UI/SkillButton/Heroskill/ColdWind/coldwind_skill.png" id="3_y4xc5"]
+[ext_resource type="Script" path="res://Scripts/Datas/float_saver.gd" id="4_0j4kh"]
+[ext_resource type="Texture2D" uid="uid://qp7mk3pv1a5s" path="res://Assets/Images/UI/SkillButton/Heroskill/ColdWind/coldwind_skill-using.png" id="4_1cjjt"]
+[ext_resource type="Resource" uid="uid://d1q56cyjd42p0" path="res://Library/Heroes/HeroConfigs/ColdWind/Skill5/skill_duration_lv0.tres" id="5_a0g3f"]
+[ext_resource type="Resource" uid="uid://5fq0x8bkjcvb" path="res://Library/Heroes/HeroConfigs/ColdWind/Skill5/skill_duration_lv1.tres" id="6_4ih6d"]
+[ext_resource type="Resource" uid="uid://xvkt1b4u8jxr" path="res://Library/Heroes/HeroConfigs/ColdWind/Skill5/skill_duration_lv2.tres" id="7_l2gm4"]
+[ext_resource type="Resource" uid="uid://b10l12q3r41hn" path="res://Library/Heroes/HeroConfigs/ColdWind/Skill5/skill_duration_lv3.tres" id="8_278d4"]
+[ext_resource type="Script" path="res://Library/Heroes/damage_block.gd" id="9_2aykv"]
+[ext_resource type="Resource" uid="uid://b6guy0hxd3tvp" path="res://Library/Heroes/HeroConfigs/ColdWind/Skill5/skill_damage_lv0.tres" id="10_dwfeh"]
+[ext_resource type="Resource" uid="uid://btyb6p48gbwmi" path="res://Library/Heroes/HeroConfigs/ColdWind/Skill5/skill_damage_lv1.tres" id="11_rlkqr"]
+[ext_resource type="Resource" uid="uid://be36irrklgudb" path="res://Library/Heroes/HeroConfigs/ColdWind/Skill5/skill_damage_lv2.tres" id="12_o2f2l"]
+[ext_resource type="Resource" uid="uid://cy6e7e168umjh" path="res://Library/Heroes/HeroConfigs/ColdWind/Skill5/skill_damage_lv3.tres" id="13_x0auv"]
+[ext_resource type="PackedScene" uid="uid://d6dcp0uy0gqu" path="res://Scenes/Buffs/ColdWind/cold_wind_slow_buff.tscn" id="14_amgh0"]
+[ext_resource type="PackedScene" uid="uid://d0pchaht00y8h" path="res://Scenes/Buffs/ColdWind/cold_wind_freeze_buff.tscn" id="15_f1i5y"]
+
+[node name="ColdWindSkillButton" instance=ExtResource("1_0s257")]
+script = ExtResource("2_uyp57")
+skill_area_scene = ExtResource("3_555cn")
+duration_list = Array[ExtResource("4_0j4kh")]([ExtResource("5_a0g3f"), ExtResource("6_4ih6d"), ExtResource("7_l2gm4"), ExtResource("8_278d4")])
+skill_damage_list = Array[ExtResource("9_2aykv")]([ExtResource("10_dwfeh"), ExtResource("11_rlkqr"), ExtResource("12_o2f2l"), ExtResource("13_x0auv")])
+slow_buff_scene = ExtResource("14_amgh0")
+freeze_buff_scene = ExtResource("15_f1i5y")
+skill_type = 2
+texture_normal = ExtResource("3_y4xc5")
+texture_select = ExtResource("4_1cjjt")
+skill_name = "凛冬将至"
+skill_intro = "召唤覆盖一定路径长度的冰刺，造成真实伤害并减速敌人"
+cooling_time = 50.0

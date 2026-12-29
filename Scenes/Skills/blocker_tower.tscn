@@ -1,0 +1,231 @@
+[gd_scene load_steps=49 format=3 uid="uid://dmf7d1q74k4p8"]
+
+[ext_resource type="Script" path="res://Scripts/Skills/blocker_tower.gd" id="1_viwlw"]
+[ext_resource type="PackedScene" path="res://Scenes/Classes/skill_area_collision_shape.tscn" id="2_enhcc"]
+[ext_resource type="Script" path="res://Scripts/Datas/float_saver.gd" id="2_tcgi3"]
+[ext_resource type="Resource" uid="uid://dhhktocjc3j1r" path="res://Library/Heroes/HeroConfigs/Blocker/Skill4/tower_duration_lv1.tres" id="3_2d4fw"]
+[ext_resource type="Texture2D" uid="uid://e1he1y23fk42" path="res://Assets/Images/Skills/Blocker/TNT_Tower.png" id="3_yxsjj"]
+[ext_resource type="Resource" uid="uid://61nsypmvjsjd" path="res://Library/Heroes/HeroConfigs/Blocker/Skill4/tower_duration_lv2.tres" id="4_a3rhy"]
+[ext_resource type="Texture2D" uid="uid://brtgagop5hdst" path="res://Assets/Animations/Archers/TNT_Thrower/shoot_00.png" id="4_kpijk"]
+[ext_resource type="Resource" uid="uid://c34w7dpdy8dk7" path="res://Library/Heroes/HeroConfigs/Blocker/Skill4/tower_duration_lv3.tres" id="5_2ydj2"]
+[ext_resource type="Texture2D" uid="uid://dv7pen0xoh6aw" path="res://Assets/Animations/Archers/TNT_Thrower/shoot_01.png" id="5_278aw"]
+[ext_resource type="Texture2D" uid="uid://cbjlb1i2opiab" path="res://Assets/Animations/Archers/TNT_Thrower/shoot_02.png" id="6_5oqr8"]
+[ext_resource type="PackedScene" uid="uid://bti3jww1sth7g" path="res://Scenes/Buffs/Blocker/blocker_tower_slow_buff.tscn" id="6_wiusx"]
+[ext_resource type="PackedScene" uid="uid://cw1creqnf28i8" path="res://Scenes/Bullets/Blocker/blocker_shell.tscn" id="7_ljfq0"]
+[ext_resource type="Texture2D" uid="uid://l0hm2b4cdwhp" path="res://Assets/Animations/Archers/TNT_Thrower/shoot_03.png" id="7_uakv5"]
+[ext_resource type="Texture2D" uid="uid://c52tgcp6hq33f" path="res://Assets/Animations/Archers/TNT_Thrower/shoot_04.png" id="8_kqjs2"]
+[ext_resource type="Resource" uid="uid://cgnasn33yggi" path="res://Library/Heroes/HeroConfigs/Blocker/Skill4/shell_damage.tres" id="8_xljkc"]
+[ext_resource type="Texture2D" uid="uid://cfuu4jpf5l86w" path="res://Assets/Animations/Archers/TNT_Thrower/shoot_05.png" id="9_6510v"]
+[ext_resource type="Texture2D" uid="uid://dymivv5y3kyns" path="res://Assets/Animations/Archers/TNT_Thrower/shoot_06.png" id="10_qx83y"]
+[ext_resource type="Texture2D" uid="uid://dagak5qo51oh8" path="res://Assets/Animations/Archers/TNT_Thrower/shoot_07.png" id="11_5req4"]
+[ext_resource type="Texture2D" uid="uid://dam6g2pagjgu4" path="res://Assets/Animations/Archers/TNT_Thrower/shoot_08.png" id="12_l0eva"]
+[ext_resource type="Texture2D" uid="uid://dvmjsea4j17yn" path="res://Assets/Animations/Archers/TNT_Thrower/shoot_09.png" id="13_rro4q"]
+[ext_resource type="Texture2D" uid="uid://o4evfmg0psg" path="res://Assets/Animations/Archers/TNT_Thrower/shoot_10.png" id="14_okpr7"]
+[ext_resource type="Texture2D" uid="uid://dbghnsl2wvnij" path="res://Assets/Animations/Archers/TNT_Thrower/shoot_11.png" id="15_kof28"]
+[ext_resource type="Texture2D" uid="uid://d2yhxhfykgns0" path="res://Assets/Animations/Archers/TNT_Thrower/shoot_12.png" id="16_qehcs"]
+[ext_resource type="Texture2D" uid="uid://ipjl07vou8ts" path="res://Assets/Animations/Archers/TNT_Thrower/shoot_13.png" id="17_1ifk5"]
+[ext_resource type="Texture2D" uid="uid://5aeppq8fdd65" path="res://Assets/Animations/Archers/TNT_Thrower/shoot_14.png" id="18_eqed0"]
+[ext_resource type="Texture2D" uid="uid://dc1qhbsnjn05t" path="res://Assets/Animations/Archers/TNT_Thrower/shoot_15.png" id="19_3x404"]
+[ext_resource type="Texture2D" uid="uid://cfnakofnhckvi" path="res://Assets/Animations/Archers/TNT_Thrower/shoot_16.png" id="20_lvapq"]
+[ext_resource type="Texture2D" uid="uid://cwffeo2hclmwt" path="res://Assets/Animations/Archers/TNT_Thrower/shoot_17.png" id="21_lk3ty"]
+[ext_resource type="Texture2D" uid="uid://beiluwpnq5p0h" path="res://Assets/Animations/Archers/TNT_Thrower/shoot_18.png" id="22_mqdi8"]
+[ext_resource type="Texture2D" uid="uid://bf6s4nsm8fxl2" path="res://Assets/Animations/Archers/TNT_Thrower/shoot_19.png" id="23_nirsr"]
+[ext_resource type="Texture2D" uid="uid://bvmvluhvra0u8" path="res://Assets/Animations/Archers/TNT_Thrower/shoot_20.png" id="24_ik63g"]
+[ext_resource type="Texture2D" uid="uid://dquhkx54f27di" path="res://Assets/Animations/Archers/TNT_Thrower/shoot_21.png" id="25_hgdu1"]
+[ext_resource type="Texture2D" uid="uid://ch6ba80dy4rjb" path="res://Assets/Animations/Archers/TNT_Thrower/shoot_22.png" id="26_ixmo8"]
+[ext_resource type="Texture2D" uid="uid://d10425agwt8s3" path="res://Assets/Animations/Archers/TNT_Thrower/shoot_23.png" id="27_jlm21"]
+[ext_resource type="Texture2D" uid="uid://bdfq7oat4mxn4" path="res://Assets/Animations/Archers/TNT_Thrower/shoot_24.png" id="28_fghvc"]
+[ext_resource type="Texture2D" uid="uid://v71wdumtt5b2" path="res://Assets/Animations/Archers/TNT_Thrower/shoot_25.png" id="29_fxj0b"]
+[ext_resource type="Texture2D" uid="uid://gvxcea0v1aax" path="res://Assets/Animations/Archers/TNT_Thrower/shoot_26.png" id="30_cpy7q"]
+[ext_resource type="Texture2D" uid="uid://dm5b1ilvvgky3" path="res://Assets/Animations/Archers/TNT_Thrower/shoot_27.png" id="31_31bw1"]
+[ext_resource type="Texture2D" uid="uid://b30wd0n85mor8" path="res://Assets/Animations/Archers/TNT_Thrower/shoot_28.png" id="32_wfaqc"]
+[ext_resource type="Texture2D" uid="uid://dayt67toh1ms4" path="res://Assets/Animations/Archers/TNT_Thrower/shoot_29.png" id="33_lajsp"]
+[ext_resource type="Texture2D" uid="uid://l0cr1thlbsl8" path="res://Assets/Animations/Archers/TNT_Thrower/shoot_30.png" id="34_skrj4"]
+[ext_resource type="Texture2D" uid="uid://bc23ljxv1gyqc" path="res://Assets/Animations/Archers/TNT_Thrower/shoot_31.png" id="35_qgpbt"]
+[ext_resource type="Texture2D" uid="uid://cmli046kru2jw" path="res://Assets/Animations/Archers/TNT_Thrower/shoot_32.png" id="36_q8gl3"]
+[ext_resource type="Texture2D" uid="uid://yl5j5x7kxepe" path="res://Assets/Animations/Archers/TNT_Thrower/shoot_33.png" id="37_081a1"]
+[ext_resource type="Texture2D" uid="uid://bp4fe8gevcdg7" path="res://Assets/Animations/Archers/TNT_Thrower/shoot_34.png" id="38_qyrb3"]
+[ext_resource type="Texture2D" uid="uid://csh4h8efm7t6o" path="res://Assets/Animations/Archers/TNT_Thrower/shoot_35.png" id="39_w3vw5"]
+[ext_resource type="Texture2D" uid="uid://1unkbsn6byfw" path="res://Assets/Animations/Archers/TNT_Thrower/shoot_36.png" id="40_w1odq"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_07o34"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_kpijk")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_kpijk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_278aw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_5oqr8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_uakv5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_kqjs2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_6510v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_qx83y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_5req4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_l0eva")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_rro4q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_okpr7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_kof28")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_qehcs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_1ifk5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_eqed0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_3x404")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_lvapq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_lk3ty")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_mqdi8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_nirsr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_ik63g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_hgdu1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_ixmo8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_jlm21")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_fghvc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_fxj0b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_cpy7q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_31bw1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_wfaqc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_lajsp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_skrj4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_qgpbt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_q8gl3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("37_081a1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("38_qyrb3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("39_w3vw5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_w1odq")
+}],
+"loop": false,
+"name": &"shoot",
+"speed": 30.0
+}]
+
+[node name="BlockerTower" type="Area2D"]
+collision_layer = 0
+collision_mask = 32
+script = ExtResource("1_viwlw")
+skill_duration_list = Array[ExtResource("2_tcgi3")]([ExtResource("3_2d4fw"), ExtResource("4_a3rhy"), ExtResource("5_2ydj2")])
+slow_buff_scene = ExtResource("6_wiusx")
+shell_scene = ExtResource("7_ljfq0")
+shell_damage = ExtResource("8_xljkc")
+
+[node name="SkillAreaCollisionShape" parent="." instance=ExtResource("2_enhcc")]
+scale = Vector2(3.2, 2.24)
+
+[node name="TowerSprite" type="Sprite2D" parent="."]
+position = Vector2(0, -46)
+texture = ExtResource("3_yxsjj")
+
+[node name="ShooterNode" type="Node2D" parent="."]
+position = Vector2(0, -51)
+
+[node name="Shooter" type="AnimatedSprite2D" parent="ShooterNode"]
+position = Vector2(-6, -26)
+sprite_frames = SubResource("SpriteFrames_07o34")
+animation = &"shoot"
+autoplay = "idle"
+frame = 27
+
+[node name="TNTMarker" type="Marker2D" parent="ShooterNode"]
+position = Vector2(12, -31)
+
+[node name="TowerFront" type="Sprite2D" parent="."]
+position = Vector2(0, -51)
+texture = ExtResource("3_yxsjj")
+region_enabled = true
+region_rect = Rect2(0, 49, 136, 28)
+
+[node name="SlowDownArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 65568
+
+[node name="SkillAreaCollisionShape" parent="SlowDownArea" instance=ExtResource("2_enhcc")]
+
+[node name="DurationTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="LogicTimer" type="Timer" parent="."]
+wait_time = 0.1
+autostart = true
+
+[node name="AttackTimer" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+
+[connection signal="timeout" from="DurationTimer" to="." method="_on_duration_timer_timeout"]
+[connection signal="timeout" from="LogicTimer" to="." method="_on_logic_timer_timeout"]

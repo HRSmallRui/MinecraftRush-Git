@@ -1,0 +1,14 @@
+[gd_scene load_steps=5 format=3 uid="uid://r0h1hssmid15"]
+
+[ext_resource type="PackedScene" uid="uid://dwaokbtnrpbwn" path="res://Scenes/Bullets/straight_arrow.tscn" id="1_je0fd"]
+[ext_resource type="Script" path="res://Scripts/Bullets/cold_wind_arrow.gd" id="2_60ijj"]
+[ext_resource type="PackedScene" uid="uid://d6dcp0uy0gqu" path="res://Scenes/Buffs/ColdWind/cold_wind_slow_buff.tscn" id="3_qjudb"]
+[ext_resource type="PackedScene" uid="uid://d0pchaht00y8h" path="res://Scenes/Buffs/ColdWind/cold_wind_freeze_buff.tscn" id="4_b47au"]
+
+[node name="ColdWindArrow" instance=ExtResource("1_je0fd")]
+script = ExtResource("2_60ijj")
+passive_slow_buff_scene = ExtResource("3_qjudb")
+passive_freeze_buff_scene = ExtResource("4_b47au")
+
+[node name="BulletSprite" parent="." index="0"]
+modulate = Color(0.427451, 1, 1, 1)

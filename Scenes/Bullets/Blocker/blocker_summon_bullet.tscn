@@ -1,0 +1,28 @@
+[gd_scene load_steps=8 format=3 uid="uid://c5457myk8mbk2"]
+
+[ext_resource type="PackedScene" uid="uid://c1rmis5jlhvqk" path="res://Scenes/Bullets/physics_arrow.tscn" id="1_535sf"]
+[ext_resource type="Script" path="res://Scripts/Bullets/blocker_summon_bullet.gd" id="2_ohyfn"]
+[ext_resource type="Shader" path="res://Assets/Shaders/hue_color.gdshader" id="2_rv0fg"]
+[ext_resource type="Texture2D" uid="uid://pohcm18k6qmv" path="res://Assets/Images/Bullets/magic_bullet4.png" id="3_ktewj"]
+[ext_resource type="PackedScene" uid="uid://c3sje15bd4ddt" path="res://Scenes/Skills/tnt_runner.tscn" id="3_kvwrt"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ro6lx"]
+shader = ExtResource("2_rv0fg")
+shader_parameter/hue_shift = 0.95
+
+[sub_resource type="Gradient" id="Gradient_c3nu8"]
+colors = PackedColorArray(1, 0, 0, 0.717647, 1, 0, 0, 0)
+
+[node name="BlockerSummonBullet" instance=ExtResource("1_535sf")]
+script = ExtResource("2_ohyfn")
+tnt_runner_scene = ExtResource("3_kvwrt")
+
+[node name="BulletSprite" parent="." index="0"]
+material = SubResource("ShaderMaterial_ro6lx")
+texture = ExtResource("3_ktewj")
+
+[node name="HitBox" parent="." index="1"]
+collision_mask = 0
+
+[node name="Tail" parent="." index="3"]
+gradient = SubResource("Gradient_c3nu8")

@@ -1,0 +1,21 @@
+[gd_scene load_steps=5 format=3 uid="uid://dmy1sbgx12x0i"]
+
+[ext_resource type="PackedScene" uid="uid://dwaokbtnrpbwn" path="res://Scenes/Bullets/straight_arrow.tscn" id="1_jc2ne"]
+[ext_resource type="Script" path="res://Scripts/Bullets/cold_wind_skill_1_bullet.gd" id="2_fwpyc"]
+[ext_resource type="Texture2D" uid="uid://csftqhu4tegpi" path="res://Assets/Images/Bullets/coldwind_skill1_bullet.png" id="2_r8rwy"]
+[ext_resource type="PackedScene" uid="uid://bjase4r7hlb5v" path="res://Scenes/Skills/cold_wind_skill_1_area.tscn" id="3_y4qcn"]
+
+[node name="ColdWindSkill1Bullet" instance=ExtResource("1_jc2ne")]
+script = ExtResource("2_fwpyc")
+skill_area_scene = ExtResource("3_y4qcn")
+
+[node name="BulletSprite" parent="." index="0"]
+position = Vector2(-14, 1)
+rotation = 0.0
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_r8rwy")
+
+[node name="CollisionShape2D" parent="HitBox" index="0"]
+disabled = true
+
+[connection signal="move_finshed" from="." to="." method="_on_move_finshed"]

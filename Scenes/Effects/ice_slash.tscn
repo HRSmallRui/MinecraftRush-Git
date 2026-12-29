@@ -1,0 +1,88 @@
+[gd_scene load_steps=7 format=3 uid="uid://bl6knq3koeivl"]
+
+[ext_resource type="Texture2D" uid="uid://26x5ofbg1ox8" path="res://Assets/Images/Effects/ColdWind/ice.png" id="1_slgg5"]
+
+[sub_resource type="Gradient" id="Gradient_ukr30"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_8qjh4"]
+gradient = SubResource("Gradient_ukr30")
+width = 128
+height = 256
+
+[sub_resource type="Animation" id="Animation_6x7fh"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Mask/Ice:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Mask/Ice:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(224, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_amaat"]
+resource_name = "entry"
+length = 0.2
+step = 0.1
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Mask/Ice:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0, -0.1, 0, 0.1, 0),
+"times": PackedFloat32Array(0, 0.2)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Mask/Ice:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(224, -0.25, 0, 0.25, 0, 127.5, -0.1, 0, 0.1, 0),
+"times": PackedFloat32Array(0, 0.2)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_tmasu"]
+_data = {
+"RESET": SubResource("Animation_6x7fh"),
+"entry": SubResource("Animation_amaat")
+}
+
+[node name="IceSlash" type="Node2D"]
+position = Vector2(1, 4.76837e-07)
+scale = Vector2(0.4, 0.4)
+
+[node name="Mask" type="Sprite2D" parent="."]
+clip_children = 1
+position = Vector2(-2.5, -125)
+texture = SubResource("GradientTexture2D_8qjh4")
+
+[node name="Ice" type="Sprite2D" parent="Mask"]
+position = Vector2(0, 224)
+texture = ExtResource("1_slgg5")
+offset = Vector2(3, -61.5)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_tmasu")
+}
+autoplay = "entry"

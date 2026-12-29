@@ -1,0 +1,37 @@
+[gd_scene load_steps=12 format=3 uid="uid://batr0cdtx7g21"]
+
+[ext_resource type="PackedScene" uid="uid://dwaokbtnrpbwn" path="res://Scenes/Bullets/straight_arrow.tscn" id="1_42xln"]
+[ext_resource type="Script" path="res://Scripts/Bullets/cold_wind_kill_arrow.gd" id="2_n73v5"]
+[ext_resource type="Texture2D" uid="uid://dthag1hka7giv" path="res://Assets/Images/Bullets/arrow_coldwind.png" id="3_sr2n4"]
+[ext_resource type="Script" path="res://Scripts/Datas/float_saver.gd" id="3_ucgyk"]
+[ext_resource type="Resource" uid="uid://doxjd1a64mn0f" path="res://Library/Heroes/HeroConfigs/ColdWind/Skill4/normal_percentage_lv1.tres" id="4_h8804"]
+[ext_resource type="Resource" uid="uid://bvtrnu7infhn7" path="res://Library/Heroes/HeroConfigs/ColdWind/Skill4/normal_percentage_lv2.tres" id="5_jvlo6"]
+[ext_resource type="Resource" uid="uid://cyxhjwqebmimr" path="res://Library/Heroes/HeroConfigs/ColdWind/Skill4/normal_percentage_lv3.tres" id="6_itwsw"]
+[ext_resource type="Resource" uid="uid://f24vxsrfmy6g" path="res://Library/Heroes/HeroConfigs/ColdWind/Skill4/miniboss_percentage_lv1.tres" id="7_j41q7"]
+[ext_resource type="Resource" uid="uid://dsa3y2ydotxgy" path="res://Library/Heroes/HeroConfigs/ColdWind/Skill4/miniboss_percentage_lv2.tres" id="8_vfil0"]
+[ext_resource type="Resource" uid="uid://dtc2wkgqkfc4s" path="res://Library/Heroes/HeroConfigs/ColdWind/Skill4/miniboss_percentage_lv3.tres" id="9_voxad"]
+
+[sub_resource type="Gradient" id="Gradient_70u6o"]
+colors = PackedColorArray(0.160784, 1, 1, 0.717647, 0.403922, 1, 1, 0)
+
+[node name="ColdWindKillArrow" instance=ExtResource("1_42xln")]
+script = ExtResource("2_n73v5")
+normaled_kill_rate_list = Array[ExtResource("3_ucgyk")]([ExtResource("4_h8804"), ExtResource("5_jvlo6"), ExtResource("6_itwsw")])
+mini_boss_kill_rate_list = Array[ExtResource("3_ucgyk")]([ExtResource("7_j41q7"), ExtResource("8_vfil0"), ExtResource("9_voxad")])
+normal_damaged = false
+percentage_damage_type = 1
+percentage_damage_broken_rate = 0.0
+percentage_rate = 0.0
+can_hurt_enemy_level = 4
+can_hurt_ally_level = 1
+damage_type = 1
+bullet_speed = 1800.0
+explosion = true
+
+[node name="BulletSprite" parent="." index="0"]
+rotation = -1.55184
+scale = Vector2(0.29471, 0.29471)
+texture = ExtResource("3_sr2n4")
+
+[node name="Tail" parent="." index="3"]
+gradient = SubResource("Gradient_70u6o")
