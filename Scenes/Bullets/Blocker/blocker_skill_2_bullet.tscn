@@ -1,0 +1,118 @@
+[gd_scene load_steps=20 format=3 uid="uid://dnrj3faixluuf"]
+
+[ext_resource type="PackedScene" uid="uid://c1rmis5jlhvqk" path="res://Scenes/Bullets/physics_arrow.tscn" id="1_h67hy"]
+[ext_resource type="Script" path="res://Scripts/Bullets/blocker_skill_2_bullet.gd" id="2_emrbi"]
+[ext_resource type="Resource" uid="uid://injapfsvjvt" path="res://Library/Heroes/HeroConfigs/Blocker/Skill2/skill2_bullet_damage.tres" id="3_ojs66"]
+[ext_resource type="Texture2D" uid="uid://tstn34f04chx" path="res://Assets/Images/Bullets/missile.png" id="3_pbic0"]
+[ext_resource type="Texture2D" uid="uid://b26wymx7v52oe" path="res://Assets/Images/Bullets/missile_fire.png" id="4_kcu3b"]
+[ext_resource type="Texture2D" uid="uid://oov3qeqnyjho" path="res://Assets/Images/Effects/smoke_particle.png" id="5_rw5hv"]
+[ext_resource type="PackedScene" path="res://Scenes/Classes/skill_area_collision_shape.tscn" id="6_o0myk"]
+
+[sub_resource type="Curve" id="Curve_50fwm"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_hi083"]
+curve = SubResource("Curve_50fwm")
+
+[sub_resource type="Curve" id="Curve_yupcg"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_rj4cq"]
+curve = SubResource("Curve_yupcg")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_k54f1"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 21.75
+gravity = Vector3(0, 0, 0)
+scale_min = 0.3
+scale_max = 0.4
+scale_curve = SubResource("CurveTexture_rj4cq")
+alpha_curve = SubResource("CurveTexture_hi083")
+
+[sub_resource type="Curve" id="Curve_a12jj"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_3e43w"]
+curve = SubResource("Curve_a12jj")
+
+[sub_resource type="Curve" id="Curve_bk8b8"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.093329), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_2umgq"]
+curve = SubResource("Curve_bk8b8")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_khnnf"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 25.26
+angle_min = -120.0
+angle_max = 120.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.02
+scale_max = 0.08
+scale_curve = SubResource("CurveTexture_2umgq")
+alpha_curve = SubResource("CurveTexture_3e43w")
+
+[sub_resource type="Gradient" id="Gradient_k812a"]
+offsets = PackedFloat32Array(0.511036, 0.674024, 0.789474, 0.96944)
+colors = PackedColorArray(1, 1, 0, 1, 0.941176, 0.694118, 0, 0.509804, 0.898039, 0.407843, 0, 0.180392, 1, 0.168627, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_2ixys"]
+gradient = SubResource("Gradient_k812a")
+width = 60
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[node name="BlockerSkill2Bullet" instance=ExtResource("1_h67hy")]
+script = ExtResource("2_emrbi")
+bullet_damage = ExtResource("3_ojs66")
+move_type = 3
+bullet_speed = 800.0
+
+[node name="BulletSprite" parent="." index="0"]
+position = Vector2(-9.53674e-07, 5)
+rotation = 0.0
+texture = ExtResource("3_pbic0")
+
+[node name="FireSprite" type="Sprite2D" parent="BulletSprite" index="0"]
+show_behind_parent = true
+light_mask = 2
+position = Vector2(0.0516146, 39.8387)
+texture = ExtResource("4_kcu3b")
+offset = Vector2(-0.0516117, 25.1613)
+
+[node name="SmokeParticle" type="GPUParticles2D" parent="BulletSprite" index="1"]
+modulate = Color(0.266667, 0.266667, 0.266667, 0.654902)
+position = Vector2(2.29485e-06, 52.5)
+amount = 20
+process_material = SubResource("ParticleProcessMaterial_k54f1")
+texture = ExtResource("5_rw5hv")
+
+[node name="MoveParticle" type="GPUParticles2D" parent="BulletSprite" index="2"]
+light_mask = 2
+position = Vector2(2.18557e-06, 50)
+amount = 64
+process_material = SubResource("ParticleProcessMaterial_khnnf")
+texture = SubResource("GradientTexture2D_2ixys")
+
+[node name="HitBox" parent="." index="1"]
+collision_mask = 0
+
+[node name="Tail" parent="." index="3"]
+visible = false
+
+[node name="DamagedArea" type="Area2D" parent="." index="4"]
+top_level = true
+collision_layer = 0
+collision_mask = 196704
+
+[node name="SkillAreaCollisionShape" parent="DamagedArea" index="0" instance=ExtResource("6_o0myk")]
+scale = Vector2(2, 1.4)
+
+[connection signal="move_finshed" from="." to="." method="_on_move_finshed"]

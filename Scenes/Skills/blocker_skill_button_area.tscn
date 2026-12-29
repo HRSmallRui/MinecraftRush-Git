@@ -1,0 +1,175 @@
+[gd_scene load_steps=13 format=3 uid="uid://dthwxvitre1wd"]
+
+[ext_resource type="Script" path="res://Scripts/Skills/blocker_skill_button_area.gd" id="1_s350y"]
+[ext_resource type="PackedScene" path="res://Scenes/Classes/skill_area_collision_shape.tscn" id="2_ghc3s"]
+[ext_resource type="PackedScene" uid="uid://b76b7g5n6efop" path="res://Scenes/Buffs/dizness_buff.tscn" id="2_n6to4"]
+[ext_resource type="Texture2D" uid="uid://uui8h1h2bd57" path="res://Assets/Images/Bullets/Nuclear.png" id="3_ttvbk"]
+[ext_resource type="Texture2D" uid="uid://b26wymx7v52oe" path="res://Assets/Images/Bullets/missile_fire.png" id="4_b31lc"]
+[ext_resource type="AudioStream" uid="uid://fqqobrjxbinf" path="res://Assets/Sounds/FXs/Heroes/Blocker/missile_release.ogg" id="5_jw44g"]
+[ext_resource type="AudioStream" uid="uid://dg0yy3p4enode" path="res://Assets/Sounds/FXs/Heroes/Blocker/nuclear_audio.ogg" id="6_ns40x"]
+
+[sub_resource type="Animation" id="Animation_4eqku"]
+resource_name = "explosion"
+step = 0.1
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:modulate:r")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0, 0),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0, 1, -0.25, 0, 0.25, 0, 1, -0.25, 0, 0.25, 0, 1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.3, 0.5, 1)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ColorRect:modulate:g")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0, 0),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0, 1, -0.25, 0, 0.25, 0, 1, -0.25, 0, 0.25, 0, 1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.3, 0.5, 1)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("ColorRect:modulate:b")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0, 0),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0, 1, -0.25, 0, 0.25, 0, 1, -0.25, 0, 0.25, 0, 1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.3, 0.5, 1)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("ColorRect:modulate:a")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 1, -0.25, 0, 0.25, 0, 1, -0.25, 0, 0.25, 0, 0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.3, 0.5, 1)
+}
+
+[sub_resource type="Animation" id="Animation_7pxcx"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:modulate:r")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ColorRect:modulate:g")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("ColorRect:modulate:b")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("ColorRect:modulate:a")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ibo73"]
+_data = {
+"RESET": SubResource("Animation_7pxcx"),
+"explosion": SubResource("Animation_4eqku")
+}
+
+[sub_resource type="Gradient" id="Gradient_a8kc5"]
+offsets = PackedFloat32Array(0.646859, 0.891341)
+colors = PackedColorArray(0, 0, 0, 0.768627, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_agn12"]
+gradient = SubResource("Gradient_a8kc5")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[node name="BlockerSkillButtonArea" type="Area2D"]
+collision_layer = 0
+collision_mask = 196704
+script = ExtResource("1_s350y")
+explosion_damage_list = Array[int]([800, 1000, 1200, 1400])
+dizness_duration = 4.0
+dizness_buff_scene = ExtResource("2_n6to4")
+
+[node name="SkillAreaCollisionShape" parent="." instance=ExtResource("2_ghc3s")]
+scale = Vector2(6, 4.2)
+
+[node name="Nuclear" type="Sprite2D" parent="."]
+position = Vector2(0, -975)
+rotation = 3.14159
+texture = ExtResource("3_ttvbk")
+
+[node name="MissileFire" type="Sprite2D" parent="Nuclear"]
+show_behind_parent = true
+position = Vector2(0.508918, 76.2456)
+scale = Vector2(1.5023, 1.5023)
+texture = ExtResource("4_b31lc")
+offset = Vector2(0.491091, 18.7544)
+
+[node name="MissileReleaseAudio" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_jw44g")
+volume_db = -8.0
+pitch_scale = 0.8
+bus = &"Sound"
+
+[node name="ExplosionAudio" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_ns40x")
+volume_db = -8.0
+pitch_scale = 0.8
+bus = &"Sound"
+
+[node name="ExplosionLayer" type="CanvasLayer" parent="."]
+
+[node name="ColorRect" type="ColorRect" parent="ExplosionLayer"]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="ExplosionLayer"]
+libraries = {
+"": SubResource("AnimationLibrary_ibo73")
+}
+
+[node name="Dust" type="Sprite2D" parent="."]
+scale = Vector2(16.7497, 11.7248)
+texture = SubResource("GradientTexture2D_agn12")

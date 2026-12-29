@@ -143,19 +143,8 @@ func _on_start_button_pressed() -> void:
 		2:
 			Global.change_scene(bedrock_path)
 	
-	match Map.instance.current_sav.select_hero_id:
-		0: HeroGlobal.load_async("res://Scenes/Allys/Heroes/steve.tscn")
-		1: HeroGlobal.load_async("res://Scenes/Allys/Heroes/fuchen.tscn")
-		2: HeroGlobal.load_async("res://Scenes/Allys/Heroes/alex.tscn")
-		3: HeroGlobal.load_async("res://Scenes/Allys/Heroes/talzin.tscn")
-		4: HeroGlobal.load_async("res://Scenes/Allys/Heroes/robort.tscn")
-		5: HeroGlobal.load_async("res://Scenes/Allys/Heroes/kong_shu_lin.tscn")
-		6: HeroGlobal.load_async("res://Scenes/Allys/Heroes/golden_diamond.tscn")
-		7: HeroGlobal.load_async("res://Scenes/Allys/Heroes/salem.tscn")
-		8: HeroGlobal.load_async("res://Scenes/Allys/Heroes/johnny.tscn")
-		9: HeroGlobal.load_async("res://Scenes/Allys/Heroes/mike_smith.tscn")
-		10: HeroGlobal.load_async("res://Scenes/Allys/Heroes/rosa.tscn")
-		11: HeroGlobal.load_async("res://Scenes/Allys/Heroes/steve_sp.tscn")
+	var hero_id: int = Map.instance.current_sav.select_hero_id
+	HeroGlobal.load_async(HeroGlobal.hero_scene_path_list[hero_id])
 	pass # Replace with function body.
 
 
