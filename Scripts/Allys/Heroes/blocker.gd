@@ -291,6 +291,7 @@ func skill3_release():
 	skill_3_timer.start()
 	ray_audio.play()
 	ray_elec_audio.play()
+	set_skill3_point_move(0)
 	pass
 
 

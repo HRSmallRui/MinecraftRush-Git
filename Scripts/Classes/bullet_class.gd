@@ -104,6 +104,8 @@ func _ready() -> void:
 			var front_position: Vector2 = global_position
 			global_position = middle_position
 			bullet_sprite.global_position = front_position
+			bullet_sprite.look_at(target_position)
+			#bullet_sprite.rotation_degrees -= rotate_degree / 2
 			var rotate_front_tween: Tween = create_tween()
 			rotate_front_tween.tween_property(self,"rotation_degrees",rotate_degree/4,move_time/4)
 			await rotate_front_tween.finished
