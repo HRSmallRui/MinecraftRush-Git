@@ -76,30 +76,37 @@ move_type = 3
 bullet_speed = 800.0
 
 [node name="BulletSprite" parent="." index="0"]
-position = Vector2(-9.53674e-07, 5)
+position = Vector2(-9.53674e-07, 4.76837e-07)
 rotation = 0.0
-texture = ExtResource("3_pbic0")
 
 [node name="FireSprite" type="Sprite2D" parent="BulletSprite" index="0"]
 show_behind_parent = true
 light_mask = 2
-position = Vector2(0.0516146, 39.8387)
+position = Vector2(-44.3387, 0.0516167)
+rotation = 1.5708
 texture = ExtResource("4_kcu3b")
 offset = Vector2(-0.0516117, 25.1613)
 
 [node name="SmokeParticle" type="GPUParticles2D" parent="BulletSprite" index="1"]
 modulate = Color(0.266667, 0.266667, 0.266667, 0.654902)
-position = Vector2(2.29485e-06, 52.5)
+position = Vector2(-47.5, 0)
+rotation = 1.5708
 amount = 20
 process_material = SubResource("ParticleProcessMaterial_k54f1")
 texture = ExtResource("5_rw5hv")
 
 [node name="MoveParticle" type="GPUParticles2D" parent="BulletSprite" index="2"]
 light_mask = 2
-position = Vector2(2.18557e-06, 50)
+position = Vector2(-52.5, -2.5)
+rotation = 1.5708
 amount = 64
 process_material = SubResource("ParticleProcessMaterial_khnnf")
 texture = SubResource("GradientTexture2D_2ixys")
+
+[node name="Missile" type="Sprite2D" parent="BulletSprite" index="3"]
+position = Vector2(-5, 1.42108e-14)
+rotation = 1.5708
+texture = ExtResource("3_pbic0")
 
 [node name="HitBox" parent="." index="1"]
 collision_mask = 0
