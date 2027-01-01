@@ -1,14 +1,17 @@
-[gd_scene load_steps=4 format=3 uid="uid://iphpaufk1dx1"]
+[gd_scene load_steps=6 format=3 uid="uid://iphpaufk1dx1"]
 
 [ext_resource type="PackedScene" uid="uid://c3a06iwf4hcp1" path="res://Scenes/Classes/enemy_class.tscn" id="1_pd0mm"]
 [ext_resource type="Script" path="res://Scripts/Enemies/enemy_65.gd" id="2_k720r"]
+[ext_resource type="Texture2D" uid="uid://cqytd0c5ua2d4" path="res://Assets/Images/UI/InformationBar/Enemies/EnemyChapter7/冰魔.png" id="3_lpbqm"]
 [ext_resource type="Resource" uid="uid://fnwndmbkwp3k" path="res://Library/Enemies/EnemyDatas/enemy_65.tres" id="3_od45l"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qtpln"]
 
 [node name="Enemy65" instance=ExtResource("1_pd0mm")]
 script = ExtResource("2_k720r")
 enemy_name = "冰魔-艾塞・金"
 enemy_id = 65
-enemy_texture = null
+enemy_texture = ExtResource("3_lpbqm")
 enemy_type = 5
 is_final_boss = true
 start_data = ExtResource("3_od45l")
@@ -17,3 +20,7 @@ show_tip = false
 die_audio_stream_list = Array[AudioStream]([])
 die_blood_scene = null
 die_explosion_effect_scene = null
+
+[node name="EnemySprite" parent="UnitBody" index="0"]
+sprite_frames = SubResource("SpriteFrames_qtpln")
+animation = &"default"
